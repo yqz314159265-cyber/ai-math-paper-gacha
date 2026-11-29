@@ -535,6 +535,20 @@ Lagarias 与 Weisser 在 $\mathbf Q(\sqrt[3]{10})$ 中分解 $X^3-100=Y^2$。设
 
 第二分支的单位是 $\pm(23+11\theta+5\theta^2)/3$。展开单位乘以 $\alpha^2$ 后的分母为 27。$\theta$ 的系数为零，分子模 2 给出 $A$ 为偶数。常数项随之给出 $X$ 为偶数。这排除了 $X=5z^2$、$z$ 为奇数的情况。已验证的定理以存在上述两类表示之一为前提。若要沿这条纯三次域路线无条件应用它，仍需在 Lean 中证明相应的整数环、单位与分解结果。[带符号的条件定理](Gacha/CubeDescentReduction.lean)
 
+## 倍长区间内的相对密度
+
+若 $K:\mathbb N\to\mathbb N$ 满足 $K(p)/\log p\to0$，则在 $(N,2N]$ 的素数下标当中，满足 $P^-(F_p)>pK(p)$ 的比例趋于 1。分母是该区间内实际的素数个数，$K$ 可以振荡。证明先把区间内例外数控制在 $2N$ 以内的全部例外数以下，再用区间素数个数最终严格大于 $3\pi(2N)/20$，从整体零密度得到区间零密度。[相对密度定理](Gacha/DyadicRelativeDensity.lean)
+
+粗糙性要推进到原题，还要跨过平方根尺度。对任意满足 $F_n>1$ 的有限下标集 $S$，素数值的对数总和至少是 $2\sum_{n\in S}\log P^-(F_n)-\sum_{n\in S}\log F_n$。这是因为合数的最小素因子不超过其平方根。若这个差在任意远处的某个倍长区间内仅对素数下标求和后为正，就能推出原猜想。已有的 $p\log p$ 级下界还达不到这个条件。[有限和不等式及其推论](Gacha/LeastFactorLogMass.lean)
+
+对上述充分条件做了整数乘积实验。素数值取其准确的最小素因子，合数值由已知的互素因子或整数平方根给出上界。九个互不重叠的倍长区间中，$(8,16]$ 和 $(16,32]$ 的差严格为正，五个区间的差确定非正，另外两个区间的上下界跨过零。特别地，$(2048,4096]$ 包含已证素数值 $F_{2971}$，整个区间的差却仍然为负。额外检查的重叠区间 $(2361,4722]$ 也给出负值。这说明这个条件即使在含有素数值的具体区间中也可能失效。[可复现的整数乘积比较](least_factor_mass_windows.py)
+
+区间 $(64,128]$ 还得到了独立的 Lean 证明。它的 13 个素数下标中，$F_{83}=99194853094755497$ 为素数，但区间的最小素因子对数差严格为负。证明使用 $1069\mid F_{89}$ 和 $193\mid F_{97}$，对其他合数值使用 $(P^-(F_p))^2\le F_p$。内核验证整个整数乘积的不等式，再由对数的单调性推出求和结果。因此，某个区间的差为负时，该区间仍可能含有斐波那契素数。[严格负值与素数值共存的定理](Gacha/LeastFactorWindow64.lean)
+
+## 扩大筛选素数集合时的平均权重
+
+在由所有 $3\le q\le Y$ 的奇素数构成的乘积模数上，取遍完整周期，按每个整除乘数的 $q$ 乘以 $1/q$。这个权重的平均值为 $\prod_q(1-1/q+1/q^2)$。每个因子至多是 $e^{-1/(2q)}$。由于奇素数的倒数和发散，平均值趋于零。对任意固定 $\varepsilon>0$，权重至少为 $\varepsilon$ 的剩余类比例也趋于零。这两个极限的取样对象是完整周期内的乘数。推断素数下标的实际因子分布还需要额外的分布估计。[乘积极限](Gacha/ActiveWeightDecay.lean) · [完整周期平均值与比例](Gacha/ActiveWeightMeanLimit.lean)
+
 ## Lean 验证
 
 Lean 为 `v4.33.1`，Mathlib 提交为 `0df444a360eaa60ab8c11dca51a86af692955474`，与猜想池锁文件一致。全量 `lake exe cache get` 首次遇到 5 个传输失败，重试后 8,690 个缓存文件全部解压。对较大素数直接试除消耗过多内存，最终构建使用上述短证书。[依赖锁文件](../../lake-manifest.json) · [复现命令](../../README.md#复现本轮)
@@ -542,7 +556,7 @@ Lean 为 `v4.33.1`，Mathlib 提交为 `0df444a360eaa60ab8c11dca51a86af692955474
 下列输出来自根目录的 `python scripts/audit.py`，包含 `lake build` 和逐个 `#print axioms`。原题作为命题定义保存。审计对象为本轮证明的定理和引理。
 
 ```text
-lake build final line: Build completed successfully (4090 jobs).
+lake build final line: Build completed successfully (4095 jobs).
 Raw #print axioms output:
 'MathGacha.tendsto_scaled_finiteAbelSum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.badFibIndex_progression_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -602,6 +616,18 @@ Raw #print axioms output:
 'MathGacha.tendsto_plusPair_abel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.tendsto_minusPair_abel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.activePrimeWeight_crt_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.oddPrimeRecipSum_eq_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.not_summable_oddPrimeRecipTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.oddPrimeRecipSum_tendsto_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.oddEulerFactor_exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.oddPrimeEulerProduct_le_exp_recip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.oddPrimeEulerProduct_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.activePrimeWeight_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.oddPrimePrimorial_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.activeOddWeightMean_eq_eulerProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.activeOddWeightMean_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.activeOddLargeWeightFraction_le_mean_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.activeOddLargeWeightFraction_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.vonMangoldt_fib_eq_zero_of_composite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.allIndexMangoldtPrefix_eq_primeIndexMangoldtPrefix' depends on axioms: [propext,
  Classical.choice,
@@ -788,6 +814,7 @@ Raw #print axioms output:
 'MathGacha.odd_index_dyadic_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.eventually_dyadicPrimeFraction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.dyadicPrimeLogFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.pointwiseGoodFibPrimesWindowRelativeDensityOne' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.dyadicRoughWindowAt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.eventually_dyadicRoughFibPrimes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.eventually_dyadicRoughAtOriginalThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1096,6 +1123,25 @@ Raw #print axioms output:
 'MathGacha.fib_prime_index_excluded_by_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.old_index_le_93' depends on axioms: [propext, Quot.sound]
 'MathGacha.fib_prime_indices_through_137' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fibLeastFactorLogExcess_le_primeValueLogMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fibPrimeValueLogMass_sum_ge_leastFactorLogExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fibLeastFactorLogExcess_sum_le_primeValueLogMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fibPrimeValueLogMass_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.original_of_positiveDyadicLeastFactorLogExcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.leastFactorWindow64_mem_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.leastFactorWindow64_eq_primeFilter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.leastFactorWindow64_notPrimeValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.leastFactorWindow64_fib83_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.leastFactorWindow64_fib89_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.leastFactorWindow64_fib97_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.leastFactorWindow64_pointwise_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.leastFactorWindow64_bound_product_lt' depends on axioms: [propext, Quot.sound]
+'MathGacha.leastFactorWindow64_minFacSq_product_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.leastFactorWindow64_log_excess_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.leastFactorWindow64_containsPrimeValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.leastFactorWindow64_negative_excess_with_primeValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MathGacha.linearFormsModulusCoprime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.compositeLinearFormsOnClass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.arbitrarilyLargePrimeWithCompositeLinearForms' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1899,5 +1945,5 @@ Raw #print axioms output:
 'MathGacha.originalIffUnboundedMangoldtThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.primeMass_eq_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.originalIffNotSummableFibPrimeMass' depends on axioms: [propext, Classical.choice, Quot.sound]
-Audit passed: lake build; 1349 theorem/lemma axiom reports; 225 Lean files scanned.
+Audit passed: lake build; 1379 theorem/lemma axiom reports; 230 Lean files scanned.
 ```

@@ -17,7 +17,7 @@
 以下结论在 Lean 中成立。$P^-(m)$ 表示 $m$ 的最小素因子，$\pi(x)$ 表示不超过 $x$ 的素数个数。
 
 - 对所有充分大的 $X$，超过 90% 的素数 $p\le X$ 满足 $P^-(F_p)>2^{-30}p\log p$。每个充分大的区间 $(N,2N]$ 中，超过 $\pi(2N)/10$ 个素数下标满足 $P^-(F_p)>2^{-31}p\log p$。
-- 若 $K(p)=o(\log p)$，满足 $P^-(F_p)>pK(p)$ 的素数下标在全体素数中的相对密度为 1。
+- 若 $K(p)=o(\log p)$，满足 $P^-(F_p)>pK(p)$ 的素数下标在全体素数中的相对密度为 1。在每个倍长区间 $(N,2N]$ 的素数中，满足同一条件的比例也随 $N$ 趋于 1。
 - 对每个素数 $p>5$，$F_p$ 为素数当且仅当 $3\Lambda(F_p)>\log F_p$，其中 $\Lambda$ 是 von Mangoldt 函数。对每个合数下标 $n>6$，$F_n$ 至少有两个不同的素因子。
 
 ## 复现本轮
@@ -46,6 +46,7 @@ python attempts/FibonacciPrimes/check_prefix2971.py
 python attempts/FibonacciPrimes/check_fib4723_trace.py
 python attempts/FibonacciPrimes/check_prefix4722.py
 python attempts/FibonacciPrimes/check_prime_power_census.py
+python -B attempts/FibonacciPrimes/least_factor_mass_windows.py
 python attempts/FibonacciPrimes/gaussian_cube_thue.py
 python attempts/FibonacciPrimes/thue_gap_certificates.py
 python attempts/FibonacciPrimes/rank_order_experiment.py

@@ -71,3 +71,7 @@ import Gacha.DyadicRoughWindows
 import Gacha.MangoldtCensus
 import Gacha.BoundedOddFibCubes
 import Gacha.CubeDescentReduction
+import Gacha.DyadicRelativeDensity
+import Gacha.LeastFactorLogMass
+import Gacha.ActiveWeightMeanLimit
+import Gacha.LeastFactorWindow64
