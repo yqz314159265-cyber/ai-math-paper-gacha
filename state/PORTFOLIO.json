@@ -2,7 +2,7 @@
   "_state_shards": {
     "format": "portfolio-state-shards-v1",
     "ref": {
-      "sha256": "51ee0ba8ccc03abcd48df01120662607153c597218a58f15f81abd6d1d03a46b"
+      "sha256": "6b01b9ec18da17c202d6704577226ebe32f8e93601316a57b1a0bdc8f4861017"
     }
   },
   "attempts": {
@@ -191,7 +191,7 @@
       "validation_status": "Partial"
     },
     "37a1b9c8c936bbb897e5": {
-      "actual_status": "working",
+      "actual_status": "paused",
       "discovered_round": 33,
       "draw": {
         "__portfolio_shard__": "draw-v1",
@@ -216,8 +216,8 @@
       "id": "37a1b9c8c936bbb897e5",
       "mainline": "",
       "name": "OeisA5258.conjecture",
-      "next_action": "完成同一工作树的全公理审计；研究未平移 Eisenstein 的数位必要条件及奇素数幂的平移路线。",
-      "owner": "sprint-prefix",
+      "next_action": "重编平移 Eisenstein 的两个证书与 n=15 的 Frobenius、Bézout 候选，分别读取严格编译输出。",
+      "owner": null,
       "path": "FormalConjectures/OEIS/5258.lean",
       "rationale": "Selected by uniform choice from 3 displayed candidates. 886 of 1652 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
       "rounds": [
@@ -234,6 +234,14 @@
           "owner": "sprint-prefix",
           "round": 75,
           "route": "Lucas 缩放内部系数，Legendre 阶乘赋值保持中央系数的一阶性，再对倒数多项式使用 Eisenstein。"
+        },
+        {
+          "action": "User pause. Assignment and next action saved in pause_checkpoint.",
+          "actual_status": "paused",
+          "decision_status": "open",
+          "event_id": "37a1b9c8c936bbb897e5:97:5",
+          "owner": "sprint-prefix",
+          "round": 97
         }
       ],
       "routes": [
@@ -344,7 +352,7 @@
       "validation_status": "Statement-Bug"
     },
     "3f5c3194181143d180b1": {
-      "actual_status": "assigned",
+      "actual_status": "paused",
       "discovered_round": 33,
       "draw": {
         "__portfolio_shard__": "draw-v1",
@@ -369,157 +377,18 @@
       "id": "3f5c3194181143d180b1",
       "mainline": "",
       "name": "EllipticCurveRank.RatEllipticCurve.unbounded_rank_conjecture",
-      "next_action": "Compare the pinned original to published mathematics, run an exact Python search and construct a first formal theorem.",
-      "owner": "sprint-limits",
+      "next_action": "保留已核对的 48,070 对枚举。从固定的 Mathlib 定义编译有界高度有限性草稿，检查它与原猜想的条件关系。",
+      "owner": null,
       "path": "FormalConjectures/Wikipedia/EllipticCurveRank.lean",
       "rationale": "Selected by uniform choice from 3 displayed candidates. 879 of 1645 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
       "rounds": [
         {
-          "action": "Bound to actual owner sprint-limits",
-          "actual_status": "assigned",
+          "action": "User pause. Assignment and next action saved in pause_checkpoint.",
+          "actual_status": "paused",
           "decision_status": "open",
-          "event_id": "3f5c3194181143d180b1:94:1",
+          "event_id": "3f5c3194181143d180b1:97:4",
           "owner": "sprint-limits",
-          "round": 94
-        },
-        {
-          "action": "Uniformly drawn and bound from scout snapshot",
-          "actual_status": "assigned",
-          "decision_status": "open",
-          "details": {
-            "candidate_shortlist_sha256": "1caff584e2538bd5caad1b07676aba726e13869591081fab0519fcd91ebe4a8a",
-            "candidates": [
-              {
-                "id": "3f5c3194181143d180b1",
-                "name": "EllipticCurveRank.RatEllipticCurve.unbounded_rank_conjecture",
-                "path": "FormalConjectures/Wikipedia/EllipticCurveRank.lean",
-                "preference": {
-                  "matches": [
-                    {
-                      "field": "statement",
-                      "term": "≤",
-                      "topic": "inequalities"
-                    },
-                    {
-                      "field": "declaration_header",
-                      "term": "≤",
-                      "topic": "inequalities"
-                    }
-                  ],
-                  "reason": "inequalities matched statement:≤, declaration_header:≤",
-                  "rule_version": "math-topics-keywords-v1",
-                  "topics": [
-                    "inequalities"
-                  ]
-                },
-                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-                "score": 93.0,
-                "source_ids": [
-                  "3f5c3194181143d180b1"
-                ],
-                "tier": "T1"
-              },
-              {
-                "id": "69bec2fadf8d19585e84",
-                "name": "Green75.green_75",
-                "path": "FormalConjectures/GreensOpenProblems/75.lean",
-                "preference": {
-                  "matches": [
-                    {
-                      "field": "statement",
-                      "term": "≤",
-                      "topic": "inequalities"
-                    },
-                    {
-                      "field": "declaration_header",
-                      "term": "≤",
-                      "topic": "inequalities"
-                    }
-                  ],
-                  "reason": "inequalities matched statement:≤, declaration_header:≤",
-                  "rule_version": "math-topics-keywords-v1",
-                  "topics": [
-                    "inequalities"
-                  ]
-                },
-                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-                "score": 79.0,
-                "source_ids": [
-                  "69bec2fadf8d19585e84"
-                ],
-                "tier": "T2"
-              },
-              {
-                "id": "aa54ca7429b3c235c0f8",
-                "name": "OeisA159829.conjecture2",
-                "path": "FormalConjectures/OEIS/159829.lean",
-                "preference": {
-                  "matches": [
-                    {
-                      "field": "statement",
-                      "term": "Prime",
-                      "topic": "number_theory"
-                    },
-                    {
-                      "field": "declaration_header",
-                      "term": "Prime",
-                      "topic": "number_theory"
-                    },
-                    {
-                      "field": "statement",
-                      "term": "≤",
-                      "topic": "inequalities"
-                    },
-                    {
-                      "field": "declaration_header",
-                      "term": "≤",
-                      "topic": "inequalities"
-                    }
-                  ],
-                  "reason": "number_theory matched statement:Prime, declaration_header:Prime; inequalities matched statement:≤, declaration_header:≤",
-                  "rule_version": "math-topics-keywords-v1",
-                  "topics": [
-                    "number_theory",
-                    "inequalities"
-                  ]
-                },
-                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-                "score": 71.0,
-                "source_ids": [
-                  "aa54ca7429b3c235c0f8"
-                ],
-                "tier": "T2"
-              }
-            ],
-            "draw_protocol": "gacha-draw-v1.1-three-candidates",
-            "eligible_pool_sha256": "3f00768b29b25e238e9aae2c4f19396d37c5ad61d58983a1d46933a7db7b3682",
-            "pool_size": 1645,
-            "preference_reason": "879 of 1645 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
-            "preference_rule_version": "math-topics-keywords-v1",
-            "preferred_pool_sha256": "acdaeb537b260651ee49cdbf96849838ab8476d7b43b81521235a2b4bbe95ed2",
-            "preferred_pool_size": 879,
-            "round": 94,
-            "seed_material": "'c93e7da29af3e1c8'\u000094",
-            "seed_sha256": "45376529dc6e2f2920179c34245f4de43d660a2093b553fc5d71720037b1b28d",
-            "selected_id": "3f5c3194181143d180b1",
-            "selected_index": 0,
-            "shortlist_sha256": "98ac0ef1fb7fdb3dc4bb2a541b4af55ff23e27865c63896779e8555144fdd6d3",
-            "snapshot_round": 33
-          },
-          "event_id": "3f5c3194181143d180b1:94:2",
-          "owner": "sprint-limits",
-          "round": 94
-        },
-        {
-          "action": "Promoted T1 → T4",
-          "actual_status": "assigned",
-          "decision_status": "open",
-          "details": {
-            "reason": "The short declaration encodes unbounded Mordell-Weil rank over Q. Park, Poonen, Voight and Wood predict a finite exceptional set above rank 21; the submitted rank-30 curve supplies only a finite lower bound. A finite height box is a tractable subproblem."
-          },
-          "event_id": "3f5c3194181143d180b1:96:3",
-          "owner": null,
-          "round": 96
+          "round": 97
         }
       ],
       "routes": [],
@@ -990,7 +859,7 @@
       "validation_status": "Partial"
     },
     "97f243d22d72e5cc086e": {
-      "actual_status": "working",
+      "actual_status": "paused",
       "discovered_round": 33,
       "draw": {
         "__portfolio_shard__": "draw-v1",
@@ -1015,139 +884,18 @@
       "id": "97f243d22d72e5cc086e",
       "mainline": "",
       "name": "OeisA2326.conjecture1",
-      "next_action": "把三个实际乘法阶接上赋值比较，验证原题与不存在三阶例外的等价式。",
-      "owner": "sprint-next",
+      "next_action": "将暂停快照内已单模块编译的 OrderLift 和 Equivalence 接入默认构建，重放全库及公理审计，再核对 1093 和 3511 的四个具体乘法阶。",
+      "owner": null,
       "path": "FormalConjectures/OEIS/2326.lean",
       "rationale": "Selected by uniform choice from 3 displayed candidates. 881 of 1647 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
       "rounds": [
         {
-          "action": "Bound to actual owner sprint-next",
-          "actual_status": "assigned",
+          "action": "User pause. Assignment and next action saved in pause_checkpoint.",
+          "actual_status": "paused",
           "decision_status": "open",
-          "event_id": "97f243d22d72e5cc086e:86:1",
+          "event_id": "97f243d22d72e5cc086e:97:4",
           "owner": "sprint-next",
-          "round": 86
-        },
-        {
-          "action": "Uniformly drawn and bound from scout snapshot",
-          "actual_status": "assigned",
-          "decision_status": "open",
-          "details": {
-            "candidate_shortlist_sha256": "394fe0e225d395798358052a29e0dae422636b7fd05c5803af2ad94136b43111",
-            "candidates": [
-              {
-                "id": "fc273196dd9e222103a4",
-                "name": "OeisA38107.conjecture",
-                "path": "FormalConjectures/OEIS/38107.lean",
-                "preference": {
-                  "matches": [
-                    {
-                      "field": "declaration_header",
-                      "term": "≤",
-                      "topic": "inequalities"
-                    }
-                  ],
-                  "reason": "inequalities matched declaration_header:≤",
-                  "rule_version": "math-topics-keywords-v1",
-                  "topics": [
-                    "inequalities"
-                  ]
-                },
-                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-                "score": 72.0,
-                "source_ids": [
-                  "fc273196dd9e222103a4"
-                ],
-                "tier": "T2"
-              },
-              {
-                "id": "97f243d22d72e5cc086e",
-                "name": "OeisA2326.conjecture1",
-                "path": "FormalConjectures/OEIS/2326.lean",
-                "preference": {
-                  "matches": [
-                    {
-                      "field": "declaration_header",
-                      "term": "Prime",
-                      "topic": "number_theory"
-                    }
-                  ],
-                  "reason": "number_theory matched declaration_header:Prime",
-                  "rule_version": "math-topics-keywords-v1",
-                  "topics": [
-                    "number_theory"
-                  ]
-                },
-                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-                "score": 86.0,
-                "source_ids": [
-                  "97f243d22d72e5cc086e"
-                ],
-                "tier": "T1"
-              },
-              {
-                "id": "32bbe3c7e5118aae4a08",
-                "name": "Erdos1083.erdos_1083",
-                "path": "FormalConjectures/ErdosProblems/1083.lean",
-                "preference": {
-                  "matches": [
-                    {
-                      "field": "statement",
-                      "term": "≤",
-                      "topic": "inequalities"
-                    },
-                    {
-                      "field": "declaration_header",
-                      "term": "≤",
-                      "topic": "inequalities"
-                    }
-                  ],
-                  "reason": "inequalities matched statement:≤, declaration_header:≤",
-                  "rule_version": "math-topics-keywords-v1",
-                  "topics": [
-                    "inequalities"
-                  ]
-                },
-                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-                "score": 71.0,
-                "source_ids": [
-                  "32bbe3c7e5118aae4a08"
-                ],
-                "tier": "T2"
-              }
-            ],
-            "draw_protocol": "gacha-draw-v1.1-three-candidates",
-            "eligible_pool_sha256": "2d0b8dad9b1316c8f5113d2d7f77b0ad4da3c8e2ee744a046f7e20478c7d7963",
-            "pool_size": 1647,
-            "preference_reason": "881 of 1647 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
-            "preference_rule_version": "math-topics-keywords-v1",
-            "preferred_pool_sha256": "4d20220be6193bd579a40fc322014df899ccebf79a8102c0736a986173668fd5",
-            "preferred_pool_size": 881,
-            "round": 86,
-            "seed_material": "'c93e7da29af3e1c8'\u000086",
-            "seed_sha256": "ab1a2274402567f55902b18310e201b6d251dec8a108cef5adb4cf75500b617a",
-            "selected_id": "97f243d22d72e5cc086e",
-            "selected_index": 1,
-            "shortlist_sha256": "71e9bfa2bf215afa360b013a25371d4707e3197f714233ef1ebbcdfcb9f15fed",
-            "snapshot_round": 33
-          },
-          "event_id": "97f243d22d72e5cc086e:86:2",
-          "owner": "sprint-next",
-          "round": 86
-        },
-        {
-          "action": "两个已知二阶例外的商余数及一般费马指数赋值比较均通过默认构建。",
-          "actual_status": "working",
-          "decision_status": "open",
-          "details": {
-            "actual_status": "working",
-            "evidence_ref": null,
-            "proposed_outcome": null
-          },
-          "event_id": "97f243d22d72e5cc086e:91:3",
-          "owner": "sprint-next",
-          "round": 91,
-          "route": "模幂余数证书与提升指数公式。"
+          "round": 97
         }
       ],
       "routes": [
@@ -1165,52 +913,23 @@
       "validation_status": "Partial"
     },
     "9c22c8b182b0ad441f84": {
-      "actual_status": "working",
+      "actual_status": "paused",
       "discovered_round": 33,
       "id": "9c22c8b182b0ad441f84",
       "mainline": "",
       "name": "Erdos670.erdos_670",
-      "next_action": "分段重编译几何分离引理后，检查最终否定命题及授权来源。",
-      "owner": "sprint-envelope",
+      "next_action": "核对 Group 8 末次诊断之后的两处修正，继续串行构建几何证明，再检查最终声明和授权范围。",
+      "owner": null,
       "path": "FormalConjectures/ErdosProblems/670.lean",
       "rationale": "针对性复核 John Tripodo 的 29 维公开构造。Issue 7913、PR 7919 和 MIT 许可固定证明包提供可核查的否定目标。",
       "rounds": [
         {
-          "action": "Bound to actual owner sprint-envelope",
-          "actual_status": "assigned",
+          "action": "User pause. Assignment and next action saved in pause_checkpoint.",
+          "actual_status": "paused",
           "decision_status": "open",
-          "event_id": "9c22c8b182b0ad441f84:54:1",
+          "event_id": "9c22c8b182b0ad441f84:97:4",
           "owner": "sprint-envelope",
-          "round": 54
-        },
-        {
-          "action": "Candidate claimed into portfolio",
-          "actual_status": "assigned",
-          "decision_status": "open",
-          "details": {
-            "owner": "sprint-envelope",
-            "rationale": "针对性复核 John Tripodo 的 29 维公开构造。Issue 7913、PR 7919 和 MIT 许可固定证明包提供可核查的否定目标。",
-            "source": {
-              "scan_root": "upstream"
-            }
-          },
-          "event_id": "9c22c8b182b0ad441f84:54:2",
-          "owner": null,
-          "round": 54
-        },
-        {
-          "action": "移植到固定版本，已编译 Gram 和 Schur 引理；完整尝试定位实数导入及旧版本 tactic 警告。",
-          "actual_status": "working",
-          "decision_status": "open",
-          "details": {
-            "actual_status": "working",
-            "evidence_ref": null,
-            "proposed_outcome": null
-          },
-          "event_id": "9c22c8b182b0ad441f84:69:3",
-          "owner": "sprint-envelope",
-          "round": 69,
-          "route": "固定维数 29 的构造及矩阵有限证书"
+          "round": 97
         }
       ],
       "routes": [
@@ -1289,13 +1008,13 @@
       "validation_status": "Partial"
     },
     "FibonacciPrimes": {
-      "actual_status": "working",
+      "actual_status": "paused",
       "discovered_round": 2,
       "id": "FibonacciPrimes",
       "mainline": "",
       "name": "FibonacciPrimes.fib_primes_infinite",
-      "next_action": "按已开启的第三轮基线推导模 p³ 的 Cassini 二次修正，以可复算的非零边界样例检验其信息量。",
-      "owner": "moonshot-parity",
+      "next_action": "恢复固定席后，在现有第三轮执行 verify、核对公理并 complete；两项完成后再捕获第四轮基线。",
+      "owner": null,
       "rationale": "接续已验 1379 个定理和引理的旧档；固定截断完整周期平均无法迁移到素数下标。",
       "rounds": [
         {
@@ -1311,6 +1030,14 @@
           "owner": "moonshot-parity",
           "round": 90,
           "route": "带重数的符号乘数和与 Cassini 一阶提升。"
+        },
+        {
+          "action": "User pause. Assignment and next action saved in pause_checkpoint.",
+          "actual_status": "paused",
+          "decision_status": "open",
+          "event_id": "FibonacciPrimes:97:11",
+          "owner": "moonshot-parity",
+          "round": 97
         }
       ],
       "routes": [
@@ -2055,24 +1782,55 @@
   },
   "events": [
     {
-      "event": "Deterministic uniform candidate draw",
-      "round": 94
-    },
-    {
-      "event": "Independent referee decision: approved",
-      "round": 95
-    },
-    {
-      "event": "Tier promotion to T4",
-      "round": 96
+      "event": "User requested pause and save; all research lanes stopped",
+      "round": 97
     }
   ],
-  "flagship_seat": {
-    "id": "FibonacciPrimes",
-    "owner": "moonshot-parity",
-    "rounds": "state/RESEARCH_ROUNDS.json"
+  "parallelism": 0,
+  "pause_checkpoint": {
+    "assignments_before_pause": {
+      "37a1b9c8c936bbb897e5": {
+        "actual_status": "working",
+        "next_action": "重编平移 Eisenstein 的两个证书与 n=15 的 Frobenius、Bézout 候选，分别读取严格编译输出。",
+        "owner": "sprint-prefix"
+      },
+      "3f5c3194181143d180b1": {
+        "actual_status": "assigned",
+        "next_action": "保留已核对的 48,070 对枚举。从固定的 Mathlib 定义编译有界高度有限性草稿，检查它与原猜想的条件关系。",
+        "owner": "sprint-limits"
+      },
+      "97f243d22d72e5cc086e": {
+        "actual_status": "working",
+        "next_action": "将暂停快照内已单模块编译的 OrderLift 和 Equivalence 接入默认构建，重放全库及公理审计，再核对 1093 和 3511 的四个具体乘法阶。",
+        "owner": "sprint-next"
+      },
+      "9c22c8b182b0ad441f84": {
+        "actual_status": "working",
+        "next_action": "核对 Group 8 末次诊断之后的两处修正，继续串行构建几何证明，再检查最终声明和授权范围。",
+        "owner": "sprint-envelope"
+      },
+      "FibonacciPrimes": {
+        "actual_status": "working",
+        "next_action": "恢复固定席后，在现有第三轮执行 verify、核对公理并 complete；两项完成后再捕获第四轮基线。",
+        "owner": "moonshot-parity"
+      }
+    },
+    "flagship_round_verification": "pending",
+    "last_verified_research_commit": "f225bc85016be3f469cd24155aebfa49e4810752",
+    "local_source_archive_sha256": "148d5f9cf6a90181bdf5d97c1c9d484b0106d17ad2161af7d8b7b1fd07747400",
+    "parallelism_before_pause": 6,
+    "public_snapshot_sha256": "601b334db5731e6e7e132b3eb81df50d27955c37b16e9d04371964dcbcca7fe6",
+    "research_round": 3,
+    "reserved_flagship": {
+      "id": "FibonacciPrimes",
+      "owner": "moonshot-parity",
+      "rounds": "state/RESEARCH_ROUNDS.json"
+    },
+    "resume_record": "state/pauses/2026-11-29-2045/RESUME.md",
+    "state_before_pause": 96,
+    "status": "paused",
+    "utc": "2026-11-29T12:46:45.031204+00:00"
   },
-  "parallelism": 6,
   "referee_policy": {
     "checks": [
       "formalization_fidelity",
@@ -2082,7 +1840,7 @@
     ],
     "version": 1
   },
-  "round": 96,
+  "round": 97,
   "scout_snapshot": [
     {
       "id": "00ca8166bd47a9c013f7",

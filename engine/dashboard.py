@@ -80,9 +80,13 @@ def dashboard(portfolio, root):
                          for card in portfolio["attempts"].values())
     version = "1.1" if shortlist_used else str(portfolio["version"])
     heading = f"框架 V1.2 · 抽签规则 V{version}" if portfolio.get("referee_policy") else f"V{version}"
+    schedule = (
+        "按用户指令暂停，恢复位置及原工作席见暂停记录。"
+        if portfolio.get("pause_checkpoint", {}).get("status") == "paused"
+        else f"难题席位上限 {min(2, portfolio['parallelism'] // 3)}，其中一个是 FibonacciPrimes 常驻席。"
+    )
     rows = [
-        f"{heading} · 调度记录 {portfolio['round']} · 研究并发上限 {portfolio['parallelism']} · "
-        f"难题席位上限 {min(2, portfolio['parallelism'] // 3)}，其中一个是 FibonacciPrimes 常驻席。",
+        f"{heading} · 调度记录 {portfolio['round']} · 研究并发上限 {portfolio['parallelism']} · {schedule}",
         "",
         "| 题目 | 方向 | 已证结论与证据范围 | Lean 文件 | 分档 | 状态 | 原创性分级 | 负责人 | 下一动作 |",
         "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
