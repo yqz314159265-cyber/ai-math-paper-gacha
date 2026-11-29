@@ -513,7 +513,27 @@ $$\binom{2N}{N}\le (2N)^{\lfloor\sqrt{2N}\rfloor}\,4^{\lfloor2N/3\rfloor}\,(2N)^
 
 在 $0\le n\le4723$ 中，有且仅有 24 个下标使 $F_n$ 为素数幂。23 个下标给出素数。唯一的额外下标是 $n=6$，此时 $F_6=8=2^3$。在同一区间内，von Mangoldt 函数在素数项上贡献 $\log F_n$，第六项贡献 $\log 2$，其余为零。[素数幂分类和基数](Gacha/PrimePowerExtension.lean) · [逐项及前缀的 Mangoldt 权重](Gacha/MangoldtCensus.lean)
 
-素数幂只有一种素因子。420 项给出因子 $1<d<N$，并验证 $\gcd(d,N/d)=1$，这里 $N=F_p$。另外 194 项使用模幂。令 $r$ 为 $a^{N-1}$ 模 $N$ 的最小非负余数，先验证 $\gcd(a,N)=1$。若 $N=q^e$，则 $q-1\mid N-1$，费马小定理给出 $r\equiv1\pmod q$，因此 $q\mid\gcd(r-1,N)$。其中 178 项的最大公因数等于 1，另有 16 项得到能与商互素的非平凡因子。证书使用自然数截断减法；在反设下 $r\equiv1\pmod q$ 已保证 $r\ge1$。最后一项是 $F_2=1$。这 615 项与 22 个给出素数值的素数下标合起来，覆盖区间内全部 637 个素数下标。合数下标由一般定理和 $n\le6$ 的直接检查覆盖。[证书原理](Gacha/PrimePowerPrefix/RowsBase.lean) · [独立 Python 复算](check_prime_power_census.py)
+素数幂只有一种素因子。420 项给出因子 $1<d<N$，并验证 $\gcd(d,N/d)=1$，这里 $N=F_p$。另外 194 项使用模幂。令 $r$ 为 $a^{N-1}$ 模 $N$ 的最小非负余数，先验证 $\gcd(a,N)=1$。若 $N=q^e$，则 $q-1\mid N-1$，费马小定理给出 $r\equiv1\pmod q$，因此 $q\mid\gcd(r-1,N)$。其中 178 项的最大公因数等于 1，另有 16 项得到能与商互素的非平凡因子。证书使用自然数截断减法。在反设下 $r\equiv1\pmod q$ 已保证 $r\ge1$。最后一项是 $F_2=1$。这 615 项与 22 个给出素数值的素数下标合起来，覆盖区间内全部 637 个素数下标。合数下标由一般定理和 $n\le6$ 的直接检查覆盖。[证书原理](Gacha/PrimePowerPrefix/RowsBase.lean) · [独立 Python 复算](check_prime_power_census.py)
+
+## 用高斯整数把奇数下标的立方项化为三次方程
+
+对任意自然数 $z$，某个奇数下标的斐波那契数等于 $z^3$，当且仅当存在整数 $a,b$ 同时满足
+$$
+ a^3+6a^2b-3ab^2-2b^3=2,\qquad a^2+b^2=z^2.
+$$
+从 Pell 参数化得到 $y^2+4=5z^6$。方程模 16 强制 $y$ 为奇数，故 $y+2i$ 和 $y-2i$ 在高斯整数环中互素。把 $5=(2+i)(2-i)$ 的两个素因子分配给这两个共轭因子，消去范数 5 后，剩下的互素乘积是六次幂。高斯单位的四次幂均为 1，因此单位可以吸收到立方根中。比较虚部得到上式的三次方程，比较范数得到平方和条件。反方向由高斯范数恒等式和已经验证的 Pell 参数化给出。[等价命题](Gacha/FibonacciCubeThue.lean) · [高斯因子提取](Gacha/GaussianCubeExtraction.lean) · [两边的整系数恒等式](Gacha/GaussianThueReduction.lean)
+
+令 $t=a+2b$，记 $P(t,b)=t^3-15b^2t+20b^3$。Python 在 $|b|\le200000$ 的 400001 行上逐个搜索，在每行的三个整数单调区间中查找全部根。在这个分母范围内，三次方程恰有两个整数解 $(0,-1)$ 和 $(1,1)$。只有前者满足平方和条件，给出 $z=1$，后者的平方和等于 2。[整数搜索脚本](gaussian_cube_thue.py)
+
+为了让内核核验远超过逐行枚举的范围，每个分母带 $[L,U]$ 取三个最简分数 $p/q$，分别落在多项式三个实根的隔离区间中。证书逐个验证 $q>U$、$2q\le L^2$ 和 $U|P(p,q)|\le q^2$。对同区间内的候选 $t/b$，差 $q^3P(t,b)-b^3P(p,q)$ 分解为行列式 $qt-pb$ 与一个绝对值至少为 $3b^2q^2$ 的二次式的乘积。若 $|P(t,b)|=2$，该差的绝对值至多是 $2b^2q^2$，因此行列式为零。这与 $0<b<q$ 及 $p/q$ 已约分矛盾。13 个相邻的区间覆盖了 $100\le b\le10^{1000}$。更小的分母由内核有限检查覆盖，负分母通过同时取反归到正分母。Python 用十进制 Newton 迭代选择候选分数，Lean 用证书中的整数独立验证每个不等式。[分母区间的整数证书](Gacha/ThueGapData.lean) · [行列式估计](Gacha/ThueGapCert.lean) · [证书生成器](thue_gap_certificates.py)
+
+由于 $|b|\le z$ 且 $F_{14000}\le 10^{3000}$，上述证书排除了所有 $n\le14000$ 的奇数下标上的非平凡立方项。因此对 $5<p\le14000$ 的每个素数，$F_p$ 为素数当且仅当 $5\Lambda(F_p)>\log F_p$。文献已给出所有斐波那契完全幂的分类，本仓库对立方项的这条定量证明有明确上界。主猜想仍需证明整项在无界下标处取素值。[下标上界与权重判据](Gacha/BoundedOddFibCubes.lean) · [Bugeaud、Mignotte 与 Siksek 的完全幂分类](https://annals.math.princeton.edu/2006/163-3/p05)
+
+## 纯三次域下降中的整数系数
+
+Lagarias 与 Weisser 在 $\mathbf Q(\sqrt[3]{10})$ 中分解 $X^3-100=Y^2$。设 $\theta^3=10$，用 $\alpha=(A+B\theta+C\theta^2)/3$ 表示下降中的因子。在单位为 $\pm1$ 的分支，系数比较给出 $2AB+10C^2=0$ 和 $B^2+2AC=\pm9$。Lean 推出 $B\mid405$，检查剩下的整数情形，得到六个三元组 $(-5,1,1),(5,-1,-1),(-4,5,2),(4,-5,-2),(0,3,0),(0,-3,0)$。把单位的符号同时用于常数项和 $\theta^2$ 项，正的 $X$ 只能等于 5。[系数分类](Gacha/CubeDescentCases.lean) · [Lagarias 与 Weisser 原文，第 41 页](https://www.mathstat.dal.ca/FQ/Scanned/19-1/lagarias.pdf)
+
+第二分支的单位是 $\pm(23+11\theta+5\theta^2)/3$。展开单位乘以 $\alpha^2$ 后的分母为 27。$\theta$ 的系数为零，分子模 2 给出 $A$ 为偶数。常数项随之给出 $X$ 为偶数。这排除了 $X=5z^2$、$z$ 为奇数的情况。已验证的定理以存在上述两类表示之一为前提。若要沿这条纯三次域路线无条件应用它，仍需在 Lean 中证明相应的整数环、单位与分解结果。[带符号的条件定理](Gacha/CubeDescentReduction.lean)
 
 ## Lean 验证
 
@@ -522,7 +542,7 @@ Lean 为 `v4.33.1`，Mathlib 提交为 `0df444a360eaa60ab8c11dca51a86af692955474
 下列输出来自根目录的 `python scripts/audit.py`，包含 `lake build` 和逐个 `#print axioms`。原题作为命题定义保存。审计对象为本轮证明的定理和引理。
 
 ```text
-lake build final line: Build completed successfully (4076 jobs).
+lake build final line: Build completed successfully (4090 jobs).
 Raw #print axioms output:
 'MathGacha.tendsto_scaled_finiteAbelSum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.badFibIndex_progression_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -599,6 +619,8 @@ Raw #print axioms output:
 'MathGacha.fib_prime_indices_through_30' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fib_four_is_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fib_three_is_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.boundedOddFibCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.primeIndexFiveMangoldtUpTo14000' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fibFactorCastSign' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.factorListProductSigns' depends on axioms: [propext, Quot.sound]
 'MathGacha.fibResidueNegativeIff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -711,6 +733,20 @@ Raw #print axioms output:
 'MathGacha.finitePairError_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.coprimeDivisorReciprocal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.coprimePairMass_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.cube_case_one_B_dvd_405' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.cube_case_one_cube_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.cube_case_one_B_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.cube_case_one_B_abs_le_405' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.cube_case_one_C_abs_lt_200' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.cube_case_one_A_cube_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.cube_case_one_B_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.cube_case_one_no_cube_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.cube_case_one_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.cube_case_one_classification_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.cube_case_one_positive_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.cube_case_two_coefficient_expansion' depends on axioms: [propext]
+'MathGacha.cube_case_two_X_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.cube_descent_representation_forces_odd_root_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.orderUnitCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.largeOrderCertificateOfChecks' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.primeOfCubicOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -972,6 +1008,7 @@ Raw #print axioms output:
 'MathGacha.lucas_mod_four_shift' depends on axioms: [propext, Quot.sound]
 'MathGacha.lucas_mod_four_of_even_not_three' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fib_lucas_antiperiod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fibonacciOddCubeIffThueNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.badFibIndexLogWeight_div_log_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.goodFibIndexLogWeight_div_log_tendsto_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.notPrimeOfNegativeRowCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1005,6 +1042,11 @@ Raw #print axioms output:
 'MathGacha.fibRootsFromDiscriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fibRootsAtPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fibFrobeniusZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.gaussianCube_unit_fourth_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.gaussianCube_absorb_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.gaussianCube_im_thue' depends on axioms: [propext, Quot.sound]
+'MathGacha.gaussianCubePair_coprime' depends on axioms: [propext, Quot.sound]
+'MathGacha.gaussianCubePair_associated_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.gaussianFibOddEqSqAdd' depends on axioms: [propext, Quot.sound]
 'MathGacha.gaussianFibSuccessorCoprime' depends on axioms: [propext, Quot.sound]
 'MathGacha.gaussianFibPairNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1018,6 +1060,9 @@ Raw #print axioms output:
 'MathGacha.pellPairIffFibonacci' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.pellPairIffGaussianFibValue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.originalIffUnboundedGaussianFibPrimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.gaussianMordell_odd_ordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.gaussianCube_signed_factor_thue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.gaussianMordellIffThue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.orderDividesPrimeFactorSubOne' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.primeIffLargeOrderCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.evenCassini' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1778,6 +1823,21 @@ Raw #print axioms output:
 'MathGacha.squarefreePairMass_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.minusOneSquareAtOddIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.primeFactorAtOddIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.thueNoRootPosDenominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.thueBoundedSquareNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.thueGapBand_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.thueGapBands_exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.thueCubic_abs_two_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.thueQuadraticGap_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.thueQuadraticGap_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.thueQuadraticGap_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.thueGap_singleApproximant_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.thueTableCoverage' depends on axioms: [propext]
+'MathGacha.thueTableChecks' depends on axioms: [propext]
+'MathGacha.smallThueModuli_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.smallThueObstruction_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.thueSmallNoRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.thueSmallSquareNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.totientFourthMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.totientWeightedFilter' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.coprimeHarmonic_split' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1839,5 +1899,5 @@ Raw #print axioms output:
 'MathGacha.originalIffUnboundedMangoldtThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.primeMass_eq_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.originalIffNotSummableFibPrimeMass' depends on axioms: [propext, Classical.choice, Quot.sound]
-Audit passed: lake build; 1309 theorem/lemma axiom reports; 211 Lean files scanned.
+Audit passed: lake build; 1349 theorem/lemma axiom reports; 225 Lean files scanned.
 ```

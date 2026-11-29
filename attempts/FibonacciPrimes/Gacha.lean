@@ -69,3 +69,5 @@ import Gacha.AllIndexMangoldtUpper
 import Gacha.FixedModulusObstruction
 import Gacha.DyadicRoughWindows
 import Gacha.MangoldtCensus
+import Gacha.BoundedOddFibCubes
+import Gacha.CubeDescentReduction
