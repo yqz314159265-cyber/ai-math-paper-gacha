@@ -476,6 +476,16 @@ $F_{4723}$ 有 987 位。Morain 在 1990 年已证明它是素数，Dubner 与 K
 
 若 $N$ 为合数，由 $N\equiv-1\pmod G$ 能写成 $N=(Ga+1)(Gb-1)$，其中 $a,b>0$。不等式 $N<(G-1)^3$ 给出 $a,b<G$。写 $c=Gh+s$，$0\le s<G$。比较 $a,b$ 的大小可知 $s^2+4h$ 与 $(G-s)^2+4(h+1)$ 中至少一项等于 $(a+b)^2$。证书以整数平方根排除了这两种可能。[立方界判据](Gacha/CubicTraceOrder.lean) · [两个判别式](Gacha/TraceCubicArithmetic.lean) · [Python 重放](check_fib4723_trace.py)
 
+对 $2972\le n\le4722$，素数下标共有 207 个，其中 173 个对应项给出了真因子，余下 34 个违反了以 2 为底的费马同余。其余下标是合数，已由指标定理排除。结合前次通过的证书，$0\le n\le4723$ 中恰有 23 个素数值，最后两个位置是 2971 和 4723。[区间排除](Gacha/Negative4722.lean) · [完整分类](Gacha/Certified4723.lean) · [逐行重放](check_prefix4722.py)
+
+## 全部下标的 Mangoldt 权重上界
+
+设 $\varphi=(1+\sqrt5)/2$。对每个整数 $X\ge2$，有
+$$\sum_{6<n\le X}\Lambda(F_n)\le 8\log(\varphi)\,\frac{X^2}{\log X}.$$
+合数下标对该和式的贡献为零。素数下标的每一项至多是 $\log F_n\le n\log\varphi$，再用 Chebyshev 的素数计数上界求和即可。[Lean 证明](Gacha/AllIndexMangoldtUpper.lean)
+
+要推出原猜想，仍需给正部 $\max(3\Lambda(F_n)-\log F_n,0)$ 的部分和建立无界的下界。大小和小因子筛这两个条件无法单独给出下界。例如令 $Y=\lceil\varphi^{n/2}\rceil$，分别在 $(Y,2Y]$、$(2Y,4Y]$ 取素数 $q,r$。Bertrand 定理保证可作此选择。乘积 $qr$ 与 $F_n$ 同为 $\varphi^n$ 的常数倍量级，其最小素因子最终超过任意固定倍数的 $n\log n$，而 $\Lambda(qr)=0$。这个比较只涉及增长与小因子，后续下界需要利用斐波那契递推的其他性质。
+
 ## Lean 验证
 
 Lean 为 `v4.33.1`，Mathlib 提交为 `0df444a360eaa60ab8c11dca51a86af692955474`，与猜想池锁文件一致。全量 `lake exe cache get` 首次遇到 5 个传输失败，重试后 8,690 个缓存文件全部解压。对较大素数直接试除消耗过多内存，最终构建使用上述短证书。[依赖锁文件](../../lake-manifest.json) · [复现命令](../../README.md#复现本轮)
@@ -483,7 +493,7 @@ Lean 为 `v4.33.1`，Mathlib 提交为 `0df444a360eaa60ab8c11dca51a86af692955474
 下列输出来自根目录的 `python scripts/audit.py`，包含 `lake build` 和逐个 `#print axioms`。原题作为命题定义保存。审计对象为本轮证明的定理和引理。
 
 ```text
-lake build final line: Build completed successfully (4015 jobs).
+lake build final line: Build completed successfully (4035 jobs).
 Raw #print axioms output:
 'MathGacha.tendsto_scaled_finiteAbelSum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.badFibIndex_progression_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -552,6 +562,7 @@ Raw #print axioms output:
 'MathGacha.fibTripleExcess_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fibTripleExcess_eq_two_log_of_primeValue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.originalIffFibTripleExcessUnbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.allIndexMangoldtPrefixUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.averagePairBoundFromDen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.mapPowerTraceBits' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.mapBinaryPowerTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -566,6 +577,8 @@ Raw #print axioms output:
 'MathGacha.negativeFibFactorCountParity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.semiprimeFibFactorBranchPairing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fib_prime_indices_through_93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib_prime_indices_through_4723' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.card_fib_prime_indices_through_4723' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.lucasBasePrimes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.lucasCertificateTargets_sound' depends on axioms: [propext, Quot.sound]
 'MathGacha.lucasNodeBatch00_check' depends on axioms: [propext, Quot.sound]
@@ -925,6 +938,8 @@ Raw #print axioms output:
 'MathGacha.fib_lucas_antiperiod' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.badFibIndexLogWeight_div_log_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.goodFibIndexLogWeight_div_log_tendsto_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.notPrimeOfNegativeRowCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.notPrimeOfNonPrimeRows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fourBoundaryFibDvdIffNonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fourBoundaryQModEight' depends on axioms: [propext, Quot.sound]
 'MathGacha.fourBoundaryFibDvdOfNonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1336,6 +1351,73 @@ Raw #print axioms output:
 'MathGacha.noFibPrimeRangeGroup16' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.noFibPrimeFrom1001Through2970' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fib_prime_indices_through_2971' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4722FermatAt3001' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722FermatAt3079' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722RejectBlock00' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722NoPrimeBlock00' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4722FermatAt3167' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722FermatAt3181' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722FermatAt3203' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722RejectBlock01' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722NoPrimeBlock01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4722FermatAt3251' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722FermatAt3271' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722RejectBlock02' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722NoPrimeBlock02' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4722FermatAt3343' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722FermatAt3361' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722FermatAt3391' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722RejectBlock03' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722NoPrimeBlock03' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4722FermatAt3491' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722RejectBlock04' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722NoPrimeBlock04' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4722FermatAt3547' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722FermatAt3581' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722RejectBlock05' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722NoPrimeBlock05' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4722FermatAt3671' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722FermatAt3691' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722FermatAt3719' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722FermatAt3727' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722RejectBlock06' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722NoPrimeBlock06' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4722FermatAt3767' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722FermatAt3803' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722RejectBlock07' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722NoPrimeBlock07' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4722FermatAt3863' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722FermatAt3881' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722FermatAt3919' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722RejectBlock08' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722NoPrimeBlock08' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4722FermatAt4001' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722FermatAt4013' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722FermatAt4049' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722RejectBlock09' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722NoPrimeBlock09' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4722FermatAt4073' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722FermatAt4099' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722FermatAt4127' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722FermatAt4133' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722RejectBlock10' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722NoPrimeBlock10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4722FermatAt4243' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722RejectBlock11' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722NoPrimeBlock11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4722FermatAt4273' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722FermatAt4289' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722RejectBlock12' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722NoPrimeBlock12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4722FermatAt4483' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722RejectBlock13' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722NoPrimeBlock13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4722FermatAt4583' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722RejectBlock14' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722NoPrimeBlock14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4722RejectBlock15' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4722NoPrimeBlock15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.noFibPrimeFrom2972Through4722' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.oddFibCubeIffMordell' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.cubeBaseOfMordellList' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.lucasOfSuccessor' depends on axioms: [propext, Quot.sound]
@@ -1617,5 +1699,5 @@ Raw #print axioms output:
 'MathGacha.originalIffUnboundedMangoldtThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.primeMass_eq_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.originalIffNotSummableFibPrimeMass' depends on axioms: [propext, Classical.choice, Quot.sound]
-Audit passed: lake build; 1126 theorem/lemma axiom reports; 151 Lean files scanned.
+Audit passed: lake build; 1198 theorem/lemma axiom reports; 171 Lean files scanned.
 ```
