@@ -466,6 +466,16 @@ Python 枚举素数 $7\le p\le100000$、偶数 $2\le k\le256$ 和两种符号，
 
 在斜率筛里还可以精确计算一个平均值。对有限素数集 $S$ 令 $P=\prod_{\ell\in S}\ell$。在模 $P$ 的全部剩余类上，权重 $\prod_{\ell\in S,\ \ell\mid k}1/\ell$ 的平均值恰为 $\prod_{\ell\in S}(1-1/\ell+1/\ell^2)$。中国剩余定理把这个有限和拆成各素数的局部和。把此节省量用于真实素数对，仍需前一节所述的分布估计。[完整周期的平均值](Gacha/ActivePrimeWeight.lean)
 
+## 第 4723 项的素性证书
+
+$F_{4723}$ 有 987 位。Morain 在 1990 年已证明它是素数，Dubner 与 Keller 在 1999 年的论文中记录了这一结果。本项目给出一份可独立重放的数论证书，由 Lean 从斐波那契递推验证到最终的素性定理。[Dubner 与 Keller 原文](https://citeseerx.ist.psu.edu/document?doi=4df3f6dbcd1c7400e235bac08a8cd9c415b9dd6e&repid=rep1&type=pdf) · [Lean 定理](Gacha/F4723Result.lean)
+
+令 $N=F_{4723}$，$L_k=F_{k-1}+F_{k+1}$，$R=(L_{787}^2+1)/2$。$R$ 有 329 位。对 $R-1$ 的部分分解给出一个 128 位的已知阶 $d$，满足 $d^3>R$。Python 用试除验证 32 个小素数，再递归验证 15 个 Lucas 素性证书。Lean 用另外 42 个 Lucas 节点把这 32 个小素数归约到不超过 19 的素数。模幂、最大公因数和非平方判别给出 $R$ 的素性。[数据](fib4723_recursive_certificate.json) · [辅助素数的 Lean 证明](Gacha/F4723RecursiveFactors.lean) · [整数阶判据](Gacha/CubicCertificate.lean)
+
+取 $G=4723R$、$c=(N+1)/G$。在模 $N$ 的环中，用 $D_0(t)=2$、$D_1(t)=t$、$D_{j+2}(t)=tD_{j+1}(t)-D_j(t)$ 计算 $t=D_c(-7/3)$。证书验证 $D_G(t)=2$，且对 $r=4723,R$ 都有 $\gcd(D_{G/r}(t)-2,N)=1$。因此对每个素因子 $q\mid N$，二次方程 $u+u^{-1}=t$ 在有限域代数闭包中的根有阶 $G$。Frobenius 使 $u$ 固定或变成 $u^{-1}$，所以 $G\mid q-1$ 或 $G\mid q+1$。[迹与阶的证明](Gacha/TraceOrderCertificate.lean) · [本题数值检查](Gacha/F4723TraceData.lean)
+
+若 $N$ 为合数，由 $N\equiv-1\pmod G$ 能写成 $N=(Ga+1)(Gb-1)$，其中 $a,b>0$。不等式 $N<(G-1)^3$ 给出 $a,b<G$。写 $c=Gh+s$，$0\le s<G$。比较 $a,b$ 的大小可知 $s^2+4h$ 与 $(G-s)^2+4(h+1)$ 中至少一项等于 $(a+b)^2$。证书以整数平方根排除了这两种可能。[立方界判据](Gacha/CubicTraceOrder.lean) · [两个判别式](Gacha/TraceCubicArithmetic.lean) · [Python 重放](check_fib4723_trace.py)
+
 ## Lean 验证
 
 Lean 为 `v4.33.1`，Mathlib 提交为 `0df444a360eaa60ab8c11dca51a86af692955474`，与猜想池锁文件一致。全量 `lake exe cache get` 首次遇到 5 个传输失败，重试后 8,690 个缓存文件全部解压。对较大素数直接试除消耗过多内存，最终构建使用上述短证书。[依赖锁文件](../../lake-manifest.json) · [复现命令](../../README.md#复现本轮)
@@ -473,7 +483,7 @@ Lean 为 `v4.33.1`，Mathlib 提交为 `0df444a360eaa60ab8c11dca51a86af692955474
 下列输出来自根目录的 `python scripts/audit.py`，包含 `lake build` 和逐个 `#print axioms`。原题作为命题定义保存。审计对象为本轮证明的定理和引理。
 
 ```text
-lake build final line: Build completed successfully (4003 jobs).
+lake build final line: Build completed successfully (4015 jobs).
 Raw #print axioms output:
 'MathGacha.tendsto_scaled_finiteAbelSum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.badFibIndex_progression_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -543,6 +553,9 @@ Raw #print axioms output:
 'MathGacha.fibTripleExcess_eq_two_log_of_primeValue' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.originalIffFibTripleExcessUnbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.averagePairBoundFromDen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.mapPowerTraceBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.mapBinaryPowerTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.binaryPowerTraceOfPair' depends on axioms: [propext, Quot.sound]
 'MathGacha.fib_prime_indices_through_30' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fib_four_is_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fib_three_is_two' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -660,6 +673,7 @@ Raw #print axioms output:
 'MathGacha.largeOrderCertificateOfChecks' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.primeOfCubicOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.primeOfCubicOrderSqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.primeOfCubicTraceOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.modulusExponentialLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fourthPowerBelowFib' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.dirichletCutoffBelowSquareRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -761,6 +775,117 @@ Raw #print axioms output:
 'MathGacha.fib2971Unit20' does not depend on any axioms
 'MathGacha.fib2971OrderCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fib2971Prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723SmallPrimesPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723LeafPrefix00_prime' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723LeafBatch00_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723LeafBatch00_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723LeafPrefix01_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723LeafBatch01_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723LeafBatch01_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723LeafPrefix02_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723LeafBatch02_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723LeafBatch02_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723LeafPrefix03_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723LeafBatch03_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723LeafBatch03_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723LeafPrefix04_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723LeafBatch04_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723LeafBatch04_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723LeafPrefix05_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723LeafBatch05_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723LeafBatch05_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723LeafPrefix06_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723LeafBatch06_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723LeafBatch06_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723LeafPrefix07_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723LeafBatch07_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723LeafBatch07_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723LeafPrefix08_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723LeafBatch08_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723LeafBatch08_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723LeafPrefix09_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723LeafKnownFinal_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723LeavesPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Known00_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Batch00_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723Batch00_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Known01_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Batch01_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723Batch01_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Known02_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Batch02_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723Batch02_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Known03_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Batch03_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723Batch03_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Known04_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Batch04_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723Batch04_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Known05_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Batch05_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723Batch05_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Known06_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Batch06_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723Batch06_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Known07_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Batch07_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723Batch07_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Known08_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Batch08_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723Batch08_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Known09_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Batch09_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723Batch09_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Known10_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Batch10_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723Batch10_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Known11_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Batch11_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723Batch11_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Known12_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Batch12_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723Batch12_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Known13_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Batch13_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723Batch13_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Known14_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Batch14_check' depends on axioms: [propext, Quot.sound]
+'MathGacha.f4723Batch14_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Known15_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723OrderFactorsPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723Unit00' does not depend on any axioms
+'MathGacha.f4723Unit01' does not depend on any axioms
+'MathGacha.f4723Unit02' does not depend on any axioms
+'MathGacha.f4723Unit03' does not depend on any axioms
+'MathGacha.f4723Unit04' does not depend on any axioms
+'MathGacha.f4723Unit05' does not depend on any axioms
+'MathGacha.f4723Unit06' does not depend on any axioms
+'MathGacha.f4723Unit07' does not depend on any axioms
+'MathGacha.f4723Unit08' does not depend on any axioms
+'MathGacha.f4723Unit09' does not depend on any axioms
+'MathGacha.f4723Unit10' does not depend on any axioms
+'MathGacha.f4723Unit11' does not depend on any axioms
+'MathGacha.f4723Unit12' does not depend on any axioms
+'MathGacha.f4723Unit13' does not depend on any axioms
+'MathGacha.f4723Unit14' does not depend on any axioms
+'MathGacha.f4723Unit15' does not depend on any axioms
+'MathGacha.f4723Unit16' does not depend on any axioms
+'MathGacha.f4723ResiduePower' does not depend on any axioms
+'MathGacha.f4723CofactorDivision' depends on axioms: [propext]
+'MathGacha.f4723OrderCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.f4723DiscriminantCheck' depends on axioms: [propext]
+'MathGacha.f4723PrimeR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4723_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4723Value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4723Factorization' depends on axioms: [propext]
+'MathGacha.fib4723TraceSeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4723TraceFromSeed' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4723TraceOrder' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib4723TraceUnit4723' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4723TraceUnitR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4723CubicBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4723DiscriminantsNonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib4723TraceCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fibMulFirstOrder' depends on axioms: [propext, Quot.sound]
 'MathGacha.fibQuotientGcd' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fibPrimePowerAtMultiple' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1475,6 +1600,14 @@ Raw #print axioms output:
 'MathGacha.exists_good_from_cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.exists_good_prime_from_pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.sum_pair_upper_on_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.traceCubicDiscriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.oppositeFactorMultipliers' depends on axioms: [propext, Quot.sound]
+'MathGacha.cubicMultiplierBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.traceOrderBranches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.traceOrderBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.traceOrderDividesPrimeNeighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.traceOrderLePrimeFactorSucc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.primeOfTraceOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.finiteField_image_iff_frobenius_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.exists_unit_with_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.inverseTrace_eq_iff_eq_or_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1484,5 +1617,5 @@ Raw #print axioms output:
 'MathGacha.originalIffUnboundedMangoldtThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.primeMass_eq_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.originalIffNotSummableFibPrimeMass' depends on axioms: [propext, Classical.choice, Quot.sound]
-Audit passed: lake build; 1003 theorem/lemma axiom reports; 139 Lean files scanned.
+Audit passed: lake build; 1126 theorem/lemma axiom reports; 151 Lean files scanned.
 ```
