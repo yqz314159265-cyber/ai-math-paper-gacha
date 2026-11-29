@@ -1,5 +1,14 @@
 {
   "attempts": {
+    "8398d9403180c804510f": {
+      "answer_placeholder": false,
+      "declaration_header": "theorem green_68.variants.blocking_set :\n    ∃ p₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime], p₀ ≤ p →\n      ¬ ∃ B : Set (Projectivization (ZMod p) (Fin 3 → ZMod p)),\n        ∀ W : Submodule (ZMod p) (Fin 3 → ZMod p), Module.finrank (ZMod p) W = 2 →\n          1 ≤ Set.ncard {x ∈ B | x.submodule ≤ W} ∧ Set.ncard {x ∈ B | x.submodule ≤ W} ≤ 1000",
+      "git_blob": "28f35fd906d3663b8dbdde20790c7bf813968de2",
+      "line": 166,
+      "path": "FormalConjectures/GreensOpenProblems/68.lean",
+      "question_value": false,
+      "source_name": "Green68.green_68.variants.blocking_set"
+    },
     "851fab76d710768d7849": {
       "answer_placeholder": false,
       "declaration_header": "theorem erdos_951.variants.beurling :\n    ∀ a : ℕ → ℝ, IsBeurlingPrimes a →\n      ((fun x => ({k : ℕ →₀ ℕ | beurlingInteger a k ≤ x}.ncard : ℝ) - x) =o[atTop] Real.log) →\n      a = Nat.cast ∘ Nat.nth Nat.Prime",
@@ -80,6 +89,15 @@
       "path": "FormalConjectures/ErdosProblems/1189.lean",
       "question_value": true,
       "source_name": "Erdos1189.erdos_1189.parts.iii"
+    },
+    "b68352c946b997a1ffa3": {
+      "answer_placeholder": false,
+      "declaration_header": "theorem infinitely_many_pierpont_primes :\n    Set.Infinite {p : ℕ | IsPierpontPrime p}",
+      "git_blob": "352e62af095089f457e903602dda0e85b66fdcf3",
+      "line": 51,
+      "path": "FormalConjectures/Wikipedia/PierpontPrime.lean",
+      "question_value": false,
+      "source_name": "PierpontPrime.infinitely_many_pierpont_primes"
     },
     "dafc703f727a0e3db5de": {
       "answer_placeholder": false,

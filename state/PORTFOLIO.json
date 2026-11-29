@@ -1,7 +1,336 @@
 {
   "attempts": {
-    "851fab76d710768d7849": {
+    "8398d9403180c804510f": {
       "actual_status": "working",
+      "discovered_round": 33,
+      "draw": {
+        "candidate_shortlist_sha256": "a08a74bd7a2433e0efc67d90b1c38bcfdbcf5ba922e6650b444b09148ffdadb1",
+        "candidates": [
+          {
+            "id": "8398d9403180c804510f",
+            "name": "Green68.green_68.variants.blocking_set",
+            "path": "FormalConjectures/GreensOpenProblems/68.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "statement",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                },
+                {
+                  "field": "declaration_header",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                },
+                {
+                  "field": "statement",
+                  "term": "≤",
+                  "topic": "inequalities"
+                },
+                {
+                  "field": "declaration_header",
+                  "term": "≤",
+                  "topic": "inequalities"
+                }
+              ],
+              "reason": "number_theory matched statement:Prime, declaration_header:Prime; inequalities matched statement:≤, declaration_header:≤",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "number_theory",
+                "inequalities"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 60.0,
+            "source_ids": [
+              "8398d9403180c804510f"
+            ],
+            "tier": "T2"
+          },
+          {
+            "id": "24881499eada87484b70",
+            "name": "WrittenOnTheWallII.GraphConjecture372.conjecture372.variants.regularized",
+            "path": "FormalConjectures/WrittenOnTheWallII/GraphConjecture372.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "path",
+                  "term": "Graph",
+                  "topic": "graph_theory"
+                },
+                {
+                  "field": "name",
+                  "term": "Graph",
+                  "topic": "graph_theory"
+                },
+                {
+                  "field": "statement",
+                  "term": "vertex",
+                  "topic": "graph_theory"
+                },
+                {
+                  "field": "statement",
+                  "term": "≤",
+                  "topic": "inequalities"
+                },
+                {
+                  "field": "declaration_header",
+                  "term": "≤",
+                  "topic": "inequalities"
+                }
+              ],
+              "reason": "graph_theory matched path:Graph, name:Graph, statement:vertex; inequalities matched statement:≤, declaration_header:≤",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "graph_theory",
+                "inequalities"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 93.0,
+            "source_ids": [
+              "24881499eada87484b70"
+            ],
+            "tier": "T1"
+          },
+          {
+            "id": "8eb010b7c05010f339e3",
+            "name": "OeisA179524.conjecture2",
+            "path": "FormalConjectures/OEIS/179524.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "declaration_header",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                }
+              ],
+              "reason": "number_theory matched declaration_header:Prime",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "number_theory"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 74.0,
+            "source_ids": [
+              "8eb010b7c05010f339e3"
+            ],
+            "tier": "T2"
+          }
+        ],
+        "draw_protocol": "gacha-draw-v1.1-three-candidates",
+        "eligible_pool_sha256": "1fd3c4b9eb6894f88def36038975d51e9daabe051e8c5d42e8c4678c57aa1dbb",
+        "pool_size": 1657,
+        "preference_reason": "889 of 1657 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+        "preference_rule_version": "math-topics-keywords-v1",
+        "preferred_pool_sha256": "01693f25ed6c84eb1e1b5697beee4002c1d6e445e9ae539908012529432b99f6",
+        "preferred_pool_size": 889,
+        "round": 42,
+        "seed_material": "'c93e7da29af3e1c8'\u000042",
+        "seed_sha256": "bd5e1d7c5c5499689c8b52f862fbc5fd155505b6bea6f55468bcb2cefe163726",
+        "selected_id": "8398d9403180c804510f",
+        "selected_index": 0,
+        "shortlist_sha256": "3e562237c6a43c043c929e5626b8ce3a522582249846a201d12240b45be94833",
+        "snapshot_round": 33
+      },
+      "id": "8398d9403180c804510f",
+      "mainline": "",
+      "name": "Green68.green_68.variants.blocking_set",
+      "next_action": "在有限着色样本空间形式化空线与过密线的计数，再与射影平面的线数和每线点数连接。",
+      "owner": "kernel-sprint",
+      "path": "FormalConjectures/GreensOpenProblems/68.lean",
+      "rationale": "Selected by uniform choice from 3 displayed candidates. 889 of 1657 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+      "rounds": [
+        {
+          "action": "Bound to actual owner kernel-sprint",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "event_id": "8398d9403180c804510f:42:1",
+          "owner": "kernel-sprint",
+          "round": 42
+        },
+        {
+          "action": "Uniformly drawn and bound from scout snapshot",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "details": {
+            "candidate_shortlist_sha256": "a08a74bd7a2433e0efc67d90b1c38bcfdbcf5ba922e6650b444b09148ffdadb1",
+            "candidates": [
+              {
+                "id": "8398d9403180c804510f",
+                "name": "Green68.green_68.variants.blocking_set",
+                "path": "FormalConjectures/GreensOpenProblems/68.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "statement",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    },
+                    {
+                      "field": "declaration_header",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    },
+                    {
+                      "field": "statement",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    },
+                    {
+                      "field": "declaration_header",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    }
+                  ],
+                  "reason": "number_theory matched statement:Prime, declaration_header:Prime; inequalities matched statement:≤, declaration_header:≤",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "number_theory",
+                    "inequalities"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 60.0,
+                "source_ids": [
+                  "8398d9403180c804510f"
+                ],
+                "tier": "T2"
+              },
+              {
+                "id": "24881499eada87484b70",
+                "name": "WrittenOnTheWallII.GraphConjecture372.conjecture372.variants.regularized",
+                "path": "FormalConjectures/WrittenOnTheWallII/GraphConjecture372.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "path",
+                      "term": "Graph",
+                      "topic": "graph_theory"
+                    },
+                    {
+                      "field": "name",
+                      "term": "Graph",
+                      "topic": "graph_theory"
+                    },
+                    {
+                      "field": "statement",
+                      "term": "vertex",
+                      "topic": "graph_theory"
+                    },
+                    {
+                      "field": "statement",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    },
+                    {
+                      "field": "declaration_header",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    }
+                  ],
+                  "reason": "graph_theory matched path:Graph, name:Graph, statement:vertex; inequalities matched statement:≤, declaration_header:≤",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "graph_theory",
+                    "inequalities"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 93.0,
+                "source_ids": [
+                  "24881499eada87484b70"
+                ],
+                "tier": "T1"
+              },
+              {
+                "id": "8eb010b7c05010f339e3",
+                "name": "OeisA179524.conjecture2",
+                "path": "FormalConjectures/OEIS/179524.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "declaration_header",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    }
+                  ],
+                  "reason": "number_theory matched declaration_header:Prime",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "number_theory"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 74.0,
+                "source_ids": [
+                  "8eb010b7c05010f339e3"
+                ],
+                "tier": "T2"
+              }
+            ],
+            "draw_protocol": "gacha-draw-v1.1-three-candidates",
+            "eligible_pool_sha256": "1fd3c4b9eb6894f88def36038975d51e9daabe051e8c5d42e8c4678c57aa1dbb",
+            "pool_size": 1657,
+            "preference_reason": "889 of 1657 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+            "preference_rule_version": "math-topics-keywords-v1",
+            "preferred_pool_sha256": "01693f25ed6c84eb1e1b5697beee4002c1d6e445e9ae539908012529432b99f6",
+            "preferred_pool_size": 889,
+            "round": 42,
+            "seed_material": "'c93e7da29af3e1c8'\u000042",
+            "seed_sha256": "bd5e1d7c5c5499689c8b52f862fbc5fd155505b6bea6f55468bcb2cefe163726",
+            "selected_id": "8398d9403180c804510f",
+            "selected_index": 0,
+            "shortlist_sha256": "3e562237c6a43c043c929e5626b8ce3a522582249846a201d12240b45be94833",
+            "snapshot_round": 33
+          },
+          "event_id": "8398d9403180c804510f:42:2",
+          "owner": "kernel-sprint",
+          "round": 42
+        },
+        {
+          "action": "Promoted T2 → T4",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "details": {
+            "reason": "Green 原始问题第68题评论记录的是对所有充分大素数的阻塞集猜想，有限样例只能约束阈值。先研究可显式验证的有限边界。"
+          },
+          "event_id": "8398d9403180c804510f:44:3",
+          "owner": null,
+          "round": 44
+        },
+        {
+          "action": "逐行点数 p+1、p<1000 时的全平面阻塞集及阈值>997 已通过全库构建和公理检查。精确有理数检验了随机选点估计中的两个常数。",
+          "actual_status": "working",
+          "decision_status": "open",
+          "details": {
+            "actual_status": "working",
+            "evidence_ref": null,
+            "proposed_outcome": null
+          },
+          "event_id": "8398d9403180c804510f:52:4",
+          "owner": "kernel-sprint",
+          "round": 52,
+          "route": "射影线计数与有限着色并合界"
+        }
+      ],
+      "routes": [
+        "射影线计数与有限着色并合界"
+      ],
+      "score": 60.0,
+      "source": {
+        "scan_root": "upstream"
+      },
+      "source_ids": [
+        "8398d9403180c804510f"
+      ],
+      "status": "open",
+      "tier": "T4",
+      "validation_status": "Partial"
+    },
+    "851fab76d710768d7849": {
+      "actual_status": "paused",
       "discovered_round": 33,
       "draw": {
         "candidate_shortlist_sha256": "31c497f5ed755deaf3adc6aac440c3ee639d3c934156daff3d67ad4cf46e6b09",
@@ -137,8 +466,8 @@
       "id": "851fab76d710768d7849",
       "mainline": "",
       "name": "Erdos951.erdos_951.variants.beurling",
-      "next_action": "用有限支撑指数向量的乘法公式核验加入 4 时的重复表示，再轮换难题席位。",
-      "owner": "sprint-envelope",
+      "next_action": "将排除额外生成元的有限集结论连接到全体小于 X 的指数向量，并处理一般 o(log x) 假设。",
+      "owner": null,
       "path": "FormalConjectures/ErdosProblems/951.lean",
       "rationale": "Selected by uniform choice from 3 displayed candidates. 890 of 1658 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
       "rounds": [
@@ -313,10 +642,25 @@
           "owner": "sprint-envelope",
           "round": 40,
           "route": "普通素数加生成元 4 时，以两种不同指数向量构造同值，证明计数误差至少线性增长。"
+        },
+        {
+          "action": "Lean 已编译一般碰撞及有界碰撞，对任意第 2 坐标为零的有限向量集，两个像不交且其并集大小恰为原集两倍。",
+          "actual_status": "paused",
+          "decision_status": "open",
+          "details": {
+            "actual_status": "paused",
+            "evidence_ref": null,
+            "proposed_outcome": null
+          },
+          "event_id": "851fab76d710768d7849:43:5",
+          "owner": "sprint-envelope",
+          "round": 43,
+          "route": "两种指数平移与有限集计数"
         }
       ],
       "routes": [
-        "普通素数加生成元 4 时，以两种不同指数向量构造同值，证明计数误差至少线性增长。"
+        "普通素数加生成元 4 时，以两种不同指数向量构造同值，证明计数误差至少线性增长。",
+        "两种指数平移与有限集计数"
       ],
       "score": 80.0,
       "source": {
@@ -391,13 +735,13 @@
       "validation_status": "Partial"
     },
     "FibonacciPrimes": {
-      "actual_status": "paused",
+      "actual_status": "working",
       "discovered_round": 2,
       "id": "FibonacciPrimes",
       "mainline": "",
       "name": "FibonacciPrimes.fib_primes_infinite",
       "next_action": "下次轮换检验双剩余类中的素因子数目，寻找超出必要条件的密度信息。",
-      "owner": null,
+      "owner": "moonshot-parity",
       "rationale": "接续已验 1379 个定理和引理的旧档；固定截断完整周期平均无法迁移到素数下标。",
       "rounds": [
         {
@@ -460,6 +804,30 @@
           "owner": "moonshot-parity",
           "round": 37,
           "route": "由现有乘数模 4 的分类得到 q≡1 或 2p−1 (mod 4p)，再限制有限乘积的支撑。"
+        },
+        {
+          "action": "Bound to actual owner moonshot-parity",
+          "actual_status": "working",
+          "decision_status": "open",
+          "event_id": "FibonacciPrimes:47:6",
+          "owner": "moonshot-parity",
+          "round": 47
+        },
+        {
+          "action": "Released by T3/T4 hard-cap rebalance",
+          "actual_status": "queued",
+          "decision_status": "open",
+          "event_id": "FibonacciPrimes:49:7",
+          "owner": "moonshot-parity",
+          "round": 49
+        },
+        {
+          "action": "Bound to actual owner moonshot-parity",
+          "actual_status": "working",
+          "decision_status": "open",
+          "event_id": "FibonacciPrimes:51:8",
+          "owner": "moonshot-parity",
+          "round": 51
         }
       ],
       "routes": [
@@ -5287,13 +5655,13 @@
       "validation_status": "Solved"
     },
     "WOWII-133": {
-      "actual_status": "working",
+      "actual_status": "paused",
       "discovered_round": 5,
       "id": "WOWII-133",
       "mainline": "",
       "name": "WrittenOnTheWallII.GraphConjecture133.conjecture133",
-      "next_action": "验证测地支撑列表，求无四边形图两个不等式版本的精确裕量。",
-      "owner": "sprint-limits",
+      "next_action": "对树证明局部独立数均值等于 2−2/n，并将中心点的半径与直径路径长度联系起来。",
+      "owner": null,
       "rationale": "有限图枚举能同时比较上游指数公式和文献的指示函数，并检验边界。",
       "rounds": [
         {
@@ -5328,11 +5696,26 @@
           "owner": "sprint-limits",
           "round": 29,
           "route": "根据测地线支撑点的次序证明诱导路径，独立搜索至少八个顶点的无四边形图。"
+        },
+        {
+          "action": "已核验含四边形分支和上一轮的测地路径下界。补查全部 995 个 2 至 7 阶连通图，排列检验四边形后原断言均无数值反例。",
+          "actual_status": "paused",
+          "decision_status": "open",
+          "details": {
+            "actual_status": "paused",
+            "evidence_ref": null,
+            "proposed_outcome": null
+          },
+          "event_id": "WOWII-133:45:4",
+          "owner": "sprint-limits",
+          "round": 45,
+          "route": "诱导路径与无四边形树"
         }
       ],
       "routes": [
         "标号图穷举，核对公式",
-        "根据测地线支撑点的次序证明诱导路径，独立搜索至少八个顶点的无四边形图。"
+        "根据测地线支撑点的次序证明诱导路径，独立搜索至少八个顶点的无四边形图。",
+        "诱导路径与无四边形树"
       ],
       "score": 0,
       "source": {
@@ -5502,8 +5885,323 @@
       "tier": "T3",
       "validation_status": "Partial"
     },
+    "b68352c946b997a1ffa3": {
+      "actual_status": "paused",
+      "discovered_round": 33,
+      "draw": {
+        "candidate_shortlist_sha256": "033afcf90399712dfcb543e38e97b748f6b68f1fd7fa06a470ad0042f99447bf",
+        "candidates": [
+          {
+            "id": "e49b2f6429575553da65",
+            "name": "SternPrime.stern_primes_finite",
+            "path": "FormalConjectures/Wikipedia/SternPrime.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "path",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                },
+                {
+                  "field": "name",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                },
+                {
+                  "field": "statement",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                }
+              ],
+              "reason": "number_theory matched path:Prime, name:Prime, statement:Prime",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "number_theory"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 100.0,
+            "source_ids": [
+              "e49b2f6429575553da65"
+            ],
+            "tier": "T1"
+          },
+          {
+            "id": "1996c86d3c59058c0b20",
+            "name": "SmarandacheWellinPrime.conjecture",
+            "path": "FormalConjectures/Other/SmarandacheWellinPrime.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "path",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                },
+                {
+                  "field": "name",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                },
+                {
+                  "field": "statement",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                }
+              ],
+              "reason": "number_theory matched path:Prime, name:Prime, statement:Prime",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "number_theory"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 92.0,
+            "source_ids": [
+              "1996c86d3c59058c0b20"
+            ],
+            "tier": "T1"
+          },
+          {
+            "id": "b68352c946b997a1ffa3",
+            "name": "PierpontPrime.infinitely_many_pierpont_primes",
+            "path": "FormalConjectures/Wikipedia/PierpontPrime.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "path",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                },
+                {
+                  "field": "name",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                },
+                {
+                  "field": "statement",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                }
+              ],
+              "reason": "number_theory matched path:Prime, name:Prime, statement:Prime",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "number_theory"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 92.0,
+            "source_ids": [
+              "b68352c946b997a1ffa3"
+            ],
+            "tier": "T1"
+          }
+        ],
+        "draw_protocol": "gacha-draw-v1.1-three-candidates",
+        "eligible_pool_sha256": "2c0e66ec3385c3f415f93e376ce81c6a9d1dd89ae7dddce520274b1ebab57050",
+        "pool_size": 1656,
+        "preference_reason": "888 of 1656 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+        "preference_rule_version": "math-topics-keywords-v1",
+        "preferred_pool_sha256": "50a10b2f5921d1c9559cd6c7c3279097d38dd7c022f249c2fb1ba3c54f98b831",
+        "preferred_pool_size": 888,
+        "round": 48,
+        "seed_material": "'c93e7da29af3e1c8'\u000048",
+        "seed_sha256": "6cbd015c68a0fb9bf95adcc9840335da1a5d68fc271f9b1f620e7cb0c5069327",
+        "selected_id": "b68352c946b997a1ffa3",
+        "selected_index": 2,
+        "shortlist_sha256": "46a9d1780b401dd93669329a8800fc036aded28b43b4f404288716497a3a18e8",
+        "snapshot_round": 33
+      },
+      "id": "b68352c946b997a1ffa3",
+      "mainline": "",
+      "name": "PierpontPrime.infinitely_many_pierpont_primes",
+      "next_action": "对 (a,b) 同有大于一的奇因子时的复合分解进行机械核证，随后给出可复算的筛选计数。",
+      "owner": null,
+      "path": "FormalConjectures/Wikipedia/PierpontPrime.lean",
+      "rationale": "Selected by uniform choice from 3 displayed candidates. 888 of 1656 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+      "rounds": [
+        {
+          "action": "Bound to actual owner sprint-prefix",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "event_id": "b68352c946b997a1ffa3:48:1",
+          "owner": "sprint-prefix",
+          "round": 48
+        },
+        {
+          "action": "Uniformly drawn and bound from scout snapshot",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "details": {
+            "candidate_shortlist_sha256": "033afcf90399712dfcb543e38e97b748f6b68f1fd7fa06a470ad0042f99447bf",
+            "candidates": [
+              {
+                "id": "e49b2f6429575553da65",
+                "name": "SternPrime.stern_primes_finite",
+                "path": "FormalConjectures/Wikipedia/SternPrime.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "path",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    },
+                    {
+                      "field": "name",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    },
+                    {
+                      "field": "statement",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    }
+                  ],
+                  "reason": "number_theory matched path:Prime, name:Prime, statement:Prime",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "number_theory"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 100.0,
+                "source_ids": [
+                  "e49b2f6429575553da65"
+                ],
+                "tier": "T1"
+              },
+              {
+                "id": "1996c86d3c59058c0b20",
+                "name": "SmarandacheWellinPrime.conjecture",
+                "path": "FormalConjectures/Other/SmarandacheWellinPrime.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "path",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    },
+                    {
+                      "field": "name",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    },
+                    {
+                      "field": "statement",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    }
+                  ],
+                  "reason": "number_theory matched path:Prime, name:Prime, statement:Prime",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "number_theory"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 92.0,
+                "source_ids": [
+                  "1996c86d3c59058c0b20"
+                ],
+                "tier": "T1"
+              },
+              {
+                "id": "b68352c946b997a1ffa3",
+                "name": "PierpontPrime.infinitely_many_pierpont_primes",
+                "path": "FormalConjectures/Wikipedia/PierpontPrime.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "path",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    },
+                    {
+                      "field": "name",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    },
+                    {
+                      "field": "statement",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    }
+                  ],
+                  "reason": "number_theory matched path:Prime, name:Prime, statement:Prime",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "number_theory"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 92.0,
+                "source_ids": [
+                  "b68352c946b997a1ffa3"
+                ],
+                "tier": "T1"
+              }
+            ],
+            "draw_protocol": "gacha-draw-v1.1-three-candidates",
+            "eligible_pool_sha256": "2c0e66ec3385c3f415f93e376ce81c6a9d1dd89ae7dddce520274b1ebab57050",
+            "pool_size": 1656,
+            "preference_reason": "888 of 1656 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+            "preference_rule_version": "math-topics-keywords-v1",
+            "preferred_pool_sha256": "50a10b2f5921d1c9559cd6c7c3279097d38dd7c022f249c2fb1ba3c54f98b831",
+            "preferred_pool_size": 888,
+            "round": 48,
+            "seed_material": "'c93e7da29af3e1c8'\u000048",
+            "seed_sha256": "6cbd015c68a0fb9bf95adcc9840335da1a5d68fc271f9b1f620e7cb0c5069327",
+            "selected_id": "b68352c946b997a1ffa3",
+            "selected_index": 2,
+            "shortlist_sha256": "46a9d1780b401dd93669329a8800fc036aded28b43b4f404288716497a3a18e8",
+            "snapshot_round": 33
+          },
+          "event_id": "b68352c946b997a1ffa3:48:2",
+          "owner": "sprint-prefix",
+          "round": 48
+        },
+        {
+          "action": "Promoted T1 → T4",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "details": {
+            "reason": "两个不受限指数上要求素数无穷，与源文献中的 Pierpont 素数猜想一致。主问题腾出常规席位，独立记录可计算指数筛。"
+          },
+          "event_id": "b68352c946b997a1ffa3:49:3",
+          "owner": null,
+          "round": 49
+        },
+        {
+          "action": "读到原题的无穷性量词；记录固定上游及候选名单，并把有限指数过滤交给常规验证。",
+          "actual_status": "paused",
+          "decision_status": "open",
+          "details": {
+            "actual_status": "paused",
+            "evidence_ref": null,
+            "proposed_outcome": null
+          },
+          "event_id": "b68352c946b997a1ffa3:50:4",
+          "owner": "sprint-prefix",
+          "round": 50,
+          "route": "公共奇指数的因式分解"
+        }
+      ],
+      "routes": [
+        "公共奇指数的因式分解"
+      ],
+      "score": 92.0,
+      "source": {
+        "scan_root": "upstream"
+      },
+      "source_ids": [
+        "b68352c946b997a1ffa3"
+      ],
+      "status": "open",
+      "tier": "T4",
+      "validation_status": "Partial"
+    },
     "dafc703f727a0e3db5de": {
-      "actual_status": "working",
+      "actual_status": "paused",
       "discovered_round": 33,
       "draw": {
         "candidate_shortlist_sha256": "c84f148329bf879524b5bd54f4d4658f3b114698a09beea69ab184b0d689080c",
@@ -5622,8 +6320,8 @@
       "id": "dafc703f727a0e3db5de",
       "mainline": "",
       "name": "OeisA51903.conjecture1",
-      "next_action": "核验素数 p 与指数 e 的一般整除引理，保持全称等价归约与有限检验区别。",
-      "owner": "sprint-cutoff",
+      "next_action": "在无平方因子且 φ(n) 整除 n−1 的剩余分支，研究不同素因子的联合同余约束。",
+      "owner": null,
       "path": "FormalConjectures/OEIS/51903.lean",
       "rationale": "Selected by uniform choice from 3 displayed candidates. 891 of 1659 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
       "rounds": [
@@ -5781,10 +6479,25 @@
           "owner": "sprint-cutoff",
           "round": 41,
           "route": "从 p^(e−1) 整除 e 限制最大指数，单独排除 p=e=2 的复合奇数余因子。"
+        },
+        {
+          "action": "Lean 已编译 n>4 上的逐点等价，以及原始 A051903 存在性命题与经典 Lehmer 存在性命题的双向等价。",
+          "actual_status": "paused",
+          "decision_status": "open",
+          "details": {
+            "actual_status": "paused",
+            "evidence_ref": null,
+            "proposed_outcome": null
+          },
+          "event_id": "dafc703f727a0e3db5de:46:5",
+          "owner": "sprint-cutoff",
+          "round": 46,
+          "route": "最大指数整除、四的倍数排除与两条原始命题等价"
         }
       ],
       "routes": [
-        "从 p^(e−1) 整除 e 限制最大指数，单独排除 p=e=2 的复合奇数余因子。"
+        "从 p^(e−1) 整除 e 限制最大指数，单独排除 p=e=2 的复合奇数余因子。",
+        "最大指数整除、四的倍数排除与两条原始命题等价"
       ],
       "score": 87.0,
       "source": {
@@ -5962,10 +6675,54 @@
     {
       "event": "Work result recorded",
       "round": 41
+    },
+    {
+      "event": "Deterministic uniform candidate draw",
+      "round": 42
+    },
+    {
+      "event": "Work result recorded",
+      "round": 43
+    },
+    {
+      "event": "Tier promotion to T4",
+      "round": 44
+    },
+    {
+      "event": "Work result recorded",
+      "round": 45
+    },
+    {
+      "event": "Work result recorded",
+      "round": 46
+    },
+    {
+      "event": "Actual agent owner bound",
+      "round": 47
+    },
+    {
+      "event": "Deterministic uniform candidate draw",
+      "round": 48
+    },
+    {
+      "event": "Tier promotion to T4",
+      "round": 49
+    },
+    {
+      "event": "Work result recorded",
+      "round": 50
+    },
+    {
+      "event": "Actual agent owner bound",
+      "round": 51
+    },
+    {
+      "event": "Work result recorded",
+      "round": 52
     }
   ],
   "parallelism": 6,
-  "round": 41,
+  "round": 52,
   "scout_snapshot": [
     {
       "base_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",

@@ -72,13 +72,14 @@ class SourceContextLockTests(unittest.TestCase):
                 {"context": "", "probe_prelude": ["open scoped EuclideanGeometry Pointwise"]}, "unlocked"
             )
 
-    def test_all_six_current_claims_validate_and_oeis86766_has_no_classical_context(self):
+    def test_all_manifest_claims_validate_and_oeis86766_has_no_classical_context(self):
         manifest_path = ROOT / "engine" / "claims.json"
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         _, checks, _ = audit._validate_manifest(
             ROOT, manifest_path, scout.DEFAULT_SOURCE, self.core
         )
-        self.assertEqual(len(checks), 6)
+        self.assertCountEqual((check["id"] for check in checks),
+                              (claim["id"] for claim in manifest["claims"]))
         by_id = {check["id"]: check for check in checks}
         self.assertFalse(by_id["OeisA86766.conjecture2"]["context_locked"])
         self.assertFalse(by_id["OeisA86766.conjecture2"]["probe_prelude"])

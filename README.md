@@ -10,20 +10,22 @@
 
 <!-- portfolio:begin -->
 
-V1.1 · 调度记录 41 · 研究并发上限 6 · 难题席位上限 2。
+V1.1 · 调度记录 52 · 研究并发上限 6 · 难题席位上限 2。
 
 | 题目 | 方向 | 已证结论与证据范围 | Lean 文件 | 分档 | 状态 | 负责人 | 下一动作 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [OEIS-A189409](attempts/OEIS-A189409/REPORT.md) | 复核前九个素数乘积平方加一的平方因子反例 | Lean 全库审计通过：238 个 Lean 文件、1,445 项公理报告；核验完整原题的否定及 n=9 时 29² 整除该项。反例由公开来源先行提出，本项目重建并复核证书。 | [PrimorialSprint.lean](attempts/OEIS-A189409/PrimorialSprint.lean) | T1 | Disproved | 已归档 | 已归档，保留内核审计收据。 |
-| [OeisA86766_conjecture2](attempts/OeisA86766_conjecture2/REPORT.md) | 复核 n=104040 的十进制连写数列反例 | 复核已公开的 n=104040 反例。Lean 证明所有正重复次数都产生合数，故序列在 104040 处取 0。 | [OEISA086766Counterexample.lean](attempts/OeisA86766_conjecture2/OEISA086766Counterexample.lean) | T1 | Disproved | 已归档 | 已归档，保留内核审计收据。 |
+| [OeisA86766_conjecture2](attempts/OeisA86766_conjecture2/REPORT.md) | OEIS A086766 · 十进制连写后的素性 | 复核公开的 104040 反例，并从平方差恒等式构造出显式无穷反例族。最大公因数给出每个正参数、每个重复次数的真因子。 | [OEISA086766Counterexample.lean](attempts/OeisA86766_conjecture2/OEISA086766Counterexample.lean)<br>[OEISA086766Family.lean](attempts/OeisA86766_conjecture2/OEISA086766Family.lean) | T1 | Disproved | 已归档 | 已归档，保留内核审计收据。 |
 | [Wikipedia_CarmichaelTotient](attempts/Wikipedia_CarmichaelTotient/REPORT.md) | 构造欧拉函数相同值的不同原像 | Lean 证明任一正反例必须被 2²·3²·7²·43² = 3261636 整除，复核经典必要条件。原题仍未解决。 | [CarmichaelSprint.lean](attempts/Wikipedia_CarmichaelTotient/CarmichaelSprint.lean) | T2 | Partial | 待分配 | Inspect the last tactic goals and supply a constructive witness or a structural reduction. |
 | [Erdos1056](attempts/Erdos1056/REPORT.md) | 阶乘模素数的重复余数与连续区间乘积 | Lean 证明阶乘余数判据，核验了四个及六个区间的完整见证。Python 复核了 Andersen 的 14 个区间和模数 10428007；任意多个区间的结论待证。 | [Erdos1056Sprint.lean](attempts/Erdos1056/Erdos1056Sprint.lean) | T2 | Partial | 待分配 | 用余数桶检验 k=14 见证能否进一步延伸；同时保留任意 k 的对数规模障碍。 |
 | [VCDimConvex_two_two_R3](attempts/VCDimConvex_two_two_R3/REPORT.md) | 三维凸集的加法 VC₂ 维数上界 | Lean 全库审计通过：238 个 Lean 文件、1,445 项公理报告；重放了乘法定义经 to_additive 生成的加法定义，并核验原题完整类型与 (2,2) 上界。数学证明归于公开的 n1ghtr1der365 仓库；上游题库目标仍标 sorry。 | [VCDimConvexR3.lean](attempts/VCDimConvex_two_two_R3/VCDimConvexR3.lean) | T2 | Solved | 已归档 | 已归档，保留内核审计收据。 |
-| [WOWII-133](attempts/WOWII-133/REPORT.md) | 检验图论猜想 133 的定义差异及测地路径路线 | 测地线给出路径顶点数 ≥ 半径＋1，Lean 已据此证明含四边形的整个分支。无四边形分支仍开放；Petersen 图的精确计算达到等号。 | [WOW133Sprint.lean](attempts/WOWII-133/WOW133Sprint.lean)<br>[WOW133Paths.lean](attempts/WOWII-133/WOW133Paths.lean) | T2 | Partial | sprint-limits | 验证测地支撑列表，求无四边形图两个不等式版本的精确裕量。 |
+| [WOWII-133](attempts/WOWII-133/REPORT.md) | 检验图论猜想 133 的定义差异及测地路径路线 | 测地线给出路径顶点数 ≥ 半径＋1，Lean 已据此证明含四边形的整个分支。无四边形分支仍开放；Petersen 图的精确计算达到等号。 | [WOW133Sprint.lean](attempts/WOWII-133/WOW133Sprint.lean)<br>[WOW133Paths.lean](attempts/WOWII-133/WOW133Paths.lean) | T2 | Partial | 待分配 | 对树证明局部独立数均值等于 2−2/n，并将中心点的半径与直径路径长度联系起来。 |
 | [a1f54bc5df4216b404b3](attempts/a1f54bc5df4216b404b3/REPORT.md) | Erdős 问题 1189：不可约覆盖系倒数和的增长 | Lean 核验模 12、五个模数的有限覆盖证书及倒数和至少 4/3；该模块未形式化其与上游原谓词的翻译，也未证明渐近结论。 | [N12Check.lean](attempts/a1f54bc5df4216b404b3/N12Check.lean) | T3 | Partial | 待分配 | 将这五个排除定理与上游 IsIrreducibleCoveringSet 对接；保持未知答案函数不变。 |
-| [851fab76d710768d7849](attempts/851fab76d710768d7849/REPORT.md) | 解析数论 · Beurling 广义素数的刚性 | 初步核对了带重数的计数条件，正在验证特例。 | 尚未登记 Lean 文件 | T4 | Partial | sprint-envelope | 用有限支撑指数向量的乘法公式核验加入 4 时的重复表示，再轮换难题席位。 |
-| [FibonacciPrimes](attempts/FibonacciPrimes/REPORT.md) | 用素数指标的因子同余与加权筛研究斐波那契素数 | 对素数下标 p>5，Lean 证明在 10p−1 以下只须考虑四个素因子候选。有限范围内还核验了 23 个斐波那契素数；无限性待证。 | [Reduction.lean](attempts/FibonacciPrimes/Gacha/Reduction.lean)<br>[ActivePrimeIndexEscape.lean](attempts/FibonacciPrimes/Gacha/ActivePrimeIndexEscape.lean)<br>[FourBoundaryCutoff.lean](attempts/FibonacciPrimes/Gacha/FourBoundaryCutoff.lean) | T4 | Partial | 待分配 | 下次轮换检验双剩余类中的素因子数目，寻找超出必要条件的密度信息。 |
-| [dafc703f727a0e3db5de](attempts/dafc703f727a0e3db5de/REPORT.md) | 数论 · 合数的欧拉函数整除条件 | 上游给出与 Lehmer 问题的归约，本仓正在验证分解指数及 n=4 的边界。 | 尚未登记 Lean 文件 | T4 | Partial | sprint-cutoff | 核验素数 p 与指数 e 的一般整除引理，保持全称等价归约与有限检验区别。 |
+| [851fab76d710768d7849](attempts/851fab76d710768d7849/REPORT.md) | Erdős 951 · Beurling 广义素数的刚性 | 对值为 2 和 4 的生成元，证明有限指数向量集的两种平移可产生恰好双倍的不同向量，并控制其乘积值。一般渐近刚性仍开放。 | [BeurlingCollision.lean](attempts/851fab76d710768d7849/BeurlingCollision.lean) | T4 | Partial | 待分配 | 将排除额外生成元的有限集结论连接到全体小于 X 的指数向量，并处理一般 o(log x) 假设。 |
+| [FibonacciPrimes](attempts/FibonacciPrimes/REPORT.md) | 用素数指标的因子同余与加权筛研究斐波那契素数 | 对素数下标 p>5，Lean 证明在 10p−1 以下只须考虑四个素因子候选。有限范围内还核验了 23 个斐波那契素数；无限性待证。 | [Reduction.lean](attempts/FibonacciPrimes/Gacha/Reduction.lean)<br>[ActivePrimeIndexEscape.lean](attempts/FibonacciPrimes/Gacha/ActivePrimeIndexEscape.lean)<br>[FourBoundaryCutoff.lean](attempts/FibonacciPrimes/Gacha/FourBoundaryCutoff.lean) | T4 | Partial | moonshot-parity | 下次轮换检验双剩余类中的素因子数目，寻找超出必要条件的密度信息。 |
+| [8398d9403180c804510f](attempts/8398d9403180c804510f/REPORT.md) | Green 68 · 射影平面阻塞集 | 素数 p<1000 时整平面满足交数条件，因此原猜想的任何阈值均大于 997。 | [ProjectiveBlocking.lean](attempts/8398d9403180c804510f/ProjectiveBlocking.lean) | T4 | Partial | kernel-sprint | 在有限着色样本空间形式化空线与过密线的计数，再与射影平面的线数和每线点数连接。 |
+| [dafc703f727a0e3db5de](attempts/dafc703f727a0e3db5de/REPORT.md) | OEIS A051903 · 欧拉函数与质因子的最大指数 | 形式化上游所述的完整 Lehmer 归约，逐点证明两种整除条件等价。是否存在合数见证仍开放。 | [PrimeExponentReduction.lean](attempts/dafc703f727a0e3db5de/PrimeExponentReduction.lean)<br>[TotientExponentBridge.lean](attempts/dafc703f727a0e3db5de/TotientExponentBridge.lean)<br>[LehmerEquivalence.lean](attempts/dafc703f727a0e3db5de/LehmerEquivalence.lean) | T4 | Partial | 待分配 | 在无平方因子且 φ(n) 整除 n−1 的剩余分支，研究不同素因子的联合同余约束。 |
+| [b68352c946b997a1ffa3](attempts/b68352c946b997a1ffa3/REPORT.md) | Pierpont 素数 · 指数对筛选 | 已锁定原题，正在检验共同奇指数因子产生的合数；无穷性开放。 | 尚未登记 Lean 文件 | T4 | Partial | 待分配 | 对 (a,b) 同有大于一的奇因子时的复合分解进行机械核证，随后给出可复算的筛选计数。 |
 
 <!-- portfolio:end -->
 

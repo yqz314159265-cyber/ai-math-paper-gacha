@@ -17,4 +17,15 @@ theorem conjecture1 :
 
 整数筛分逐一计算了 2 至 2,000,000 的最大指数和欧拉函数。超过 4 的合数中，原整除条件和 Lehmer 条件均无命中；两者在这一有限区间逐项一致。边界 n=4 满足 φ(4)=2 且 a(4)=2，正好说明原题为何排除 4。[重放脚本](exact_search.py) · [完整汇总](exact_search_results.json)
 
-一般归约的关键一步是：若某个素因子 p 在 n 中的指数为最大值 e≥2，整除条件推出 p^(e−1) 整除 e。唯一可能为 p=e=2。随后 n=4m 且 m 为奇数；φ(m) 整除 2m−1 迫使 φ(m) 为奇数，故 m=1。剩下的无平方因子情形就是 Lehmer 的问题。本轮尚未把整个归约提交给 Lean，检测的数值上限也不能排除更大的见证。 [A051903 题目来源](https://oeis.org/A051903)
+## 与 Lehmer 问题的点态等价
+
+若最大指数 $e=a(n)\ge2$，取使 $p^e\mid n$ 的素因子。由 $\varphi(p^e)\mid\varphi(n)$ 得 $p^{e-1}\mid n-e$，同时 $p^{e-1}\mid n$，故 $p^{e-1}\mid e$。对 $e\ge3$，有 $p^{e-1}\ge 2^{e-1}\ge 2(e-1)>e$。剩余情形是 $p=e=2$，所以 $4\mid n$。若 $8\mid n$，则 $4=\varphi(8)\mid\varphi(n)$。否则 $n=4m$，其中 $m>1$ 为奇数，$\varphi(n)=2\varphi(m)$ 也被 4 整除。这两种情形都迫使 $4\mid n-2$，矛盾。相反，若 $\varphi(n)\mid n-1$，任何重复素因子都会同时整除 $n$ 与 $n-1$，所以 $n$ 无平方因子，$a(n)=1$。[指数与分解](PrimeExponentReduction.lean) · [整除与奇偶性](TotientExponentBridge.lean)
+
+Lean 证明了每个 $n>4$ 上两个整除条件的双向等价，并单独排除了经典 Lehmer 问题中 $1<n\le4$ 的合数见证，因此两项原始存在性命题等价。这个归约来自固定上游对 Thomas Ordowski 问题的注释。合数见证的存在性仍开放。[归约证明](LehmerEquivalence.lean) · [上游 Lehmer 问题](https://github.com/google-deepmind/formal-conjectures/blob/ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8/FormalConjectures/Wikipedia/LehmerTotient.lean) · [OEIS A051903](https://oeis.org/A051903)
+
+整库运行 `lake build` 及逐项公理审计通过，覆盖 248 个 Lean 文件、9 份原题锁和 1,553 项公理报告。[完整审计](../../state/audits/2026-11-29-families-and-equivalence.txt)
+
+```text
+'OeisA51903Bridge.target_dvd_iff_lehmer_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OeisA51903Bridge.a051903_exists_iff_lehmer_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

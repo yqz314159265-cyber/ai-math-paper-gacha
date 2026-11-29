@@ -17,3 +17,24 @@ $$999999p_r=(1020\cdot10^{3r}-201)(1020\cdot10^{3r}+201).$$
 ```text
 'OeisA86766Counterexample.conjecture2_universal_false' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## 一族带有显式真因子的反例
+
+对任意整数 $j\ge1$，取 $S_j=\sum_{0\le i<j}100^i$，令 $n_j=10(101S_j+1)^2$。前三项是 $104040,\ 1040808040,\ 10408121208040$。严格界 $10^{4j+1}<n_j<10^{4j+2}$ 说明 $n_j$ 有 $4j+2$ 位且不是十的幂。参数每增大一次，位数增加四位。
+
+设 $T=10^{2j+1}$，$A=1010S_j+10$，$B=200S_j+1$。由 $99S_j+1=100^j$ 得 $A^2+1=B^2+T^2$，而十进制重复一次的位移因子恰为 $T^2$。把 $n_j$ 重复 $r\ge1$ 次再追加 1，所得整数 $C$ 满足
+
+$$(T^2-1)C=(AT^r-B)(AT^r+B).$$
+
+两个因子都在 $0$ 与 $C$ 之间。取 $d=\gcd(C,AT^r-B)$。若 $d=1$，由上式消去与 $C$ 互素的左因子，得到 $C\mid AT^r+B$，违反右因子的严格界。因此 $1<d<C$ 且 $d\mid C$。这给出对每对正参数都适用的取因子算法；满足 $a(n)=0$ 且不是十的幂的正整数构成无限集。[Lean 证明](OEISA086766Family.lean)
+
+脚本对 $1\le j,r\le8$ 的 64 对参数逐项生成十进制字符串，与几何和得到的候选数比对，再输出真因子和余因子。例如，$1040401=10301\times101$，$1040401040401=1245421\times835381$。[运行 verify_family.py](verify_family.py)
+
+2022 年，Mersenneforum 用户 sweety439 已指出，把一个零值输入重复拼接仍给出零值输入，并给出从 100 生成 100100、100100100 等例子。上述参数族沿着已公开的 104040 平方差恒等式构造，实验复核了这条具体公式及其真因子算法。无穷多个反例的存在已有更早记录。[2022 年讨论存档](https://archive.ph/zao2Y) · [OEIS 原始条目与署名](https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A086/A086766.seq) · [104040 的公开证明](https://github.com/google-deepmind/formal-conjectures/pull/8408)
+
+整库运行 `lake build` 及逐项公理审计通过，覆盖 248 个 Lean 文件、9 份原题锁和 1,553 项公理报告。[完整审计](../../state/audits/2026-11-29-families-and-equivalence.txt)
+
+```text
+'OEISA086766Family.infinitely_many_counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OEISA086766Family.familyCandidate_gcd_familyLeft_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

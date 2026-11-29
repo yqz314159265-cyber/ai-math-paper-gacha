@@ -30,10 +30,11 @@
     ]
   },
   "OeisA86766_conjecture2": {
-    "direction": "复核 n=104040 的十进制连写数列反例",
-    "conclusion": "复核已公开的 n=104040 反例。Lean 证明所有正重复次数都产生合数，故序列在 104040 处取 0。",
+    "direction": "OEIS A086766 · 十进制连写后的素性",
+    "conclusion": "复核公开的 104040 反例，并从平方差恒等式构造出显式无穷反例族。最大公因数给出每个正参数、每个重复次数的真因子。",
     "lean_files": [
-      "attempts/OeisA86766_conjecture2/OEISA086766Counterexample.lean"
+      "attempts/OeisA86766_conjecture2/OEISA086766Counterexample.lean",
+      "attempts/OeisA86766_conjecture2/OEISA086766Family.lean"
     ]
   },
   "WOWII-133": {
@@ -59,13 +60,31 @@
     ]
   },
   "dafc703f727a0e3db5de": {
-    "direction": "数论 · 合数的欧拉函数整除条件",
-    "conclusion": "上游给出与 Lehmer 问题的归约，本仓正在验证分解指数及 n=4 的边界。",
-    "lean_files": []
+    "direction": "OEIS A051903 · 欧拉函数与质因子的最大指数",
+    "conclusion": "形式化上游所述的完整 Lehmer 归约，逐点证明两种整除条件等价。是否存在合数见证仍开放。",
+    "lean_files": [
+      "attempts/dafc703f727a0e3db5de/PrimeExponentReduction.lean",
+      "attempts/dafc703f727a0e3db5de/TotientExponentBridge.lean",
+      "attempts/dafc703f727a0e3db5de/LehmerEquivalence.lean"
+    ]
   },
   "851fab76d710768d7849": {
-    "direction": "解析数论 · Beurling 广义素数的刚性",
-    "conclusion": "初步核对了带重数的计数条件，正在验证特例。",
+    "direction": "Erdős 951 · Beurling 广义素数的刚性",
+    "conclusion": "对值为 2 和 4 的生成元，证明有限指数向量集的两种平移可产生恰好双倍的不同向量，并控制其乘积值。一般渐近刚性仍开放。",
+    "lean_files": [
+      "attempts/851fab76d710768d7849/BeurlingCollision.lean"
+    ]
+  },
+  "8398d9403180c804510f": {
+    "direction": "Green 68 · 射影平面阻塞集",
+    "conclusion": "素数 p<1000 时整平面满足交数条件，因此原猜想的任何阈值均大于 997。",
+    "lean_files": [
+      "attempts/8398d9403180c804510f/ProjectiveBlocking.lean"
+    ]
+  },
+  "b68352c946b997a1ffa3": {
+    "direction": "Pierpont 素数 · 指数对筛选",
+    "conclusion": "已锁定原题，正在检验共同奇指数因子产生的合数；无穷性开放。",
     "lean_files": []
   }
 }

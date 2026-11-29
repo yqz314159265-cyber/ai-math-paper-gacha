@@ -1,5 +1,5 @@
 name = "math_gacha"
-defaultTargets = ["Gacha", "CarmichaelSprint", "Erdos1056Sprint", "PrimorialSprint", "WOW133Sprint", "VCDimConvexR3", "N12Check", "OEISA086766Counterexample", "WOW133Paths"]
+defaultTargets = ["Gacha", "CarmichaelSprint", "Erdos1056Sprint", "PrimorialSprint", "WOW133Sprint", "VCDimConvexR3", "N12Check", "OEISA086766Counterexample", "WOW133Paths", "OEISA086766Family", "BeurlingCollision", "LehmerEquivalence", "ProjectiveBlocking"]
 
 [leanOptions]
 autoImplicit = false
@@ -45,3 +45,27 @@ srcDir = "attempts/OeisA86766_conjecture2"
 [[lean_lib]]
 name = "WOW133Paths"
 srcDir = "attempts/WOWII-133"
+
+[[lean_lib]]
+name = "OEISA086766Family"
+srcDir = "attempts/OeisA86766_conjecture2"
+
+[[lean_lib]]
+name = "BeurlingCollision"
+srcDir = "attempts/851fab76d710768d7849"
+
+[[lean_lib]]
+name = "PrimeExponentReduction"
+srcDir = "attempts/dafc703f727a0e3db5de"
+
+[[lean_lib]]
+name = "TotientExponentBridge"
+srcDir = "attempts/dafc703f727a0e3db5de"
+
+[[lean_lib]]
+name = "LehmerEquivalence"
+srcDir = "attempts/dafc703f727a0e3db5de"
+
+[[lean_lib]]
+name = "ProjectiveBlocking"
+srcDir = "attempts/8398d9403180c804510f"

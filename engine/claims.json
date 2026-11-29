@@ -165,6 +165,67 @@
         "relation": "negation",
         "classification": "disproved"
       }
+    },
+    {
+      "id": "OeisA51903.conjecture1",
+      "classification": "pending",
+      "source": {
+        "name": "OeisA51903.conjecture1",
+        "path": "FormalConjectures/OEIS/51903.lean",
+        "begin": "theorem conjecture1 :\n    ",
+        "statement": "∃ n : ℕ, 4 < n ∧ ¬ n.Prime ∧ n.totient ∣ (n - a n)",
+        "dependencies": [
+          {
+            "name": "OeisA51903.a",
+            "path": "FormalConjectures/OEIS/51903.lean",
+            "text": "def a (n : ℕ) : ℕ :=\n  (n.primeFactorsList.map (n.primeFactorsList.count ·)).foldr max 0",
+            "target_file": "attempts/dafc703f727a0e3db5de/PrimeExponentReduction.lean"
+          }
+        ]
+      },
+      "target": {
+        "file": "attempts/dafc703f727a0e3db5de/PrimeExponentReduction.lean",
+        "module": "PrimeExponentReduction",
+        "name": "OeisA51903.Original",
+        "relation": "lock",
+        "classification": "pending"
+      }
+    },
+    {
+      "id": "LehmerTotient.lehmer_totient",
+      "classification": "pending",
+      "source": {
+        "name": "LehmerTotient.lehmer_totient",
+        "path": "FormalConjectures/Wikipedia/LehmerTotient.lean",
+        "begin": "theorem lehmer_totient :\n    ",
+        "statement": "∃ n > 1, ¬Prime n ∧ Nat.totient n ∣ n - 1",
+        "dependencies": []
+      },
+      "target": {
+        "file": "attempts/dafc703f727a0e3db5de/LehmerEquivalence.lean",
+        "module": "LehmerEquivalence",
+        "name": "OeisA51903Bridge.LehmerQuestion",
+        "relation": "lock",
+        "classification": "pending"
+      }
+    },
+    {
+      "id": "Green68.green_68.variants.blocking_set",
+      "classification": "pending",
+      "source": {
+        "name": "Green68.green_68.variants.blocking_set",
+        "path": "FormalConjectures/GreensOpenProblems/68.lean",
+        "begin": "theorem green_68.variants.blocking_set :\n    ",
+        "statement": "∃ p₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime], p₀ ≤ p →\n      ¬ ∃ B : Set (Projectivization (ZMod p) (Fin 3 → ZMod p)),\n        ∀ W : Submodule (ZMod p) (Fin 3 → ZMod p), Module.finrank (ZMod p) W = 2 →\n          1 ≤ Set.ncard {x ∈ B | x.submodule ≤ W} ∧ Set.ncard {x ∈ B | x.submodule ≤ W} ≤ 1000",
+        "dependencies": []
+      },
+      "target": {
+        "file": "attempts/8398d9403180c804510f/ProjectiveBlocking.lean",
+        "module": "ProjectiveBlocking",
+        "name": "Green68Boundary.Original",
+        "relation": "lock",
+        "classification": "pending"
+      }
     }
   ],
   "audit_files": []
