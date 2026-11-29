@@ -54,3 +54,7 @@ import Gacha.AveragePairCount
 import Gacha.LogRoughIndices
 import Gacha.Negative2970
 import Gacha.PrimeRelativeDensity
+import Gacha.OddFibSquares
+import Gacha.OddFibCubes
+import Gacha.BranchParity
+import Gacha.WeightedKummerCount

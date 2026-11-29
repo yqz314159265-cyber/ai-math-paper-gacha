@@ -10,7 +10,7 @@
 
 | 题号 | 方向 | 状态 | 结论 | Lean 入口 |
 | --- | --- | --- | --- | --- |
-| [FibonacciPrimes · 研究报告](attempts/FibonacciPrimes/REPORT.md) | 初等数论 | **Partial** | 对所有充分大的 $X$，素数 $p\le X$ 中超过 90% 满足 $P^-(F_p)>2^{-30}p\log p$，超过 20% 满足八倍阈值 $2^{-27}p\log p$。$P^-$ 表示最小素因子。对任意 $K(p)=o(\log p)$，满足 $P^-(F_p)>pK(p)$ 的素数下标在全体素数中的相对自然密度为 1。对每个固定 $K$，满足 $P^-(F_p)>Kp$ 的素数指标的归一化 Abel 权重趋于 1。还存在非递减且无界的 $f(X)$，使满足 $P^-(F_p)>p f(X)$ 的指标在有限和 $\sum_{p\le X}(\log p)/p$ 中的相对权重趋于 1。下标 $0\le n\le2971$ 的素数项恰有 22 个。无限性仍待证明。 | [Gacha.lean](attempts/FibonacciPrimes/Gacha.lean) |
+| [FibonacciPrimes · 研究报告](attempts/FibonacciPrimes/REPORT.md) | 初等数论 | **Partial** | 对所有充分大的 $X$，超过 90% 的素数 $p\le X$ 满足 $P^-(F_p)>2^{-30}p\log p$。对 $K(p)=o(\log p)$，满足 $P^-(F_p)>pK(p)$ 的素数下标相对密度为 1，其中 $P^-$ 是最小素因子。对素数 $p>5$，整项 $F_p$ 为素数当且仅当 $3\Lambda(F_p)>\log F_p$。下标 0 至 2971 恰有 22 个素数项。无限性仍待证明。 | [Gacha.lean](attempts/FibonacciPrimes/Gacha.lean) |
 
 ## 复现本轮
 
@@ -22,6 +22,7 @@ lake build
 python scripts/audit.py
 python attempts/FibonacciPrimes/experiment.py
 python attempts/FibonacciPrimes/linear_experiment.py
+python attempts/FibonacciPrimes/kummer_pair_experiment.py
 python attempts/FibonacciPrimes/boundary_experiment.py
 python attempts/FibonacciPrimes/dickson_experiment.py
 python attempts/FibonacciPrimes/polynomial_gcd_experiment.py

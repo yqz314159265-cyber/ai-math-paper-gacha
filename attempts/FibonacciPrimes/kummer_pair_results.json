@@ -1,0 +1,342 @@
+{
+  "search": {
+    "prime_indices": "7 <= p <= 100000",
+    "slopes": "even k from 2 through 256",
+    "candidate_q": "q = k*p + sign, sign in {-1,+1}, q prime",
+    "eligibility": "sign-correct (5/q) branch and q congruent to 1 mod 4",
+    "tests": "for each ell in {3,5,7,11,13} dividing k, test q | F_((k/ell)*p)",
+    "actual_factor": "direct fast doubling check q | F_p, independently repeated by modular matrix exponentiation",
+    "counting_unit": "pair counts include every (p,k,sign,q); index counts count each p once per category"
+  },
+  "eligible_candidate_pairs": 80457,
+  "prime_indices_with_eligible_pair": 9589,
+  "eligible_candidate_pairs_by_sign": {
+    "-1": {
+      "eligible_candidate_pairs": 41288,
+      "prime_indices_with_eligible_pair": 9551,
+      "pairs_tested_at_least_once": 26140,
+      "indices_tested_at_least_once": 9223,
+      "pairs_surviving_all_applicable_tests": 20299,
+      "indices_with_surviving_pair": 8817,
+      "actual_factor_pairs": 2353,
+      "actual_factor_indices": 2137,
+      "actual_factor_pairs_surviving": 2353,
+      "actual_factor_indices_surviving": 2137
+    },
+    "1": {
+      "eligible_candidate_pairs": 39169,
+      "prime_indices_with_eligible_pair": 9525,
+      "pairs_tested_at_least_once": 32237,
+      "indices_tested_at_least_once": 9419,
+      "pairs_surviving_all_applicable_tests": 11892,
+      "indices_with_surviving_pair": 6991,
+      "actual_factor_pairs": 1362,
+      "actual_factor_indices": 1271,
+      "actual_factor_pairs_surviving": 1362,
+      "actual_factor_indices_surviving": 1271
+    }
+  },
+  "per_ell_by_sign": {
+    "3": {
+      "-1": {
+        "eligible_pairs": 20632,
+        "eligible_indices": 8871,
+        "test_passed_pairs": 6936,
+        "indices_with_passing_pair": 5087,
+        "actual_factor_pairs": 1007,
+        "actual_factor_indices": 967,
+        "actual_factor_pairs_passing": 1007
+      },
+      "1": {
+        "eligible_pairs": 19158,
+        "eligible_indices": 8709,
+        "test_passed_pairs": 6296,
+        "indices_with_passing_pair": 4791,
+        "actual_factor_pairs": 529,
+        "actual_factor_indices": 522,
+        "actual_factor_pairs_passing": 529
+      }
+    },
+    "5": {
+      "-1": {
+        "eligible_pairs": 0,
+        "eligible_indices": 0,
+        "test_passed_pairs": 0,
+        "indices_with_passing_pair": 0,
+        "actual_factor_pairs": 0,
+        "actual_factor_indices": 0,
+        "actual_factor_pairs_passing": 0
+      },
+      "1": {
+        "eligible_pairs": 18475,
+        "eligible_indices": 8637,
+        "test_passed_pairs": 3809,
+        "indices_with_passing_pair": 3234,
+        "actual_factor_pairs": 499,
+        "actual_factor_indices": 489,
+        "actual_factor_pairs_passing": 499
+      }
+    },
+    "7": {
+      "-1": {
+        "eligible_pairs": 6366,
+        "eligible_indices": 5198,
+        "test_passed_pairs": 942,
+        "indices_with_passing_pair": 907,
+        "actual_factor_pairs": 246,
+        "actual_factor_indices": 245,
+        "actual_factor_pairs_passing": 246
+      },
+      "1": {
+        "eligible_pairs": 5037,
+        "eligible_indices": 4328,
+        "test_passed_pairs": 687,
+        "indices_with_passing_pair": 674,
+        "actual_factor_pairs": 104,
+        "actual_factor_indices": 104,
+        "actual_factor_pairs_passing": 104
+      }
+    },
+    "11": {
+      "-1": {
+        "eligible_pairs": 4494,
+        "eligible_indices": 3986,
+        "test_passed_pairs": 402,
+        "indices_with_passing_pair": 397,
+        "actual_factor_pairs": 135,
+        "actual_factor_indices": 134,
+        "actual_factor_pairs_passing": 135
+      },
+      "1": {
+        "eligible_pairs": 2733,
+        "eligible_indices": 2594,
+        "test_passed_pairs": 271,
+        "indices_with_passing_pair": 267,
+        "actual_factor_pairs": 60,
+        "actual_factor_indices": 60,
+        "actual_factor_pairs_passing": 60
+      }
+    },
+    "13": {
+      "-1": {
+        "eligible_pairs": 3791,
+        "eligible_indices": 3415,
+        "test_passed_pairs": 289,
+        "indices_with_passing_pair": 284,
+        "actual_factor_pairs": 117,
+        "actual_factor_indices": 115,
+        "actual_factor_pairs_passing": 117
+      },
+      "1": {
+        "eligible_pairs": 1531,
+        "eligible_indices": 1531,
+        "test_passed_pairs": 120,
+        "indices_with_passing_pair": 120,
+        "actual_factor_pairs": 36,
+        "actual_factor_indices": 36,
+        "actual_factor_pairs_passing": 36
+      }
+    }
+  },
+  "cumulative_after_each_ell": [
+    {
+      "after_ell": 3,
+      "all_candidate_pairs": 80457,
+      "cumulative_tests_applied": 39790,
+      "candidate_pairs_surviving": 53899,
+      "prime_indices_with_surviving_pair": 9576,
+      "candidate_pairs_tested_at_least_once": 39790,
+      "prime_indices_tested_at_least_once": 9528,
+      "tested_pairs_surviving": 13232,
+      "tested_indices_with_surviving_pair": 7382,
+      "actual_factor_pairs": 3715,
+      "actual_factor_indices": 3105,
+      "actual_factor_pairs_surviving": 3715,
+      "actual_factor_indices_surviving": 3105
+    },
+    {
+      "after_ell": 5,
+      "all_candidate_pairs": 80457,
+      "cumulative_tests_applied": 58265,
+      "candidate_pairs_surviving": 44012,
+      "prime_indices_with_surviving_pair": 9545,
+      "candidate_pairs_tested_at_least_once": 49296,
+      "prime_indices_tested_at_least_once": 9571,
+      "tested_pairs_surviving": 12851,
+      "tested_indices_with_surviving_pair": 7240,
+      "actual_factor_pairs": 3715,
+      "actual_factor_indices": 3105,
+      "actual_factor_pairs_surviving": 3715,
+      "actual_factor_indices_surviving": 3105
+    },
+    {
+      "after_ell": 7,
+      "all_candidate_pairs": 80457,
+      "cumulative_tests_applied": 69668,
+      "candidate_pairs_surviving": 37903,
+      "prime_indices_with_surviving_pair": 9501,
+      "candidate_pairs_tested_at_least_once": 54594,
+      "prime_indices_tested_at_least_once": 9580,
+      "tested_pairs_surviving": 12040,
+      "tested_indices_with_surviving_pair": 6984,
+      "actual_factor_pairs": 3715,
+      "actual_factor_indices": 3105,
+      "actual_factor_pairs_surviving": 3715,
+      "actual_factor_indices_surviving": 3105
+    },
+    {
+      "after_ell": 11,
+      "all_candidate_pairs": 80457,
+      "cumulative_tests_applied": 76895,
+      "candidate_pairs_surviving": 34650,
+      "prime_indices_with_surviving_pair": 9447,
+      "candidate_pairs_tested_at_least_once": 56801,
+      "prime_indices_tested_at_least_once": 9581,
+      "tested_pairs_surviving": 10994,
+      "tested_indices_with_surviving_pair": 6654,
+      "actual_factor_pairs": 3715,
+      "actual_factor_indices": 3105,
+      "actual_factor_pairs_surviving": 3715,
+      "actual_factor_indices_surviving": 3105
+    },
+    {
+      "after_ell": 13,
+      "all_candidate_pairs": 80457,
+      "cumulative_tests_applied": 82217,
+      "candidate_pairs_surviving": 32191,
+      "prime_indices_with_surviving_pair": 9382,
+      "candidate_pairs_tested_at_least_once": 58377,
+      "prime_indices_tested_at_least_once": 9582,
+      "tested_pairs_surviving": 10111,
+      "tested_indices_with_surviving_pair": 6353,
+      "actual_factor_pairs": 3715,
+      "actual_factor_indices": 3105,
+      "actual_factor_pairs_surviving": 3715,
+      "actual_factor_indices_surviving": 3105
+    }
+  ],
+  "actual_factor_pairs": 3715,
+  "actual_factor_indices": 3105,
+  "actual_factor_examples": [
+    {
+      "p": 7,
+      "k": 2,
+      "sign": -1,
+      "q": 13
+    },
+    {
+      "p": 11,
+      "k": 8,
+      "sign": 1,
+      "q": 89
+    },
+    {
+      "p": 13,
+      "k": 18,
+      "sign": -1,
+      "q": 233
+    },
+    {
+      "p": 17,
+      "k": 94,
+      "sign": -1,
+      "q": 1597
+    },
+    {
+      "p": 19,
+      "k": 2,
+      "sign": -1,
+      "q": 37
+    },
+    {
+      "p": 19,
+      "k": 6,
+      "sign": -1,
+      "q": 113
+    },
+    {
+      "p": 31,
+      "k": 18,
+      "sign": -1,
+      "q": 557
+    },
+    {
+      "p": 31,
+      "k": 78,
+      "sign": -1,
+      "q": 2417
+    },
+    {
+      "p": 37,
+      "k": 2,
+      "sign": -1,
+      "q": 73
+    },
+    {
+      "p": 37,
+      "k": 4,
+      "sign": 1,
+      "q": 149
+    },
+    {
+      "p": 37,
+      "k": 60,
+      "sign": 1,
+      "q": 2221
+    },
+    {
+      "p": 41,
+      "k": 68,
+      "sign": 1,
+      "q": 2789
+    },
+    {
+      "p": 53,
+      "k": 18,
+      "sign": -1,
+      "q": 953
+    },
+    {
+      "p": 59,
+      "k": 6,
+      "sign": -1,
+      "q": 353
+    },
+    {
+      "p": 61,
+      "k": 74,
+      "sign": -1,
+      "q": 4513
+    },
+    {
+      "p": 67,
+      "k": 4,
+      "sign": 1,
+      "q": 269
+    },
+    {
+      "p": 71,
+      "k": 94,
+      "sign": -1,
+      "q": 6673
+    },
+    {
+      "p": 79,
+      "k": 2,
+      "sign": -1,
+      "q": 157
+    },
+    {
+      "p": 89,
+      "k": 12,
+      "sign": 1,
+      "q": 1069
+    },
+    {
+      "p": 97,
+      "k": 2,
+      "sign": -1,
+      "q": 193
+    }
+  ]
+}
