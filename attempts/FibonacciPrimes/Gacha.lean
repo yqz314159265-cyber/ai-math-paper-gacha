@@ -66,3 +66,5 @@ import Gacha.ActivePrimeWeight
 import Gacha.F4723Result
 import Gacha.Certified4723
 import Gacha.AllIndexMangoldtUpper
+import Gacha.FixedModulusObstruction
+import Gacha.DyadicRoughWindows

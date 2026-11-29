@@ -486,6 +486,29 @@ $$\sum_{6<n\le X}\Lambda(F_n)\le 8\log(\varphi)\,\frac{X^2}{\log X}.$$
 
 要推出原猜想，仍需给正部 $\max(3\Lambda(F_n)-\log F_n,0)$ 的部分和建立无界的下界。大小和小因子筛这两个条件无法单独给出下界。例如令 $Y=\lceil\varphi^{n/2}\rceil$，分别在 $(Y,2Y]$、$(2Y,4Y]$ 取素数 $q,r$。Bertrand 定理保证可作此选择。乘积 $qr$ 与 $F_n$ 同为 $\varphi^n$ 的常数倍量级，其最小素因子最终超过任意固定倍数的 $n\log n$，而 $\Lambda(qr)=0$。这个比较只涉及增长与小因子，后续下界需要利用斐波那契递推的其他性质。
 
+## 固定模数能排除什么
+
+给定任意 $M\ge2$ 和任意下标界 $B$，存在素数 $p>\max(B,5)$，满足
+$$F_p\equiv F_{p^2}\equiv1\pmod M.$$
+实际的 $F_p$ 不是平方数。实际的 $F_{p^2}$ 至少有两个不同素因子。余数 1 却是每个模数下的平方数，也与这些合数值相容。对有限多个模数取其乘积，仍可同时得到这样的例子。[Lean 定理](Gacha/FixedModulusObstruction.lean)
+
+证明从模 $M$ 的相邻两项 $(F_n,F_{n+1})$ 得到一个正的返回周期 $T$。素数 $p\equiv1\pmod T$ 可以任意大，且 $p^2\equiv1\pmod T$，所以两项的余数都与 $F_1$ 相同。奇下标非平方定理和奇合数下标的素数幂排除定理分别给出两项的整数性质。$F_p$ 的素性仍取决于这个下标的实际因子分解。
+
+## 每个倍长区间里的粗糙项
+
+记 $\pi(x)$ 为不超过 $x$ 的素数个数。对每个充分大的整数 $N$，在 $N<p\le 2N$ 中有
+
+- 超过 $\pi(2N)/10$ 个素数 $p$ 满足 $P^-(F_p)>2^{-31}p\log p$。
+- 超过 $\pi(2N)/20$ 个素数 $p$ 满足 $P^-(F_p)>2^{-30}p\log p$。
+
+当 $\log p\le 2^{31}$ 时，第一个阈值至多为 $p$。它相对于线性界的改进体现在渐近范围。这里用整个前缀的素数个数 $\pi(2N)$ 作分母。结论适用于所有充分大的 $N$，把此前的区间 $(N,128N]$ 缩短到 $(N,2N]$。[Lean 定理](Gacha/DyadicRoughWindows.lean)
+
+**区间里有多少素数？** 令 $Q$ 为 $(N,2N]$ 中的素数个数。分段估计中央二项式系数的素因子有
+$$\binom{2N}{N}\le (2N)^{\lfloor\sqrt{2N}\rfloor}\,4^{\lfloor2N/3\rfloor}\,(2N)^Q.$$
+从 $4^N<N\binom{2N}{N}$ 取对数，得到 $Q\log(2N)>(\log4)N/3-\log N-\sqrt{2N}\log(2N)$。后两项之和最终小于或等于 $(\log4)N/100$。另一方面，Chebyshev 的上界给出 $\pi(2N)\log(2N)\le (101/100)(\log4)\,2N$。两式一起推出 $Q>(3/20)\pi(2N)$。[二项式分解](Gacha/DyadicBinomialPrimes.lean) · [有限对数不等式](Gacha/DyadicPrimeLog.lean) · [误差项](Gacha/DyadicLogError.lean) · [区间素数计数](Gacha/DyadicPrimeFraction.lean)
+
+**筛后保留多少？** 在整个前缀中，阈值 $2^{-31}$ 淘汰的下标少于 $\pi(2N)/20$，阈值 $2^{-30}$ 淘汰的少于 $\pi(2N)/10$。即使这些下标全落在 $(N,2N]$，也得到上述两个下界。下界控制的是最小素因子，要证明无限多个素数项还须排除由两个或更多大素因子组成的项。[前缀筛估计](Gacha/PrimeRelativeDensity.lean)
+
 ## Lean 验证
 
 Lean 为 `v4.33.1`，Mathlib 提交为 `0df444a360eaa60ab8c11dca51a86af692955474`，与猜想池锁文件一致。全量 `lake exe cache get` 首次遇到 5 个传输失败，重试后 8,690 个缓存文件全部解压。对较大素数直接试除消耗过多内存，最终构建使用上述短证书。[依赖锁文件](../../lake-manifest.json) · [复现命令](../../README.md#复现本轮)
@@ -493,7 +516,7 @@ Lean 为 `v4.33.1`，Mathlib 提交为 `0df444a360eaa60ab8c11dca51a86af692955474
 下列输出来自根目录的 `python scripts/audit.py`，包含 `lake build` 和逐个 `#print axioms`。原题作为命题定义保存。审计对象为本轮证明的定理和引理。
 
 ```text
-lake build final line: Build completed successfully (4035 jobs).
+lake build final line: Build completed successfully (4042 jobs).
 Raw #print axioms output:
 'MathGacha.tendsto_scaled_finiteAbelSum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.badFibIndex_progression_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -718,7 +741,14 @@ Raw #print axioms output:
 'MathGacha.primeFactorGap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.leastFactorGap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.leastFactor67' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.centralBinom_le_dyadicPrimeProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.eventually_dyadicLogError' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.odd_index_dyadic_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.eventually_dyadicPrimeFraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.dyadicPrimeLogFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.dyadicRoughWindowAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.eventually_dyadicRoughFibPrimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.eventually_dyadicRoughAtOriginalThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.exists_prime_modEq_one_with_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.leastFactorAtSmallPrimeCongruences' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.leastFactorInOneClass' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -940,6 +970,11 @@ Raw #print axioms output:
 'MathGacha.goodFibIndexLogWeight_div_log_tendsto_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.notPrimeOfNegativeRowCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.notPrimeOfNonPrimeRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fibState_periodic_of_return' depends on axioms: [propext, Quot.sound]
+'MathGacha.fibState_periodic_mul' depends on axioms: [propext, Quot.sound]
+'MathGacha.fib_one_of_period_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.exists_large_prime_index_fib_one_mod_nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.exists_simultaneous_residue_one_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fourBoundaryFibDvdIffNonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fourBoundaryQModEight' depends on axioms: [propext, Quot.sound]
 'MathGacha.fourBoundaryFibDvdOfNonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1699,5 +1734,5 @@ Raw #print axioms output:
 'MathGacha.originalIffUnboundedMangoldtThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.primeMass_eq_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.originalIffNotSummableFibPrimeMass' depends on axioms: [propext, Classical.choice, Quot.sound]
-Audit passed: lake build; 1198 theorem/lemma axiom reports; 171 Lean files scanned.
+Audit passed: lake build; 1210 theorem/lemma axiom reports; 177 Lean files scanned.
 ```
