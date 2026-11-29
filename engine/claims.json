@@ -138,6 +138,33 @@
           }
         ]
       }
+    },
+    {
+      "id": "OeisA86766.conjecture2",
+      "classification": "disproved",
+      "source": {
+        "name": "OeisA86766.conjecture2",
+        "path": "FormalConjectures/OEIS/86766.lean",
+        "begin": "theorem conjecture2 (n : ℕ) (hn : 0 < n) (h : ∀ m : ℕ, n ≠ 10 ^ m) : ",
+        "statement": "a n ≠ 0",
+        "probe_binders": "(n : ℕ) (hn : 0 < n) (h : ∀ m : ℕ, n ≠ 10 ^ m)",
+        "dependencies": [
+          {
+            "name": "OeisA86766.a",
+            "path": "FormalConjectures/OEIS/86766.lean",
+            "text": "noncomputable def a (n : ℕ) : ℕ :=\n  if n = 0 then 0\n  else\n    let ℓ : ℕ := (Nat.digits 10 n).length\n    let M : ℕ := 10 ^ ℓ\n    let repCatVal (r : ℕ) : ℕ := n * ∑ i ∈ Finset.range r, M ^ i\n    let primeCandidate (r : ℕ) : ℕ := repCatVal r * 10 + 1\n    sInf {r : ℕ | 0 < r ∧ (primeCandidate r).Prime}",
+            "target_name": "OeisA86766Counterexample.a",
+            "target_file": "attempts/OeisA86766_conjecture2/OEISA086766Counterexample.lean"
+          }
+        ]
+      },
+      "target": {
+        "file": "attempts/OeisA86766_conjecture2/OEISA086766Counterexample.lean",
+        "module": "OEISA086766Counterexample",
+        "name": "OeisA86766Counterexample.conjecture2_universal_false",
+        "relation": "negation",
+        "classification": "disproved"
+      }
     }
   ],
   "audit_files": []

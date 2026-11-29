@@ -1,5 +1,5 @@
 name = "math_gacha"
-defaultTargets = ["Gacha", "CarmichaelSprint", "Erdos1056Sprint", "PrimorialSprint", "WOW133Sprint", "VCDimConvexR3", "N12Check"]
+defaultTargets = ["Gacha", "CarmichaelSprint", "Erdos1056Sprint", "PrimorialSprint", "WOW133Sprint", "VCDimConvexR3", "N12Check", "OEISA086766Counterexample", "WOW133Paths"]
 
 [leanOptions]
 autoImplicit = false
@@ -37,3 +37,11 @@ srcDir = "attempts/VCDimConvex_two_two_R3"
 [[lean_lib]]
 name = "N12Check"
 srcDir = "attempts/a1f54bc5df4216b404b3"
+
+[[lean_lib]]
+name = "OEISA086766Counterexample"
+srcDir = "attempts/OeisA86766_conjecture2"
+
+[[lean_lib]]
+name = "WOW133Paths"
+srcDir = "attempts/WOWII-133"

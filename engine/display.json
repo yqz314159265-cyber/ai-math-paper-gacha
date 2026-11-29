@@ -1,46 +1,71 @@
 {
   "Erdos1056": {
     "direction": "阶乘模素数的重复余数与连续区间乘积",
-    "conclusion": "Lean 证明区间乘积同余的阶乘余数判据，并核验 p=17、k=4 的见证；Python 另检出 p=71、k=6。报告未重放公开的 k=14 例子，原题未解决。",
-    "lean_files": ["attempts/Erdos1056/Erdos1056Sprint.lean"]
+    "conclusion": "Lean 证明阶乘余数判据，核验了四个及六个区间的完整见证。Python 复核了 Andersen 的 14 个区间和模数 10428007；任意多个区间的结论待证。",
+    "lean_files": [
+      "attempts/Erdos1056/Erdos1056Sprint.lean"
+    ]
   },
   "FibonacciPrimes": {
     "direction": "用素数指标的因子同余与加权筛研究斐波那契素数",
-    "conclusion": "Lean 证明有限筛避开固定因子、素因子的允许剩余类，以及若干增长筛界和计数结论；这些部分结果不证明 F_p 为素数，原题无限性仍未解决。",
+    "conclusion": "对素数下标 p>5，Lean 证明在 10p−1 以下只须考虑四个素因子候选。有限范围内还核验了 23 个斐波那契素数；无限性待证。",
     "lean_files": [
       "attempts/FibonacciPrimes/Gacha/Reduction.lean",
       "attempts/FibonacciPrimes/Gacha/ActivePrimeIndexEscape.lean",
-      "attempts/FibonacciPrimes/Gacha/WeightedSieve.lean"
+      "attempts/FibonacciPrimes/Gacha/FourBoundaryCutoff.lean"
     ]
   },
   "OEIS-A189409": {
     "direction": "复核前九个素数乘积平方加一的平方因子反例",
     "conclusion": "Lean 全库审计通过：238 个 Lean 文件、1,445 项公理报告；核验完整原题的否定及 n=9 时 29² 整除该项。反例由公开来源先行提出，本项目重建并复核证书。",
-    "lean_files": ["attempts/OEIS-A189409/PrimorialSprint.lean"]
+    "lean_files": [
+      "attempts/OEIS-A189409/PrimorialSprint.lean"
+    ]
   },
   "VCDimConvex_two_two_R3": {
     "direction": "三维凸集的加法 VC₂ 维数上界",
     "conclusion": "Lean 全库审计通过：238 个 Lean 文件、1,445 项公理报告；重放了乘法定义经 to_additive 生成的加法定义，并核验原题完整类型与 (2,2) 上界。数学证明归于公开的 n1ghtr1der365 仓库；上游题库目标仍标 sorry。",
-    "lean_files": ["attempts/VCDimConvex_two_two_R3/VCDimConvexR3.lean"]
+    "lean_files": [
+      "attempts/VCDimConvex_two_two_R3/VCDimConvexR3.lean"
+    ]
   },
   "OeisA86766_conjecture2": {
     "direction": "复核 n=104040 的十进制连写数列反例",
-    "conclusion": "公开来源先行给出反例。报告给出针对所有重复次数的因式分解论证，Python 已复核前 300 项；该全称论证及对原题的否定尚无 Lean 证书。",
-    "lean_files": []
+    "conclusion": "复核已公开的 n=104040 反例。Lean 证明所有正重复次数都产生合数，故序列在 104040 处取 0。",
+    "lean_files": [
+      "attempts/OeisA86766_conjecture2/OEISA086766Counterexample.lean"
+    ]
   },
   "WOWII-133": {
     "direction": "检验图论猜想 133 的定义差异及测地路径路线",
-    "conclusion": "Python 精确枚举所有 2–7 阶连通标号图，未发现反例；Lean 证明了测地线子段与弦的辅助事实。列表层面的诱导路径引理和一般猜想尚未证明。",
-    "lean_files": ["attempts/WOWII-133/WOW133Sprint.lean"]
+    "conclusion": "测地线给出路径顶点数 ≥ 半径＋1，Lean 已据此证明含四边形的整个分支。无四边形分支仍开放；Petersen 图的精确计算达到等号。",
+    "lean_files": [
+      "attempts/WOWII-133/WOW133Sprint.lean",
+      "attempts/WOWII-133/WOW133Paths.lean"
+    ]
   },
   "Wikipedia_CarmichaelTotient": {
     "direction": "构造欧拉函数相同值的不同原像",
-    "conclusion": "Lean 证明任何正整数反例都必须是 36 的倍数；Python 精确检验至 100000 的显式配对构造。尚未排除所有 36 的倍数，原题未解决。",
-    "lean_files": ["attempts/Wikipedia_CarmichaelTotient/CarmichaelSprint.lean"]
+    "conclusion": "Lean 证明任一正反例必须被 2²·3²·7²·43² = 3261636 整除，复核经典必要条件。原题仍未解决。",
+    "lean_files": [
+      "attempts/Wikipedia_CarmichaelTotient/CarmichaelSprint.lean"
+    ]
   },
   "a1f54bc5df4216b404b3": {
     "direction": "Erdős 问题 1189：不可约覆盖系倒数和的增长",
     "conclusion": "Lean 核验模 12、五个模数的有限覆盖证书及倒数和至少 4/3；该模块未形式化其与上游原谓词的翻译，也未证明渐近结论。",
-    "lean_files": ["attempts/a1f54bc5df4216b404b3/N12Check.lean"]
+    "lean_files": [
+      "attempts/a1f54bc5df4216b404b3/N12Check.lean"
+    ]
+  },
+  "dafc703f727a0e3db5de": {
+    "direction": "数论 · 合数的欧拉函数整除条件",
+    "conclusion": "上游给出与 Lehmer 问题的归约，本仓正在验证分解指数及 n=4 的边界。",
+    "lean_files": []
+  },
+  "851fab76d710768d7849": {
+    "direction": "解析数论 · Beurling 广义素数的刚性",
+    "conclusion": "初步核对了带重数的计数条件，正在验证特例。",
+    "lean_files": []
   }
 }

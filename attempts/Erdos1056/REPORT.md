@@ -85,8 +85,7 @@ and prime-factorial coprimality. The converse cancellation uses the coprime
 factor cancellation lemma for `Nat.ModEq`, so the criterion avoids ZMod casts;
 the exact upstream source hash is recorded in the Lean source.
 `lake build Erdos1056Sprint` completed successfully. The general modular
-criterion and the full witness at (k=4) are kernel-checked. The search at (k=6)
-is independently reproducible in Python.
+criterion and the full witness at (k=4) are kernel-checked. The kernel also verifies all six intervals and strict monotonicity for the seven boundaries 8, 10, 20, 52, 62, 64, and 71 at p=71.
 
 **AI attribution:** OpenAI Codex (GPT-6) generated the Lean and Python artifacts
 and this report. No independent human mathematical review is claimed here.
@@ -97,4 +96,14 @@ and this report. No independent human mathematical review is claimed here.
 
 ```text
 'Erdos1056Sprint.intervalProduct_one_iff_factorial_modEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+## Andersen's fourteen-interval example
+
+J. K. Andersen reported fifteen factorials congruent modulo the prime 10,428,007. A one-pass integer recurrence recovered the common remainder 8,978,998, and all fourteen interval products reduced to 1. Trial division through 3,229 independently verified primality. The script checks the specific witness, including the shift from factorial index to half-open interval boundary. This computation verifies the witness only. Minimality and the conjecture for unbounded numbers of intervals remain unverified in this experiment. [Andersen's posted data](https://primepuzzles.net/problems/prob_027.htm) · [Replay](replay_andersen.py)
+
+本轮整仓检查通过。该定理的内核输出如下。[本轮全部 1,483 项公理输出](../../state/audits/2026-11-29-serial-numbers.txt)
+
+```text
+'Erdos1056Sprint.k6_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```

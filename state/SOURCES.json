@@ -1,5 +1,14 @@
 {
   "attempts": {
+    "851fab76d710768d7849": {
+      "answer_placeholder": false,
+      "declaration_header": "theorem erdos_951.variants.beurling :\n    ∀ a : ℕ → ℝ, IsBeurlingPrimes a →\n      ((fun x => ({k : ℕ →₀ ℕ | beurlingInteger a k ≤ x}.ncard : ℝ) - x) =o[atTop] Real.log) →\n      a = Nat.cast ∘ Nat.nth Nat.Prime",
+      "git_blob": "a95155f14a2ddb2c28cfd1a880ea1896ee1b39ad",
+      "line": 74,
+      "path": "FormalConjectures/ErdosProblems/951.lean",
+      "question_value": false,
+      "source_name": "Erdos951.erdos_951.variants.beurling"
+    },
     "Erdos1056": {
       "answer_placeholder": false,
       "declaration_header": "theorem erdos_1056 :\n    ∀ k ≥ 2, ∃ (p : ℕ) (_ : p.Prime) (boundaries : Fin (k + 1) → ℕ) (_ : StrictMono boundaries),\n    AllModProdEqualsOne p boundaries",
@@ -71,6 +80,15 @@
       "path": "FormalConjectures/ErdosProblems/1189.lean",
       "question_value": true,
       "source_name": "Erdos1189.erdos_1189.parts.iii"
+    },
+    "dafc703f727a0e3db5de": {
+      "answer_placeholder": false,
+      "declaration_header": "theorem conjecture1 :\n    ∃ n : ℕ, 4 < n ∧ ¬ n.Prime ∧ n.totient ∣ (n - a n)",
+      "git_blob": "7fb96ecdc659f2853b220ef999103b44bebe241c",
+      "line": 69,
+      "path": "FormalConjectures/OEIS/51903.lean",
+      "question_value": false,
+      "source_name": "OeisA51903.conjecture1"
     }
   },
   "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8"

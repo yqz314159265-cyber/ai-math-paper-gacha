@@ -108,6 +108,78 @@ class CoordinatorFlow(unittest.TestCase):
         self.assertEqual(second["draw"]["pool_size"], 1)
         self.assertEqual(second["next_action"], "Inspect the selected declaration and record a concrete proof route")
 
+    def test_three_candidate_draw_records_preference_and_leaves_losers_eligible(self):
+        findings = [
+            {"id": "prime-a", "tier": "T1", "score": 91, "name": "PrimeAlpha",
+             "statement": "A prime divides the specified integer.", "path": "NumberTheory/A.lean",
+             "revision": "rev"},
+            {"id": "graph-b", "tier": "T1", "score": 90, "name": "GraphBeta",
+             "statement": "Every graph has the stated property.", "path": "Graphs/B.lean",
+             "revision": "rev"},
+            {"id": "comb-c", "tier": "T2", "score": 80, "name": "CombinatoricsGamma",
+             "statement": "The finite set has the stated partition.", "path": "Combinatorics/C.lean",
+             "revision": "rev"},
+            {"id": "other-d", "tier": "T1", "score": 75, "name": "OtherDelta",
+             "statement": "A specific assertion holds.", "path": "Other/D.lean",
+             "revision": "rev"},
+        ]
+        self.scout.write_text(f"def scan(path):\n    return {findings!r}\n", encoding="utf-8")
+        self.c.sync("scan-source", str(self.scout))
+        before_draw = self.c.show()
+        eligible_before_draw = [
+            candidate for candidate in before_draw["scout_snapshot"]
+            if candidate["tier"] in {"T1", "T2"}
+        ]
+
+        first = self.c.draw("draw-worker")
+        draw = first["draw"]
+        self.assertEqual(draw["draw_protocol"], "gacha-draw-v1.1-three-candidates")
+        self.assertEqual(draw["preference_rule_version"], mod.DRAW_RULES.PREFERENCE_RULE_VERSION)
+        self.assertEqual(draw["pool_size"], 4)
+        self.assertEqual(draw["preferred_pool_size"], 3)
+        self.assertEqual(len(draw["candidates"]), 3)
+        self.assertEqual(draw["selected_id"], draw["candidates"][draw["selected_index"]]["id"])
+        self.assertIn("statement:prime", draw["candidates"][0]["preference"]["reason"]
+                      + " ".join(c["preference"]["reason"] for c in draw["candidates"]))
+        self.assertEqual(len(draw["eligible_pool_sha256"]), 64)
+        self.assertEqual(len(draw["candidate_shortlist_sha256"]), 64)
+        self.assertIn("\x00", draw["seed_material"])
+        replayed = mod.DRAW_RULES.build_draw_receipt(
+            eligible_before_draw,
+            draw["seed_material"],
+            draw["round"],
+            draw["snapshot_round"],
+        )
+        self.assertEqual(replayed, draw)
+
+        # Only the selected candidate is represented by an attempt; both losing entries stay queued.
+        self.assertEqual(set(self.c.show()["attempts"]), {first["id"]})
+        first_ids = {candidate["id"] for candidate in draw["candidates"]}
+        loser_ids = first_ids - {first["id"]}
+        queue_ids = {candidate["id"] for candidate in json.loads(self.queue.read_text(encoding="utf-8"))["candidates"]}
+        self.assertTrue(loser_ids <= queue_ids)
+
+        self.c.result(first["id"], "Released the selected seat after the draw receipt was recorded", actual_status="paused")
+        second = self.c.draw("draw-worker")
+        second_ids = {candidate["id"] for candidate in second["draw"]["candidates"]}
+        self.assertTrue(loser_ids <= second_ids)
+
+    def test_draw_respects_total_seat_cap_without_advancing_state(self):
+        state = self.d / "single-seat" / "PORTFOLIO.json"
+        queue = self.d / "single-seat" / "QUEUE.json"
+        c = mod.Coordinator(state, queue)
+        c.init(1, "rev", 37)
+        c.sync("scan-source", str(self.scout))
+        c.register("occupier", "T1", "occupying work", "source-occupier",
+                   self.rationale("occupying work"), "Inspect the exact source and write a concrete next step")
+        c.bind("occupier", "worker-one")
+        before = c.show()
+        with self.assertRaises(mod.CoordinatorError):
+            c.draw("worker-two")
+        after = c.show()
+        self.assertEqual(after["round"], before["round"])
+        self.assertEqual(after["attempts"], before["attempts"])
+
     def test_manual_registration_dedupes_scanner_aliases(self):
         self.c.sync("scan-source", str(self.scout))
         record = self.c.register("manual-candidate-1", "T1", "candidate 1", "scan-source",

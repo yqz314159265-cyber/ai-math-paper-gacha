@@ -18,7 +18,6 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("方向 | 已证结论与证据范围 | Lean 文件", output)
         for attempt_id in portfolio["attempts"]:
             self.assertIn(attempt_id, output)
-        self.assertIn("n=9", output)
         display = json.loads((ROOT / "engine" / "display.json").read_text(encoding="utf-8"))
         for entry in display.values():
             self.assertTrue(entry["direction"])
@@ -27,15 +26,13 @@ class DashboardTests(unittest.TestCase):
             for relative in entry.get("lean_files", []):
                 self.assertTrue((ROOT / relative).is_file(), relative)
 
-        primorial = display["OEIS-A189409"]["conclusion"]
-        vcdim = display["VCDimConvex_two_two_R3"]["conclusion"]
-        self.assertIn("1,445", primorial)
-        self.assertNotIn("审计仍待完成", primorial)
-        self.assertIn("1,445", vcdim)
-        self.assertNotIn("整仓审计待核", vcdim)
-        a86766 = display["OeisA86766_conjecture2"]["conclusion"]
-        self.assertIn("前 300 项", a86766)
-        self.assertIn("尚无 Lean 证书", a86766)
+        for identifier, entry in display.items():
+            row = next(line for line in output.splitlines()
+                       if line.startswith("| ") and (f"[{identifier}]" in line or f"| {identifier} |" in line))
+            self.assertIn(dashboard_module.cell(entry["conclusion"]), row)
+            self.assertIn(f"| {portfolio['attempts'][identifier]['validation_status']} |", row)
+            for relative in entry.get("lean_files", []):
+                self.assertIn(f"({relative})", row)
 
     def test_unindexed_new_attempt_renders_and_discovers_lean_file(self):
         with tempfile.TemporaryDirectory() as tmp:

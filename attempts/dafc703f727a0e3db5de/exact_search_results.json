@@ -1,0 +1,40 @@
+{
+  "carmichael_numbers_checked_by_korselt": 55,
+  "direct_target_hits_for_composite_n_gt_4": [],
+  "finite_equivalence_mismatches": [],
+  "integers_factored": 1999999,
+  "lehmer_hits_for_composite_n_gt_4": [],
+  "limit_inclusive": 2000000,
+  "max_exponent_counts_by_value": {
+    "1": 1215876,
+    "2": 447940,
+    "3": 184061,
+    "4": 80898,
+    "5": 37130,
+    "6": 17535,
+    "7": 8439,
+    "8": 4112,
+    "9": 2022,
+    "10": 999,
+    "11": 496,
+    "12": 246,
+    "13": 123,
+    "14": 61,
+    "15": 31,
+    "16": 15,
+    "17": 8,
+    "18": 4,
+    "19": 2,
+    "20": 1
+  },
+  "n4_boundary": {
+    "a_n": 2,
+    "excluded_by_strict_bound": true,
+    "n": 4,
+    "n_minus_a": 2,
+    "phi": 2,
+    "target_divisibility": true
+  },
+  "result": "PASS: for every composite 5 <= n <= limit, phi(n) | n-a(n) iff phi(n) | n-1; neither side has a witness in this range.",
+  "squarefree_composites_checked": 1066943
+}

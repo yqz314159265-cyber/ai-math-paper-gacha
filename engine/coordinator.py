@@ -32,6 +32,19 @@ ACTIVE_ACTUAL = {"assigned", "working", "blocked"}
 DECISIONS = {"open", "pending_audit", "solved", "disproved", "archived"}
 
 
+def _load_draw_rules() -> Any:
+    rules_path = Path(__file__).with_name("draw_rules.py")
+    module_spec = importlib.util.spec_from_file_location("coordinator_draw_rules", rules_path)
+    if module_spec is None or module_spec.loader is None:
+        raise RuntimeError(f"Cannot load draw rules: {rules_path}")
+    module = importlib.util.module_from_spec(module_spec)
+    module_spec.loader.exec_module(module)
+    return module
+
+
+DRAW_RULES = _load_draw_rules()
+
+
 class CoordinatorError(Exception):
     """A user-correctable coordinator error."""
 
@@ -517,6 +530,7 @@ def _compact_scan_snapshot(scan_path: str, findings: list[dict[str, Any]], round
             "next_action": str(finding.get("next_action", "Review finding and choose exact next action"))[:500],
             "snapshot_round": round_no,
         }
+        compact["topic_preference"] = DRAW_RULES.annotate_preference(finding)
         snapshot.append(compact)
     return snapshot
 
@@ -750,6 +764,17 @@ class Coordinator:
                                       and a.get("status") == "open" and a.get("draw")), None)
             if current_assignment is not None:
                 return current_assignment
+            owner_assignment = next((a for a in state["attempts"].values()
+                                     if a.get("owner") == owner and a.get("actual_status") in ACTIVE_ACTUAL
+                                     and a.get("status") == "open"), None)
+            if owner_assignment is not None:
+                raise CoordinatorError(f"Owner {owner!r} already owns active attempt {owner_assignment['id']!r}")
+            active_count = sum(
+                1 for a in state["attempts"].values()
+                if a.get("owner") and a.get("actual_status") in ACTIVE_ACTUAL
+            )
+            if active_count >= state["parallelism"]:
+                raise CoordinatorError("All total worker seats are already assigned")
             represented = set(state["attempts"])
             for record in state["attempts"].values():
                 represented.update(str(x) for x in record.get("source_ids", []))
@@ -762,12 +787,17 @@ class Coordinator:
                 raise CoordinatorError("No unclaimed T1/T2 scout candidates remain")
             round_no = _begin_round(state, "Deterministic uniform candidate draw")
             seed_text = f"{state['seed']!r}\0{round_no}"
-            generator = random.Random(seed_text)
-            selected = eligible[generator.randrange(len(eligible))]
-            shortlist = [c["id"] for c in eligible]
-            shortlist_hash = hashlib.sha256(_json_bytes(shortlist)).hexdigest()
-            rationale = (f"Selected by deterministic uniform draw from {len(eligible)} eligible T1/T2 "
-                         f"candidates in scout round {selected.get('snapshot_round', 0)}.")
+            draw_receipt = DRAW_RULES.build_draw_receipt(
+                eligible,
+                seed_text,
+                round_no,
+                max((int(c.get("snapshot_round", 0)) for c in eligible), default=0),
+            )
+            selected = next(c for c in eligible if c["id"] == draw_receipt["selected_id"])
+            rationale = (
+                f"Selected by uniform choice from {len(draw_receipt['candidates'])} displayed candidates. "
+                f"{draw_receipt['preference_reason']}"
+            )
             aliases = list(dict.fromkeys([selected["id"], *selected.get("source_ids", [])]))
             record = {
                 "id": selected["id"],
@@ -787,9 +817,7 @@ class Coordinator:
                 "score": selected.get("score", 0),
                 "mainline": selected.get("mainline", ""),
                 "discovered_round": selected.get("snapshot_round", round_no),
-                "draw": {"round": round_no, "pool_size": len(eligible),
-                         "shortlist_sha256": shortlist_hash, "selected_id": selected["id"],
-                         "seed_sha256": hashlib.sha256(seed_text.encode("utf-8")).hexdigest()},
+                "draw": draw_receipt,
             }
             self._bind_in_state(state, record, owner, "assigned", round_no)
             _append_attempt_event(record, round_no, "Uniformly drawn and bound from scout snapshot",

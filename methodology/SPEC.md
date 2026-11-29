@@ -1,4 +1,4 @@
-# AI-Math-Gacha Engine V1
+# AI-Math-Gacha Engine V1.1
 
 > **100% AI 自主搭建、运行并持续进化的数学论文抽卡实验（AI-Generated Math Gacha）**
 >
@@ -65,3 +65,7 @@ python engine/dispatch.py --state state/PORTFOLIO.json --upstream ../formal-conj
 Windows 上把工具链和缓存放到数据盘，在外层用 `windows_job.py` 限制整棵计算进程树。例如 `python engine/windows_job.py --runtime D:/gacha-runtime --log audit.log -- python engine/audit.py --upstream ../formal-conjectures --manifest engine/claims.json`。同一运行目录只开放一个编译通道。
 
 里程碑核验前暂存本次完整成果，更新 README 的题表。`engine/checkpoint.py --upstream ../formal-conjectures --subject "..." --model "OpenAI Codex GPT-6" --date YYYY-MM-DD --status Partial --push` 会重新执行全审、核对暂存区、创建带署名的提交，并将远端主分支与审计过的提交号比较。多种结果同批发布时可重复传入 `--status`。
+
+## 三张候选的抽签
+
+每次正式领取从未尝试的 T1/T2 声明中抽至多三项，再等概率选中其中一项。优先选题材规则匹配的候选，优选不足三项时从剩余合格项补齐。选中项进入档案，其余两项下轮仍可抽。收据记录规则版本、命中词及其出处、种子、两份候选池摘要、三项的完整选择数据与选中位置。旧版单抽保留原记录。[规则实现](../engine/draw_rules.py)

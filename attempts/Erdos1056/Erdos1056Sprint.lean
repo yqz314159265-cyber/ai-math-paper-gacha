@@ -73,4 +73,48 @@ theorem k4_instance :
       AllModProdEqualsOne p boundaries := by
   exact ⟨17, k4_prime, ![1, 2, 6, 12, 16], k4_strictMono, k4_witness⟩
 
+theorem interval_one {p a b : ℕ} (hp : p.Prime)
+    (ha : 1 ≤ a) (hab : a < b) (hb : b ≤ p)
+    (hfac : Nat.ModEq p (b - 1).factorial (a - 1).factorial) :
+    (∏ n ∈ Finset.Ico a b, n) ≡ 1 [MOD p] :=
+  (intervalProduct_one_iff_factorial_modEq hp ha hab hb).2 hfac
+
+theorem prime71 : Nat.Prime 71 := by
+  norm_num
+
+def k6Boundaries : Fin 7 → ℕ := ![8, 10, 20, 52, 62, 64, 71]
+
+theorem k6_boundaries_strictMono : StrictMono k6Boundaries := by
+  decide
+
+theorem k6_witness :
+    AllModProdEqualsOne 71 k6Boundaries := by
+  unfold AllModProdEqualsOne
+  intro i
+  fin_cases i
+  · change Nat.ModEq 71 (∏ n ∈ Finset.Ico 8 10, n) 1
+    exact interval_one (p := 71) (a := 8) (b := 10) prime71
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num [Nat.ModEq])
+  · change Nat.ModEq 71 (∏ n ∈ Finset.Ico 10 20, n) 1
+    exact interval_one (p := 71) (a := 10) (b := 20) prime71
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num [Nat.ModEq])
+  · change Nat.ModEq 71 (∏ n ∈ Finset.Ico 20 52, n) 1
+    exact interval_one (p := 71) (a := 20) (b := 52) prime71
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num [Nat.ModEq])
+  · change Nat.ModEq 71 (∏ n ∈ Finset.Ico 52 62, n) 1
+    exact interval_one (p := 71) (a := 52) (b := 62) prime71
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num [Nat.ModEq])
+  · change Nat.ModEq 71 (∏ n ∈ Finset.Ico 62 64, n) 1
+    exact interval_one (p := 71) (a := 62) (b := 64) prime71
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num [Nat.ModEq])
+  · change Nat.ModEq 71 (∏ n ∈ Finset.Ico 64 71, n) 1
+    exact interval_one (p := 71) (a := 64) (b := 71) prime71
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num [Nat.ModEq])
+
+theorem k6_instance :
+    ∃ (p : ℕ) (_ : p.Prime) (boundaries : Fin (6 + 1) → ℕ)
+      (_ : StrictMono boundaries),
+      AllModProdEqualsOne p boundaries := by
+  exact ⟨71, prime71, k6Boundaries, k6_boundaries_strictMono, k6_witness⟩
+
 end Erdos1056Sprint

@@ -47,3 +47,13 @@ and its open status are attributed to the Formal Conjectures source cited above.
 ```text
 'CarmichaelSprint.counterexample_divisible_by_thirty_six' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## Prime-square constraints
+
+Any positive counterexample must be divisible by $2^2 3^2 7^2 43^2=3,261,636$. The proof first uses the established divisibility by 36. If 7 is missing, replacing a factor 6 by 7 preserves the totient. If 7 occurs exactly once, the inverse replacement preserves it. This forces $7^2$. Repeating the two exchanges between 42 and 43 forces $43^2$. These are classical necessary conditions described by Kevin Ford, following Carmichael and Klee. The experiment formalizes these exchanges on its locked Mathlib version. [Ford, *The distribution of totients*, §7.3](https://www.ford126.web.illinois.edu/wwwpapers/totients.pdf)
+
+本轮整仓检查通过。该定理的内核输出如下。[本轮全部 1,483 项公理输出](../../state/audits/2026-11-29-serial-numbers.txt)
+
+```text
+'CarmichaelSprint.counterexample_divisible_by_3261636' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

@@ -65,8 +65,11 @@ def _file_cell(paths):
 
 def dashboard(portfolio, root):
     display = _load_display_index(root)
+    shortlist_used = any(card.get("draw", {}).get("draw_protocol") == "gacha-draw-v1.1-three-candidates"
+                         for card in portfolio["attempts"].values())
+    version = "1.1" if shortlist_used else str(portfolio["version"])
     rows = [
-        f"V{portfolio['version']} · 调度记录 {portfolio['round']} · 研究并发上限 {portfolio['parallelism']} · "
+        f"V{version} · 调度记录 {portfolio['round']} · 研究并发上限 {portfolio['parallelism']} · "
         f"难题席位上限 {min(2, portfolio['parallelism'] // 3)}。",
         "",
         "| 题目 | 方向 | 已证结论与证据范围 | Lean 文件 | 分档 | 状态 | 负责人 | 下一动作 |",
@@ -86,7 +89,7 @@ def dashboard(portfolio, root):
         rows.append("| " + " | ".join([
             label, cell(direction), cell(conclusion), _file_cell(lean_files),
             cell(attempt["tier"]), cell(attempt["validation_status"]),
-            cell(attempt.get("owner") or "待分配"), cell(attempt.get("next_action", "")),
+            cell(attempt.get("owner") or ("已归档" if attempt.get("audit_status") == "accepted" else "待分配")), cell(attempt.get("next_action", "")),
         ]) + " |")
     return "\n".join(rows)
 

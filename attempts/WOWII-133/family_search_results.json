@@ -1,0 +1,5182 @@
+{
+  "method": "exact Python integers and fractions; no floats",
+  "induced_path_method": "subset definition for named non-trees; diameter+1 for trees",
+  "all_labeled_order_8_trees_checked": 262144,
+  "sampled_family_count_including_tree_minimum_record": 49,
+  "negative_formal_margin_count": 0,
+  "minimum_candidates": [
+    {
+      "name": "Petersen_cubic",
+      "n": 10,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          6
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        3
+      ],
+      "radius": 2,
+      "diameter": 2,
+      "local_alpha": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "local_alpha_sum": 30,
+      "average_local_alpha": "3",
+      "path_number": 5,
+      "formal_margin_path_minus_radius_minus_average": "0"
+    },
+    {
+      "name": "star_16",
+      "n": 16,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        15
+      ],
+      "radius": 1,
+      "diameter": 2,
+      "local_alpha": [
+        15,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 30,
+      "average_local_alpha": "15/8",
+      "path_number": 3,
+      "formal_margin_path_minus_radius_minus_average": "1/8"
+    },
+    {
+      "name": "broom_16",
+      "n": 16,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          2,
+          15
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        2,
+        14
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        1,
+        2,
+        14,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 30,
+      "average_local_alpha": "15/8",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "1/8"
+    },
+    {
+      "name": "double_star_16",
+      "n": 16,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          1,
+          15
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        8
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        8,
+        8,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 30,
+      "average_local_alpha": "15/8",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "1/8"
+    },
+    {
+      "name": "star_15",
+      "n": 15,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          14
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        14
+      ],
+      "radius": 1,
+      "diameter": 2,
+      "local_alpha": [
+        14,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 28,
+      "average_local_alpha": "28/15",
+      "path_number": 3,
+      "formal_margin_path_minus_radius_minus_average": "2/15"
+    },
+    {
+      "name": "broom_15",
+      "n": 15,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          14
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        2,
+        13
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        1,
+        2,
+        13,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 28,
+      "average_local_alpha": "28/15",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "2/15"
+    },
+    {
+      "name": "double_star_15",
+      "n": 15,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          14
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        7,
+        8
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        7,
+        8,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 28,
+      "average_local_alpha": "28/15",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "2/15"
+    },
+    {
+      "name": "star_14",
+      "n": 14,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        13
+      ],
+      "radius": 1,
+      "diameter": 2,
+      "local_alpha": [
+        13,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 26,
+      "average_local_alpha": "13/7",
+      "path_number": 3,
+      "formal_margin_path_minus_radius_minus_average": "1/7"
+    },
+    {
+      "name": "broom_14",
+      "n": 14,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          2,
+          13
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        2,
+        12
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        1,
+        2,
+        12,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 26,
+      "average_local_alpha": "13/7",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "1/7"
+    },
+    {
+      "name": "double_star_14",
+      "n": 14,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          1,
+          13
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        7
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        7,
+        7,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 26,
+      "average_local_alpha": "13/7",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "1/7"
+    },
+    {
+      "name": "star_13",
+      "n": 13,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        12
+      ],
+      "radius": 1,
+      "diameter": 2,
+      "local_alpha": [
+        12,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 24,
+      "average_local_alpha": "24/13",
+      "path_number": 3,
+      "formal_margin_path_minus_radius_minus_average": "2/13"
+    },
+    {
+      "name": "broom_13",
+      "n": 13,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        2,
+        11
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        1,
+        2,
+        11,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 24,
+      "average_local_alpha": "24/13",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "2/13"
+    }
+  ],
+  "all_results": [
+    {
+      "family": "all_labeled_trees_n8_via_Prufer",
+      "count": 262144,
+      "minimum": {
+        "name": "tree_n8",
+        "n": 8,
+        "edges": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            0,
+            7
+          ]
+        ],
+        "connected": true,
+        "C4_free": true,
+        "has_triangle": false,
+        "regular_degrees": [
+          1,
+          7
+        ],
+        "radius": 1,
+        "diameter": 2,
+        "local_alpha": [
+          7,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "local_alpha_sum": 14,
+        "average_local_alpha": "7/4",
+        "path_number": 3,
+        "formal_margin_path_minus_radius_minus_average": "1/4"
+      }
+    },
+    {
+      "name": "friendship_F4",
+      "n": 9,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": true,
+      "regular_degrees": [
+        2,
+        8
+      ],
+      "radius": 1,
+      "diameter": 2,
+      "local_alpha": [
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 12,
+      "average_local_alpha": "4/3",
+      "path_number": 3,
+      "formal_margin_path_minus_radius_minus_average": "2/3"
+    },
+    {
+      "name": "friendship_F5",
+      "n": 11,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": true,
+      "regular_degrees": [
+        2,
+        10
+      ],
+      "radius": 1,
+      "diameter": 2,
+      "local_alpha": [
+        5,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 15,
+      "average_local_alpha": "15/11",
+      "path_number": 3,
+      "formal_margin_path_minus_radius_minus_average": "7/11"
+    },
+    {
+      "name": "friendship_F6",
+      "n": 13,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": true,
+      "regular_degrees": [
+        2,
+        12
+      ],
+      "radius": 1,
+      "diameter": 2,
+      "local_alpha": [
+        6,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 18,
+      "average_local_alpha": "18/13",
+      "path_number": 3,
+      "formal_margin_path_minus_radius_minus_average": "8/13"
+    },
+    {
+      "name": "friendship_F7",
+      "n": 15,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          13,
+          14
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": true,
+      "regular_degrees": [
+        2,
+        14
+      ],
+      "radius": 1,
+      "diameter": 2,
+      "local_alpha": [
+        7,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 21,
+      "average_local_alpha": "7/5",
+      "path_number": 3,
+      "formal_margin_path_minus_radius_minus_average": "3/5"
+    },
+    {
+      "name": "friendship_F8",
+      "n": 17,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          15,
+          16
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": true,
+      "regular_degrees": [
+        2,
+        16
+      ],
+      "radius": 1,
+      "diameter": 2,
+      "local_alpha": [
+        8,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 24,
+      "average_local_alpha": "24/17",
+      "path_number": 3,
+      "formal_margin_path_minus_radius_minus_average": "10/17"
+    },
+    {
+      "name": "triangle_cactus_chain_4",
+      "n": 9,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": true,
+      "regular_degrees": [
+        2,
+        4
+      ],
+      "radius": 2,
+      "diameter": 4,
+      "local_alpha": [
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 12,
+      "average_local_alpha": "4/3",
+      "path_number": 5,
+      "formal_margin_path_minus_radius_minus_average": "5/3"
+    },
+    {
+      "name": "triangle_cactus_chain_5",
+      "n": 11,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": true,
+      "regular_degrees": [
+        2,
+        4
+      ],
+      "radius": 3,
+      "diameter": 5,
+      "local_alpha": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 15,
+      "average_local_alpha": "15/11",
+      "path_number": 6,
+      "formal_margin_path_minus_radius_minus_average": "18/11"
+    },
+    {
+      "name": "triangle_cactus_chain_6",
+      "n": 13,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": true,
+      "regular_degrees": [
+        2,
+        4
+      ],
+      "radius": 3,
+      "diameter": 6,
+      "local_alpha": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 18,
+      "average_local_alpha": "18/13",
+      "path_number": 7,
+      "formal_margin_path_minus_radius_minus_average": "34/13"
+    },
+    {
+      "name": "triangle_cactus_chain_7",
+      "n": 15,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          7,
+          14
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": true,
+      "regular_degrees": [
+        2,
+        4
+      ],
+      "radius": 4,
+      "diameter": 7,
+      "local_alpha": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 21,
+      "average_local_alpha": "7/5",
+      "path_number": 8,
+      "formal_margin_path_minus_radius_minus_average": "13/5"
+    },
+    {
+      "name": "star_8",
+      "n": 8,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        7
+      ],
+      "radius": 1,
+      "diameter": 2,
+      "local_alpha": [
+        7,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 14,
+      "average_local_alpha": "7/4",
+      "path_number": 3,
+      "formal_margin_path_minus_radius_minus_average": "1/4"
+    },
+    {
+      "name": "path_tree_8",
+      "n": 8,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        2
+      ],
+      "radius": 4,
+      "diameter": 7,
+      "local_alpha": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "local_alpha_sum": 14,
+      "average_local_alpha": "7/4",
+      "path_number": 8,
+      "formal_margin_path_minus_radius_minus_average": "9/4"
+    },
+    {
+      "name": "broom_8",
+      "n": 8,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        2,
+        6
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        1,
+        2,
+        6,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 14,
+      "average_local_alpha": "7/4",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "1/4"
+    },
+    {
+      "name": "double_star_8",
+      "n": 8,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        4
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        4,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 14,
+      "average_local_alpha": "7/4",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "1/4"
+    },
+    {
+      "name": "star_9",
+      "n": 9,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        8
+      ],
+      "radius": 1,
+      "diameter": 2,
+      "local_alpha": [
+        8,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 16,
+      "average_local_alpha": "16/9",
+      "path_number": 3,
+      "formal_margin_path_minus_radius_minus_average": "2/9"
+    },
+    {
+      "name": "path_tree_9",
+      "n": 9,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        2
+      ],
+      "radius": 4,
+      "diameter": 8,
+      "local_alpha": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "local_alpha_sum": 16,
+      "average_local_alpha": "16/9",
+      "path_number": 9,
+      "formal_margin_path_minus_radius_minus_average": "29/9"
+    },
+    {
+      "name": "broom_9",
+      "n": 9,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        2,
+        7
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        1,
+        2,
+        7,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 16,
+      "average_local_alpha": "16/9",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "2/9"
+    },
+    {
+      "name": "double_star_9",
+      "n": 9,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        4,
+        5
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        4,
+        5,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 16,
+      "average_local_alpha": "16/9",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "2/9"
+    },
+    {
+      "name": "star_10",
+      "n": 10,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        9
+      ],
+      "radius": 1,
+      "diameter": 2,
+      "local_alpha": [
+        9,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 18,
+      "average_local_alpha": "9/5",
+      "path_number": 3,
+      "formal_margin_path_minus_radius_minus_average": "1/5"
+    },
+    {
+      "name": "path_tree_10",
+      "n": 10,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        2
+      ],
+      "radius": 5,
+      "diameter": 9,
+      "local_alpha": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "local_alpha_sum": 18,
+      "average_local_alpha": "9/5",
+      "path_number": 10,
+      "formal_margin_path_minus_radius_minus_average": "16/5"
+    },
+    {
+      "name": "broom_10",
+      "n": 10,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        2,
+        8
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        1,
+        2,
+        8,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 18,
+      "average_local_alpha": "9/5",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "1/5"
+    },
+    {
+      "name": "double_star_10",
+      "n": 10,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        5
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        5,
+        5,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 18,
+      "average_local_alpha": "9/5",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "1/5"
+    },
+    {
+      "name": "star_11",
+      "n": 11,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        10
+      ],
+      "radius": 1,
+      "diameter": 2,
+      "local_alpha": [
+        10,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 20,
+      "average_local_alpha": "20/11",
+      "path_number": 3,
+      "formal_margin_path_minus_radius_minus_average": "2/11"
+    },
+    {
+      "name": "path_tree_11",
+      "n": 11,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        2
+      ],
+      "radius": 5,
+      "diameter": 10,
+      "local_alpha": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "local_alpha_sum": 20,
+      "average_local_alpha": "20/11",
+      "path_number": 11,
+      "formal_margin_path_minus_radius_minus_average": "46/11"
+    },
+    {
+      "name": "broom_11",
+      "n": 11,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        2,
+        9
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        1,
+        2,
+        9,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 20,
+      "average_local_alpha": "20/11",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "2/11"
+    },
+    {
+      "name": "double_star_11",
+      "n": 11,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        5,
+        6
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        5,
+        6,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 20,
+      "average_local_alpha": "20/11",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "2/11"
+    },
+    {
+      "name": "star_12",
+      "n": 12,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        11
+      ],
+      "radius": 1,
+      "diameter": 2,
+      "local_alpha": [
+        11,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 22,
+      "average_local_alpha": "11/6",
+      "path_number": 3,
+      "formal_margin_path_minus_radius_minus_average": "1/6"
+    },
+    {
+      "name": "path_tree_12",
+      "n": 12,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        2
+      ],
+      "radius": 6,
+      "diameter": 11,
+      "local_alpha": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "local_alpha_sum": 22,
+      "average_local_alpha": "11/6",
+      "path_number": 12,
+      "formal_margin_path_minus_radius_minus_average": "25/6"
+    },
+    {
+      "name": "broom_12",
+      "n": 12,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        2,
+        10
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        1,
+        2,
+        10,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 22,
+      "average_local_alpha": "11/6",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "1/6"
+    },
+    {
+      "name": "double_star_12",
+      "n": 12,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        6
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        6,
+        6,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 22,
+      "average_local_alpha": "11/6",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "1/6"
+    },
+    {
+      "name": "star_13",
+      "n": 13,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        12
+      ],
+      "radius": 1,
+      "diameter": 2,
+      "local_alpha": [
+        12,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 24,
+      "average_local_alpha": "24/13",
+      "path_number": 3,
+      "formal_margin_path_minus_radius_minus_average": "2/13"
+    },
+    {
+      "name": "path_tree_13",
+      "n": 13,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        2
+      ],
+      "radius": 6,
+      "diameter": 12,
+      "local_alpha": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "local_alpha_sum": 24,
+      "average_local_alpha": "24/13",
+      "path_number": 13,
+      "formal_margin_path_minus_radius_minus_average": "67/13"
+    },
+    {
+      "name": "broom_13",
+      "n": 13,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        2,
+        11
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        1,
+        2,
+        11,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 24,
+      "average_local_alpha": "24/13",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "2/13"
+    },
+    {
+      "name": "double_star_13",
+      "n": 13,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          12
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        6,
+        7
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        6,
+        7,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 24,
+      "average_local_alpha": "24/13",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "2/13"
+    },
+    {
+      "name": "star_14",
+      "n": 14,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        13
+      ],
+      "radius": 1,
+      "diameter": 2,
+      "local_alpha": [
+        13,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 26,
+      "average_local_alpha": "13/7",
+      "path_number": 3,
+      "formal_margin_path_minus_radius_minus_average": "1/7"
+    },
+    {
+      "name": "path_tree_14",
+      "n": 14,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        2
+      ],
+      "radius": 7,
+      "diameter": 13,
+      "local_alpha": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "local_alpha_sum": 26,
+      "average_local_alpha": "13/7",
+      "path_number": 14,
+      "formal_margin_path_minus_radius_minus_average": "36/7"
+    },
+    {
+      "name": "broom_14",
+      "n": 14,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          2,
+          13
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        2,
+        12
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        1,
+        2,
+        12,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 26,
+      "average_local_alpha": "13/7",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "1/7"
+    },
+    {
+      "name": "double_star_14",
+      "n": 14,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          1,
+          13
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        7
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        7,
+        7,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 26,
+      "average_local_alpha": "13/7",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "1/7"
+    },
+    {
+      "name": "star_15",
+      "n": 15,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          14
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        14
+      ],
+      "radius": 1,
+      "diameter": 2,
+      "local_alpha": [
+        14,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 28,
+      "average_local_alpha": "28/15",
+      "path_number": 3,
+      "formal_margin_path_minus_radius_minus_average": "2/15"
+    },
+    {
+      "name": "path_tree_15",
+      "n": 15,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        2
+      ],
+      "radius": 7,
+      "diameter": 14,
+      "local_alpha": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "local_alpha_sum": 28,
+      "average_local_alpha": "28/15",
+      "path_number": 15,
+      "formal_margin_path_minus_radius_minus_average": "92/15"
+    },
+    {
+      "name": "broom_15",
+      "n": 15,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          14
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        2,
+        13
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        1,
+        2,
+        13,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 28,
+      "average_local_alpha": "28/15",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "2/15"
+    },
+    {
+      "name": "double_star_15",
+      "n": 15,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          14
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        7,
+        8
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        7,
+        8,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 28,
+      "average_local_alpha": "28/15",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "2/15"
+    },
+    {
+      "name": "star_16",
+      "n": 16,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        15
+      ],
+      "radius": 1,
+      "diameter": 2,
+      "local_alpha": [
+        15,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 30,
+      "average_local_alpha": "15/8",
+      "path_number": 3,
+      "formal_margin_path_minus_radius_minus_average": "1/8"
+    },
+    {
+      "name": "path_tree_16",
+      "n": 16,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        2
+      ],
+      "radius": 8,
+      "diameter": 15,
+      "local_alpha": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "local_alpha_sum": 30,
+      "average_local_alpha": "15/8",
+      "path_number": 16,
+      "formal_margin_path_minus_radius_minus_average": "49/8"
+    },
+    {
+      "name": "broom_16",
+      "n": 16,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          2,
+          15
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        2,
+        14
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        1,
+        2,
+        14,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 30,
+      "average_local_alpha": "15/8",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "1/8"
+    },
+    {
+      "name": "double_star_16",
+      "n": 16,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          1,
+          15
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        1,
+        8
+      ],
+      "radius": 2,
+      "diameter": 3,
+      "local_alpha": [
+        8,
+        8,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "local_alpha_sum": 30,
+      "average_local_alpha": "15/8",
+      "path_number": 4,
+      "formal_margin_path_minus_radius_minus_average": "1/8"
+    },
+    {
+      "name": "Petersen_cubic",
+      "n": 10,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          6
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        3
+      ],
+      "radius": 2,
+      "diameter": 2,
+      "local_alpha": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "local_alpha_sum": 30,
+      "average_local_alpha": "3",
+      "path_number": 5,
+      "formal_margin_path_minus_radius_minus_average": "0"
+    },
+    {
+      "name": "Heawood_cubic_Fano_incidence",
+      "n": 14,
+      "edges": [
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          13
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": false,
+      "regular_degrees": [
+        3
+      ],
+      "radius": 3,
+      "diameter": 3,
+      "local_alpha": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "local_alpha_sum": 42,
+      "average_local_alpha": "3",
+      "path_number": 7,
+      "formal_margin_path_minus_radius_minus_average": "1"
+    },
+    {
+      "name": "Petersen_vertex_to_triangle_cubic",
+      "n": 12,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          11,
+          4
+        ]
+      ],
+      "connected": true,
+      "C4_free": true,
+      "has_triangle": true,
+      "regular_degrees": [
+        3
+      ],
+      "radius": 3,
+      "diameter": 3,
+      "local_alpha": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      "local_alpha_sum": 33,
+      "average_local_alpha": "11/4",
+      "path_number": 8,
+      "formal_margin_path_minus_radius_minus_average": "9/4"
+    }
+  ]
+}

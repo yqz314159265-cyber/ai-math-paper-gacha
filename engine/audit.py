@@ -357,27 +357,62 @@ def _check_dependency_closure(root: Path, upstream: Path, revision: str, core: A
 
 
 def validate_context_lock(core: Any, source_text: str, source: dict[str, Any], begin_start: int, claim_id: str) -> bool:
-    """Reject hidden section variables/local syntax unless exact context is locked."""
+    """Lock ambient context, excluding a local ``open ... in`` consumed earlier."""
     prefix = source_text[:begin_start]
     clean_prefix = core.uncomment(source_text)[:begin_start]
-    context_tokens = re.compile(
-        r"(?m)^\s*(?:section\b|variables?\b|local\b|open\b|notation\b|infixl?\b|infixr\b|prefix\b|postfix\b)"
+    open_in = re.compile(
+        r"^\s*open\s+(?:scoped\s+)?[A-Za-z_][A-Za-z0-9_'.]*(?:\s+[A-Za-z_][A-Za-z0-9_'.]*)*\s+in\s*$"
     )
-    if not context_tokens.search(clean_prefix):
-        return False
-    context = source.get("context")
-    if not isinstance(context, str) or not context:
-        raise ValueError(
-            f"{claim_id}: upstream section/variable/notation context exists; exact source.context lock is required"
-        )
+    declaration = re.compile(
+        r"^\s*(?:(?:private|protected|noncomputable)\s+)*(?:theorem|lemma|def|abbrev|opaque|instance|example|structure|inductive|class|axiom)\b"
+    )
     active = []
-    for line in clean_prefix.splitlines(keepends=True):
-        if re.match(r"\s*(?:section|variables?|local|open|notation|infixl?|infixr|prefix|postfix)\b", line):
+    lines = clean_prefix.splitlines(keepends=True)
+    for index, line in enumerate(lines):
+        plain = line.rstrip("\r\n")
+        if open_in.fullmatch(plain):
+            # `open ... in` affects one following command. Ignore it only if a
+            # prior declaration in the prefix consumed that scope; otherwise
+            # its target may be the audited declaration and we fail closed.
+            consumed = any(declaration.match(candidate.rstrip("\r\n")) for candidate in lines[index + 1:])
+            if not consumed:
+                raise ValueError(
+                    f"{claim_id}: local open-in scope may apply to the audited declaration; "
+                    "this syntax is ambiguous for the source context lock"
+                )
+            continue
+        if re.match(r"\s*(?:section|variables?|local|open|notation|infixl?|infixr|prefix|postfix)\b", plain):
             active.append(line)
     expected = "".join(active)
-    if context != expected or not context:
-        raise ValueError(f"{claim_id}: source.context must exactly list all active section/variable/open/notation commands before source.begin")
+    context = source.get("context")
+    if not expected:
+        if context not in (None, ""):
+            raise ValueError(f"{claim_id}: source.context is supplied but no active source context exists")
+        return False
+    if not isinstance(context, str) or context != expected or not context:
+        raise ValueError(
+            f"{claim_id}: source.context must exactly list all active section/variable/open/notation commands before source.begin"
+        )
     return True
+
+
+def validate_probe_prelude(source: dict[str, Any], claim_id: str) -> list[str]:
+    """Allow only simple open commands copied exactly from the locked source context."""
+    prelude = source.get("probe_prelude", [])
+    if not isinstance(prelude, list) or any(not isinstance(command, str) for command in prelude):
+        raise ValueError(f"{claim_id}: source.probe_prelude must be a list of exact open commands")
+    context_lines = {line.rstrip("\r\n") for line in str(source.get("context", "")).splitlines(keepends=True)}
+    open_command = re.compile(
+        r"^\s*open(?:\s+scoped)?\s+[A-Za-z_][A-Za-z0-9_'.]*(?:\s+[A-Za-z_][A-Za-z0-9_'.]*)*\s*$"
+    )
+    if len(prelude) != len(set(prelude)):
+        raise ValueError(f"{claim_id}: source.probe_prelude cannot repeat an open command")
+    for command in prelude:
+        if not open_command.fullmatch(command):
+            raise ValueError(f"{claim_id}: source.probe_prelude permits only a single simple open command")
+        if command not in context_lines:
+            raise ValueError(f"{claim_id}: every source.probe_prelude command must occur exactly in locked source.context")
+    return prelude
 
 
 def _validate_manifest(root: Path, manifest_path: Path, upstream: Path, core: Any) -> tuple[dict[str, Any], list[dict[str, Any]], list[str]]:
@@ -429,6 +464,7 @@ def _validate_manifest(root: Path, manifest_path: Path, upstream: Path, core: An
         if " ".join(actual_binders.split()) != " ".join(binders.split()):
             raise ValueError(f"{claim_id}: source.probe_binders must exactly reproduce the complete explicit source binder telescope")
         context_locked = validate_context_lock(core, source_text, source, start, claim_id)
+        probe_prelude = validate_probe_prelude(source, claim_id)
         locked_deps = _lock_dependencies(root, upstream, source_revision, source, claim_id)
         _check_dependency_closure(root, upstream, source_revision, core, source_text,
                                   source, start, locked_deps, claim_id)
@@ -512,7 +548,7 @@ def _validate_manifest(root: Path, manifest_path: Path, upstream: Path, core: An
             "classification": classification,
             "replay": claim.get("_replay"),
             "replay_target_name": claim.get("_replay", {}).get("target_name") if claim.get("_replay") else None,
-            "probe_prelude": source.get("probe_prelude", []),
+            "probe_prelude": probe_prelude,
         })
     return manifest, checks, []
 

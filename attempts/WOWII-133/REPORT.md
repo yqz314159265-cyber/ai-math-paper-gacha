@@ -28,7 +28,11 @@ When a graph contains a C4, `cC4=0`, so the Lean target reduces to `rad + 1 ≤ 
 
 The project helper `FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance` supplies the exact finite maximum definition of `path` and `length_le_path_of_isInducedPath`, but it is not a Mathlib module. The local search found no ready-made theorem converting a geodesic into that helper's list predicate `isInducedPath`. `WOW133Sprint.lean` compiles using only `Mathlib.Combinatorics.SimpleGraph.Metric` and establishes two supporting facts: a subwalk of a geodesic is distance-minimizing, and a chord between geodesic vertices at indices `i < j` forces `j ≤ i+1`. The proof constructs the segment `(p.drop i).take (j-i)` and applies Mathlib's `length_eq_dist_of_subwalk`.
 
-Root's serialized build completed successfully (`[915/916] Built WOW133Sprint`, 8 seconds). This does not yet prove the full list-level induced-path lemma or the radius-to-path bound. The next step is to transfer the index chord lemma to `p.support`, combine it with `p.isPath_of_length_eq_dist` for support nodup, and use the helper's `length_le_path_of_isInducedPath`.
+The geodesic subwalk module and [WOW133Paths.lean](WOW133Paths.lean) both passed the pinned build. An edge between two vertices of a geodesic joins consecutive positions. Its support is therefore an induced path with one more vertex than its length. Taking pairs realizing the radius and diameter proves both lower bounds. On a graph containing an ordinary four-cycle, the exponent in the original statement is zero, so the radius bound proves that entire branch. Without a four-cycle, the remaining term is the average of the local independence numbers. The module proves that every induced neighborhood then has maximum degree at most one.
+
+For the latter branch, Python checked all 262,144 labelled trees on eight vertices, named families through 16 vertices, and 2,800 seeded connected four-cycle-free graphs containing triangles. No negative margin occurred. In the Petersen graph the radius is 2, the average local independence number is 3, and the longest induced path has 5 vertices. This gives exact equality. An order-16 star has positive margin 1/8. [Tree and named-graph evidence](family_search_results.json) · [Seeded sample](random_search_results.json)
+
+Replay with `python attempts/WOWII-133/search_families.py` and `python attempts/WOWII-133/random_c4free_search.py`.
 
 ## 2026-11-29 公理审计
 
@@ -36,4 +40,10 @@ Root's serialized build completed successfully (`[915/916] Built WOW133Sprint`, 
 
 ```text
 'WOW133Sprint.geodesic_walk_adjacent_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+本轮整仓检查通过。该定理的内核输出如下。[本轮全部 1,483 项公理输出](../../state/audits/2026-11-29-serial-numbers.txt)
+
+```text
+'WOW133Sprint.target_of_four_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```

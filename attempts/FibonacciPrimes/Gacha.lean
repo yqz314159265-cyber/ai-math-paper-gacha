@@ -77,3 +77,5 @@ import Gacha.ActiveWeightMeanLimit
 import Gacha.LeastFactorWindow64
 import Gacha.ActivePrimeIndexEscape
 import Gacha.DynamicActiveCutoff
+import Gacha.FourBoundaryCutoff
+import Gacha.PrimeIndexResidueWeight

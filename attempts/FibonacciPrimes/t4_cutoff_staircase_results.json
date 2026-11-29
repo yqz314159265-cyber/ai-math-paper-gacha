@@ -1,0 +1,238 @@
+{
+  "scope": "prime indices 11 <= p <= 3000",
+  "arithmetic": "Exact prime sieve and exact modular fast-doubling; no floating point and no full F_p factorization.",
+  "prime_moduli_checked": 678587,
+  "candidate_window": "All prime q <= floor(9.9p) were checked; observed divisors were a subset of {2p-1,4p+1,6p-1,8p+1}.",
+  "cutoff_scales_tenths": [
+    19,
+    20,
+    39,
+    40,
+    41,
+    59,
+    60,
+    79,
+    80,
+    81,
+    99
+  ],
+  "observed_examples_for_each_new_boundary": {
+    "2": [
+      {
+        "p": 19,
+        "q": 37,
+        "p_mod_5": 4
+      },
+      {
+        "p": 37,
+        "q": 73,
+        "p_mod_5": 2
+      },
+      {
+        "p": 79,
+        "q": 157,
+        "p_mod_5": 4
+      },
+      {
+        "p": 97,
+        "q": 193,
+        "p_mod_5": 2
+      },
+      {
+        "p": 139,
+        "q": 277,
+        "p_mod_5": 4
+      }
+    ],
+    "4": [
+      {
+        "p": 37,
+        "q": 149,
+        "p_mod_5": 2
+      },
+      {
+        "p": 67,
+        "q": 269,
+        "p_mod_5": 2
+      },
+      {
+        "p": 97,
+        "q": 389,
+        "p_mod_5": 2
+      },
+      {
+        "p": 487,
+        "q": 1949,
+        "p_mod_5": 2
+      },
+      {
+        "p": 577,
+        "q": 2309,
+        "p_mod_5": 2
+      }
+    ],
+    "6": [
+      {
+        "p": 19,
+        "q": 113,
+        "p_mod_5": 4
+      },
+      {
+        "p": 59,
+        "q": 353,
+        "p_mod_5": 4
+      },
+      {
+        "p": 113,
+        "q": 677,
+        "p_mod_5": 3
+      },
+      {
+        "p": 163,
+        "q": 977,
+        "p_mod_5": 3
+      },
+      {
+        "p": 313,
+        "q": 1877,
+        "p_mod_5": 3
+      }
+    ],
+    "8": [
+      {
+        "p": 11,
+        "q": 89,
+        "p_mod_5": 1
+      },
+      {
+        "p": 1571,
+        "q": 12569,
+        "p_mod_5": 1
+      },
+      {
+        "p": 2531,
+        "q": 20249,
+        "p_mod_5": 1
+      },
+      {
+        "p": 2741,
+        "q": 21929,
+        "p_mod_5": 1
+      }
+    ]
+  },
+  "scale_counts": [
+    {
+      "cutoff_scale_tenths": 19,
+      "active_counts_by_boundary_multiplier": {
+        "2": 0,
+        "4": 0,
+        "6": 0,
+        "8": 0
+      },
+      "indices_with_any_active_boundary": 0
+    },
+    {
+      "cutoff_scale_tenths": 20,
+      "active_counts_by_boundary_multiplier": {
+        "2": 47,
+        "4": 0,
+        "6": 0,
+        "8": 0
+      },
+      "indices_with_any_active_boundary": 47
+    },
+    {
+      "cutoff_scale_tenths": 39,
+      "active_counts_by_boundary_multiplier": {
+        "2": 47,
+        "4": 0,
+        "6": 0,
+        "8": 0
+      },
+      "indices_with_any_active_boundary": 47
+    },
+    {
+      "cutoff_scale_tenths": 40,
+      "active_counts_by_boundary_multiplier": {
+        "2": 47,
+        "4": 0,
+        "6": 0,
+        "8": 0
+      },
+      "indices_with_any_active_boundary": 47
+    },
+    {
+      "cutoff_scale_tenths": 41,
+      "active_counts_by_boundary_multiplier": {
+        "2": 47,
+        "4": 13,
+        "6": 0,
+        "8": 0
+      },
+      "indices_with_any_active_boundary": 55
+    },
+    {
+      "cutoff_scale_tenths": 59,
+      "active_counts_by_boundary_multiplier": {
+        "2": 47,
+        "4": 13,
+        "6": 0,
+        "8": 0
+      },
+      "indices_with_any_active_boundary": 55
+    },
+    {
+      "cutoff_scale_tenths": 60,
+      "active_counts_by_boundary_multiplier": {
+        "2": 47,
+        "4": 13,
+        "6": 28,
+        "8": 0
+      },
+      "indices_with_any_active_boundary": 79
+    },
+    {
+      "cutoff_scale_tenths": 79,
+      "active_counts_by_boundary_multiplier": {
+        "2": 47,
+        "4": 13,
+        "6": 28,
+        "8": 0
+      },
+      "indices_with_any_active_boundary": 79
+    },
+    {
+      "cutoff_scale_tenths": 80,
+      "active_counts_by_boundary_multiplier": {
+        "2": 47,
+        "4": 13,
+        "6": 28,
+        "8": 0
+      },
+      "indices_with_any_active_boundary": 79
+    },
+    {
+      "cutoff_scale_tenths": 81,
+      "active_counts_by_boundary_multiplier": {
+        "2": 47,
+        "4": 13,
+        "6": 28,
+        "8": 4
+      },
+      "indices_with_any_active_boundary": 83
+    },
+    {
+      "cutoff_scale_tenths": 99,
+      "active_counts_by_boundary_multiplier": {
+        "2": 47,
+        "4": 13,
+        "6": 28,
+        "8": 4
+      },
+      "indices_with_any_active_boundary": 83
+    }
+  ],
+  "input_lemma_for_future_formalization": "For p>5 prime and q prime dividing F_p: p | q-1 or p | q+1; q=1 mod 4. Therefore q=2jp\u00b11 with even multiplier 2j, and q=1 mod 4 forces q=2p-1,4p+1,6p-1,8p+1 whenever q<10p-1.",
+  "limitation": "Finite verification through p=3000 only; counts are not density estimates and do not imply Fibonacci-prime infinitude."
+}
