@@ -113,6 +113,24 @@ class RefereeMaterialTests(unittest.TestCase):
         self.assertIn("engine/claims.json#c1", builds)
         self.assertNotIn("lakefile.toml", builds)
 
+    def test_case_specific_evidence_is_signed_and_checked(self) -> None:
+        directory = self.root / "attempts/a1"
+        evidence = directory / "probe-output.json"
+        evidence.write_text("[]", encoding="utf-8")
+        manifest = directory / "review-inputs.json"
+        self._write_json(manifest, {"files": ["probe-output.json"]})
+        review = self._review()
+        paths = {row["path"] for row in review["material"]["evidence"]}
+        self.assertEqual(paths, {"attempts/a1/verify.py", "attempts/a1/probe-output.json",
+                                 "attempts/a1/review-inputs.json"})
+        evidence.write_text("[1]", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "material differs"):
+            MATERIAL.verify_material(self.root, "a1", review)
+        for invalid in ("../a1/verify.py", "Candidate.lean", "REPORT.md", "REFEREE.md"):
+            self._write_json(manifest, {"files": [invalid]})
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                self._review()
+
     def test_unrelated_claim_library_and_report_changes_do_not_stale(self) -> None:
         before = self._review()
         claims = json.loads((self.root / "engine" / "claims.json").read_text(encoding="utf-8"))

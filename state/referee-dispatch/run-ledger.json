@@ -105,6 +105,28 @@
       "review_sha256": "b4998da4225f23d1f21964ffc8e5b12518dd27aad29833fc80f59991b6a3ba2c",
       "reviewer_id": "/root/referee_evidence",
       "status": "completed"
+    },
+    {
+      "agent_run_id": "call_fa3538653f4248f7a623d2410f4eb699",
+      "archive": "state/referee-dispatch/decisions/55ac79e3fcb7a855f38f8e2df514e62059ea05e1bc5b7aecf2527e802f487fd7.json",
+      "attempt_id": "244c113e867cb557efe9",
+      "claim_id": "OeisA212334.conjecture_1",
+      "completed_utc": "2026-11-29T12:38:45.996684+00:00",
+      "contributor_ids": [
+        "/root",
+        "/root/prefix",
+        "/root/referee_gate",
+        "/root/referee_sequences",
+        "Jetski (Gemini 3 Pro)",
+        "sprint-limits",
+        "tanclary"
+      ],
+      "dispatch_id": "call_fa3538653f4248f7a623d2410f4eb699/244c113e867cb557efe9",
+      "dispatched_utc": "2026-11-29T12:30:29.505Z",
+      "independence": "New context isolated from all proof authors and porting agents. Referee only inspected the submitted materials and public sources.",
+      "review_sha256": "55ac79e3fcb7a855f38f8e2df514e62059ea05e1bc5b7aecf2527e802f487fd7",
+      "reviewer_id": "/root/referee_a212334",
+      "status": "completed"
     }
   ],
   "schema": "referee-dispatch-v1"

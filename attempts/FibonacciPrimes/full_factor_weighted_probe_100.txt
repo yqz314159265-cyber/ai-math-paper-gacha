@@ -1,0 +1,24 @@
+Complete factorizations: 22; skipped/unverified: []
+p=   7 factors=[(13, 1)] Npos=0 Nneg=1 S=-2 epsProd=-1 modp=True modp2=True neighborQ=3 2S=3 quotient=True
+p=  11 factors=[(89, 1)] Npos=1 Nneg=0 S=8 epsProd=+1 modp=True modp2=True neighborQ=5 2S=5 quotient=True
+p=  13 factors=[(233, 1)] Npos=0 Nneg=1 S=-18 epsProd=-1 modp=True modp2=True neighborQ=3 2S=3 quotient=True
+p=  17 factors=[(1597, 1)] Npos=0 Nneg=1 S=-94 epsProd=-1 modp=True modp2=True neighborQ=16 2S=16 quotient=True
+p=  19 factors=[(37, 1), (113, 1)] Npos=0 Nneg=2 S=-8 epsProd=+1 modp=True modp2=True neighborQ=3 2S=3 quotient=True
+p=  23 factors=[(28657, 1)] Npos=0 Nneg=1 S=-1246 epsProd=-1 modp=True modp2=True neighborQ=15 2S=15 quotient=True
+p=  29 factors=[(514229, 1)] Npos=1 Nneg=0 S=17732 epsProd=+1 modp=True modp2=True neighborQ=26 2S=26 quotient=True
+p=  31 factors=[(557, 1), (2417, 1)] Npos=0 Nneg=2 S=-96 epsProd=+1 modp=True modp2=True neighborQ=25 2S=25 quotient=True
+p=  37 factors=[(73, 1), (149, 1), (2221, 1)] Npos=2 Nneg=1 S=62 epsProd=-1 modp=True modp2=True neighborQ=13 2S=13 quotient=True
+p=  41 factors=[(2789, 1), (59369, 1)] Npos=2 Nneg=0 S=1516 epsProd=+1 modp=True modp2=True neighborQ=39 2S=39 quotient=True
+p=  43 factors=[(433494437, 1)] Npos=0 Nneg=1 S=-10081266 epsProd=-1 modp=True modp2=True neighborQ=39 2S=39 quotient=True
+p=  47 factors=[(2971215073, 1)] Npos=0 Nneg=1 S=-63217342 epsProd=-1 modp=True modp2=True neighborQ=16 2S=16 quotient=True
+p=  53 factors=[(953, 1), (55945741, 1)] Npos=1 Nneg=1 S=1055562 epsProd=-1 modp=True modp2=True neighborQ=28 2S=28 quotient=True
+p=  59 factors=[(353, 1), (2710260697, 1)] Npos=0 Nneg=2 S=-45936628 epsProd=+1 modp=True modp2=True neighborQ=10 2S=10 quotient=True
+p=  61 factors=[(4513, 1), (555003497, 1)] Npos=0 Nneg=2 S=-9098492 epsProd=+1 modp=True modp2=True neighborQ=48 2S=48 quotient=True
+p=  67 factors=[(269, 1), (116849, 1), (1429913, 1)] Npos=2 Nneg=1 S=-19594 epsProd=-1 modp=True modp2=True neighborQ=7 2S=7 quotient=True
+p=  71 factors=[(6673, 1), (46165371073, 1)] Npos=0 Nneg=2 S=-650216588 epsProd=+1 modp=True modp2=True neighborQ=55 2S=55 quotient=True
+p=  73 factors=[(9375829, 1), (86020717, 1)] Npos=1 Nneg=1 S=-1049930 epsProd=-1 modp=True modp2=True neighborQ=58 2S=58 quotient=True
+p=  79 factors=[(157, 1), (92180471494753, 1)] Npos=0 Nneg=2 S=-1166841411328 epsProd=+1 modp=True modp2=True neighborQ=49 2S=49 quotient=True
+p=  83 factors=[(99194853094755497, 1)] Npos=0 Nneg=1 S=-1195118711985006 epsProd=-1 modp=True modp2=True neighborQ=21 2S=21 quotient=True
+p=  89 factors=[(1069, 1), (1665088321800481, 1)] Npos=2 Nneg=0 S=18708857548332 epsProd=+1 modp=True modp2=True neighborQ=5 2S=5 quotient=True
+p=  97 factors=[(193, 1), (389, 1), (3084989, 1), (361040209, 1)] Npos=3 Nneg=1 S=3753870 epsProd=-1 modp=True modp2=True neighborQ=37 2S=37 quotient=True
+Note: S, Npos, and Nneg count prime factors with multiplicity. A full factorization is a checkable finite certificate; skipped values say nothing about the conjecture.

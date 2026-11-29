@@ -1,0 +1,484 @@
+{
+  "bound": 499,
+  "eligible_primes": 93,
+  "checked_nonzero_summands": 21438,
+  "excluded_small_primes": [
+    {
+      "p": 2,
+      "residue": 9,
+      "fifth_quotient_mod_p": null
+    },
+    {
+      "p": 3,
+      "residue": 163,
+      "fifth_quotient_mod_p": null
+    }
+  ],
+  "eligible_results": [
+    {
+      "p": 5,
+      "residue": 1,
+      "fifth_quotient_mod_p": 3
+    },
+    {
+      "p": 7,
+      "residue": 1,
+      "fifth_quotient_mod_p": 2
+    },
+    {
+      "p": 11,
+      "residue": 1,
+      "fifth_quotient_mod_p": 1
+    },
+    {
+      "p": 13,
+      "residue": 1,
+      "fifth_quotient_mod_p": 7
+    },
+    {
+      "p": 17,
+      "residue": 1,
+      "fifth_quotient_mod_p": 9
+    },
+    {
+      "p": 19,
+      "residue": 1,
+      "fifth_quotient_mod_p": 4
+    },
+    {
+      "p": 23,
+      "residue": 1,
+      "fifth_quotient_mod_p": 5
+    },
+    {
+      "p": 29,
+      "residue": 1,
+      "fifth_quotient_mod_p": 13
+    },
+    {
+      "p": 31,
+      "residue": 1,
+      "fifth_quotient_mod_p": 15
+    },
+    {
+      "p": 37,
+      "residue": 1,
+      "fifth_quotient_mod_p": 0
+    },
+    {
+      "p": 41,
+      "residue": 1,
+      "fifth_quotient_mod_p": 4
+    },
+    {
+      "p": 43,
+      "residue": 1,
+      "fifth_quotient_mod_p": 21
+    },
+    {
+      "p": 47,
+      "residue": 1,
+      "fifth_quotient_mod_p": 46
+    },
+    {
+      "p": 53,
+      "residue": 1,
+      "fifth_quotient_mod_p": 26
+    },
+    {
+      "p": 59,
+      "residue": 1,
+      "fifth_quotient_mod_p": 35
+    },
+    {
+      "p": 61,
+      "residue": 1,
+      "fifth_quotient_mod_p": 32
+    },
+    {
+      "p": 67,
+      "residue": 1,
+      "fifth_quotient_mod_p": 22
+    },
+    {
+      "p": 71,
+      "residue": 1,
+      "fifth_quotient_mod_p": 24
+    },
+    {
+      "p": 73,
+      "residue": 1,
+      "fifth_quotient_mod_p": 22
+    },
+    {
+      "p": 79,
+      "residue": 1,
+      "fifth_quotient_mod_p": 69
+    },
+    {
+      "p": 83,
+      "residue": 1,
+      "fifth_quotient_mod_p": 38
+    },
+    {
+      "p": 89,
+      "residue": 1,
+      "fifth_quotient_mod_p": 16
+    },
+    {
+      "p": 97,
+      "residue": 1,
+      "fifth_quotient_mod_p": 82
+    },
+    {
+      "p": 101,
+      "residue": 1,
+      "fifth_quotient_mod_p": 97
+    },
+    {
+      "p": 103,
+      "residue": 1,
+      "fifth_quotient_mod_p": 97
+    },
+    {
+      "p": 107,
+      "residue": 1,
+      "fifth_quotient_mod_p": 68
+    },
+    {
+      "p": 109,
+      "residue": 1,
+      "fifth_quotient_mod_p": 42
+    },
+    {
+      "p": 113,
+      "residue": 1,
+      "fifth_quotient_mod_p": 60
+    },
+    {
+      "p": 127,
+      "residue": 1,
+      "fifth_quotient_mod_p": 65
+    },
+    {
+      "p": 131,
+      "residue": 1,
+      "fifth_quotient_mod_p": 28
+    },
+    {
+      "p": 137,
+      "residue": 1,
+      "fifth_quotient_mod_p": 135
+    },
+    {
+      "p": 139,
+      "residue": 1,
+      "fifth_quotient_mod_p": 48
+    },
+    {
+      "p": 149,
+      "residue": 1,
+      "fifth_quotient_mod_p": 83
+    },
+    {
+      "p": 151,
+      "residue": 1,
+      "fifth_quotient_mod_p": 61
+    },
+    {
+      "p": 157,
+      "residue": 1,
+      "fifth_quotient_mod_p": 109
+    },
+    {
+      "p": 163,
+      "residue": 1,
+      "fifth_quotient_mod_p": 31
+    },
+    {
+      "p": 167,
+      "residue": 1,
+      "fifth_quotient_mod_p": 18
+    },
+    {
+      "p": 173,
+      "residue": 1,
+      "fifth_quotient_mod_p": 157
+    },
+    {
+      "p": 179,
+      "residue": 1,
+      "fifth_quotient_mod_p": 167
+    },
+    {
+      "p": 181,
+      "residue": 1,
+      "fifth_quotient_mod_p": 75
+    },
+    {
+      "p": 191,
+      "residue": 1,
+      "fifth_quotient_mod_p": 30
+    },
+    {
+      "p": 193,
+      "residue": 1,
+      "fifth_quotient_mod_p": 47
+    },
+    {
+      "p": 197,
+      "residue": 1,
+      "fifth_quotient_mod_p": 139
+    },
+    {
+      "p": 199,
+      "residue": 1,
+      "fifth_quotient_mod_p": 76
+    },
+    {
+      "p": 211,
+      "residue": 1,
+      "fifth_quotient_mod_p": 184
+    },
+    {
+      "p": 223,
+      "residue": 1,
+      "fifth_quotient_mod_p": 132
+    },
+    {
+      "p": 227,
+      "residue": 1,
+      "fifth_quotient_mod_p": 142
+    },
+    {
+      "p": 229,
+      "residue": 1,
+      "fifth_quotient_mod_p": 221
+    },
+    {
+      "p": 233,
+      "residue": 1,
+      "fifth_quotient_mod_p": 85
+    },
+    {
+      "p": 239,
+      "residue": 1,
+      "fifth_quotient_mod_p": 123
+    },
+    {
+      "p": 241,
+      "residue": 1,
+      "fifth_quotient_mod_p": 124
+    },
+    {
+      "p": 251,
+      "residue": 1,
+      "fifth_quotient_mod_p": 190
+    },
+    {
+      "p": 257,
+      "residue": 1,
+      "fifth_quotient_mod_p": 62
+    },
+    {
+      "p": 263,
+      "residue": 1,
+      "fifth_quotient_mod_p": 212
+    },
+    {
+      "p": 269,
+      "residue": 1,
+      "fifth_quotient_mod_p": 210
+    },
+    {
+      "p": 271,
+      "residue": 1,
+      "fifth_quotient_mod_p": 262
+    },
+    {
+      "p": 277,
+      "residue": 1,
+      "fifth_quotient_mod_p": 87
+    },
+    {
+      "p": 281,
+      "residue": 1,
+      "fifth_quotient_mod_p": 15
+    },
+    {
+      "p": 283,
+      "residue": 1,
+      "fifth_quotient_mod_p": 21
+    },
+    {
+      "p": 293,
+      "residue": 1,
+      "fifth_quotient_mod_p": 155
+    },
+    {
+      "p": 307,
+      "residue": 1,
+      "fifth_quotient_mod_p": 119
+    },
+    {
+      "p": 311,
+      "residue": 1,
+      "fifth_quotient_mod_p": 54
+    },
+    {
+      "p": 313,
+      "residue": 1,
+      "fifth_quotient_mod_p": 107
+    },
+    {
+      "p": 317,
+      "residue": 1,
+      "fifth_quotient_mod_p": 235
+    },
+    {
+      "p": 331,
+      "residue": 1,
+      "fifth_quotient_mod_p": 240
+    },
+    {
+      "p": 337,
+      "residue": 1,
+      "fifth_quotient_mod_p": 80
+    },
+    {
+      "p": 347,
+      "residue": 1,
+      "fifth_quotient_mod_p": 245
+    },
+    {
+      "p": 349,
+      "residue": 1,
+      "fifth_quotient_mod_p": 316
+    },
+    {
+      "p": 353,
+      "residue": 1,
+      "fifth_quotient_mod_p": 315
+    },
+    {
+      "p": 359,
+      "residue": 1,
+      "fifth_quotient_mod_p": 123
+    },
+    {
+      "p": 367,
+      "residue": 1,
+      "fifth_quotient_mod_p": 160
+    },
+    {
+      "p": 373,
+      "residue": 1,
+      "fifth_quotient_mod_p": 2
+    },
+    {
+      "p": 379,
+      "residue": 1,
+      "fifth_quotient_mod_p": 34
+    },
+    {
+      "p": 383,
+      "residue": 1,
+      "fifth_quotient_mod_p": 28
+    },
+    {
+      "p": 389,
+      "residue": 1,
+      "fifth_quotient_mod_p": 130
+    },
+    {
+      "p": 397,
+      "residue": 1,
+      "fifth_quotient_mod_p": 10
+    },
+    {
+      "p": 401,
+      "residue": 1,
+      "fifth_quotient_mod_p": 68
+    },
+    {
+      "p": 409,
+      "residue": 1,
+      "fifth_quotient_mod_p": 396
+    },
+    {
+      "p": 419,
+      "residue": 1,
+      "fifth_quotient_mod_p": 38
+    },
+    {
+      "p": 421,
+      "residue": 1,
+      "fifth_quotient_mod_p": 245
+    },
+    {
+      "p": 431,
+      "residue": 1,
+      "fifth_quotient_mod_p": 332
+    },
+    {
+      "p": 433,
+      "residue": 1,
+      "fifth_quotient_mod_p": 132
+    },
+    {
+      "p": 439,
+      "residue": 1,
+      "fifth_quotient_mod_p": 362
+    },
+    {
+      "p": 443,
+      "residue": 1,
+      "fifth_quotient_mod_p": 11
+    },
+    {
+      "p": 449,
+      "residue": 1,
+      "fifth_quotient_mod_p": 284
+    },
+    {
+      "p": 457,
+      "residue": 1,
+      "fifth_quotient_mod_p": 321
+    },
+    {
+      "p": 461,
+      "residue": 1,
+      "fifth_quotient_mod_p": 357
+    },
+    {
+      "p": 463,
+      "residue": 1,
+      "fifth_quotient_mod_p": 1
+    },
+    {
+      "p": 467,
+      "residue": 1,
+      "fifth_quotient_mod_p": 190
+    },
+    {
+      "p": 479,
+      "residue": 1,
+      "fifth_quotient_mod_p": 4
+    },
+    {
+      "p": 487,
+      "residue": 1,
+      "fifth_quotient_mod_p": 215
+    },
+    {
+      "p": 491,
+      "residue": 1,
+      "fifth_quotient_mod_p": 62
+    },
+    {
+      "p": 499,
+      "residue": 1,
+      "fifth_quotient_mod_p": 316
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "action": "Connect the signed, multiplicity-weighted sum for the actual prime factors of F_p to the integral neighbor quotient F_(p-epsilon)/p modulo p; new general cancellation/Wieferich criterion. The standalone first-order cofactor and pure weighted-factor expansion already existed in scratch before opening and cannot satisfy this round.",
+  "base_commit": "7d0312714f8f95ae06fe22add22a11f477d246c9",
+  "baseline_path": "state/research/openings/round-0002-opening.json.gz",
+  "baseline_sha256": "2dd679411c6ce42c64d75706ad7acd5e518eb4cb1fcd57d801d85bd4ac92fd53",
+  "completed_utc": "2026-11-29T12:26:25.129765+00:00",
+  "completion": {
+    "evidence_sha256": "61b91934dde3277c8b83cb41693bdc92286b80d5bdae13358436219ffc0abeab",
+    "nonflagship_progress_cards": 1,
+    "source_sha256": "1e1c5413f0e36f0eba1b3b21d51bea852bfc71146b63ff4ebb4ade7ef901aa7c",
+    "theorem": "MathGacha.fibPrimeIndexNeighborQuotient_eq_twiceWeightedSum"
+  },
+  "flagship": {
+    "attempt_id": "FibonacciPrimes",
+    "owner": "moonshot-parity",
+    "tier": "T4"
+  },
+  "flagship_logs": [
+    {
+      "action": "新证将完整素因子分解的带符号乘数和与邻项商模 p 联系起来；前置的一阶乘积展开不计作本轮新定理。",
+      "actor": "moonshot-parity",
+      "artifact": "attempts/FibonacciPrimes/Gacha/FibonacciCassiniWeightedQuotient.lean",
+      "artifact_mtime_ns": 1795954989989753300,
+      "artifact_sha256": "1e1c5413f0e36f0eba1b3b21d51bea852bfc71146b63ff4ebb4ade7ef901aa7c",
+      "at_utc": "2026-11-29T12:23:10.114709+00:00",
+      "status": "progress"
+    }
+  ],
+  "hard_cap": 2,
+  "legacy_event_at_capture": 77,
+  "legacy_event_at_open": 77,
+  "nonflagship_cards": [
+    {
+      "actual_status": "assigned",
+      "id": "35cc391c4f5efc2b5ade",
+      "logs": [],
+      "owner": "sprint-next",
+      "tier": "T2"
+    },
+    {
+      "actual_status": "working",
+      "id": "37a1b9c8c936bbb897e5",
+      "logs": [
+        {
+          "action": "新得指标 24 的平移 Eisenstein 证书及指标 15 的 Rabin 有限域证书并独立复算，Lean 验证待完成。",
+          "actor": "sprint-prefix",
+          "artifact": "attempts/37a1b9c8c936bbb897e5/small-prime-witnesses.txt",
+          "artifact_mtime_ns": 1795953536261131800,
+          "artifact_sha256": "5b50768fd0f564f60d2ad45e4613af4a3f67dce3e732ea1c200c665c284e6b7b",
+          "at_utc": "2026-11-29T11:58:56.377583+00:00",
+          "status": "progress"
+        },
+        {
+          "action": "构造任意素数 p≥5 的双同余充分条件，已由单模块 Lean 检查。166 个素数的直接整数计算也满足两条件。",
+          "actor": "sprint-prefix",
+          "artifact": "attempts/37a1b9c8c936bbb897e5/AperySuccessorCriterion.lean",
+          "artifact_mtime_ns": 1795954848294655600,
+          "artifact_sha256": "6d944644913c9448f30ca843f4a9f1f5fb2ec3cdc84f807c32bfd1781eadcd9b",
+          "at_utc": "2026-11-29T12:24:03.881169+00:00",
+          "status": "progress"
+        }
+      ],
+      "owner": "sprint-prefix",
+      "tier": "T1"
+    },
+    {
+      "actual_status": "working",
+      "id": "8398d9403180c804510f",
+      "logs": [],
+      "owner": "kernel-sprint",
+      "tier": "T4"
+    },
+    {
+      "actual_status": "working",
+      "id": "9c22c8b182b0ad441f84",
+      "logs": [],
+      "owner": "sprint-envelope",
+      "tier": "T2"
+    },
+    {
+      "actual_status": "working",
+      "id": "c8e810438bfaa593c8a1",
+      "logs": [],
+      "owner": "sprint-limits",
+      "tier": "T1"
+    }
+  ],
+  "number": 2,
+  "opened_utc": "2026-11-29T11:47:47.937440+00:00",
+  "opening_input_sha256": "ce3dae2f7f100b4300eb69171dedbba67466d82953bab26c212329ae4b88960b",
+  "parallelism_at_open": 6,
+  "status": "complete",
+  "verification": {
+    "axiom_output": {
+      "path": "state/research/evidence/round-0002/verify-20261129T122445309657+0000-08648dcf/axiom-probe.log",
+      "sha256": "61b91934dde3277c8b83cb41693bdc92286b80d5bdae13358436219ffc0abeab"
+    },
+    "axiom_output_text": "'MathGacha.fibPrimeIndexNeighborQuotient_eq_twiceWeightedSum' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "build_exit_code": 0,
+    "build_log": {
+      "path": "state/research/evidence/round-0002/verify-20261129T122445309657+0000-08648dcf/lake-build.log",
+      "sha256": "c21eb81383a59012affa42352ab301b54183163441aa71cd421f30964fd7b94a"
+    },
+    "module": "Gacha.FibonacciCassiniWeightedQuotient",
+    "probe_exit_code": 0,
+    "probe_source": {
+      "path": "state/research/evidence/round-0002/verify-20261129T122445309657+0000-08648dcf/axiom-probe-source.txt",
+      "sha256": "4cbaeaa23dd2aecacea40d52e70af4a89eefe35927cb3ba8016f8e262a93bde3"
+    },
+    "source": "attempts/FibonacciPrimes/Gacha/FibonacciCassiniWeightedQuotient.lean",
+    "source_sha256": "1e1c5413f0e36f0eba1b3b21d51bea852bfc71146b63ff4ebb4ade7ef901aa7c",
+    "theorem": "MathGacha.fibPrimeIndexNeighborQuotient_eq_twiceWeightedSum",
+    "verified_utc": "2026-11-29T12:26:24.768500+00:00"
+  },
+  "verification_attempts": [
+    {
+      "axiom_output": {
+        "path": "state/research/evidence/round-0002/verify-20261129T122445309657+0000-08648dcf/axiom-probe.log",
+        "sha256": "61b91934dde3277c8b83cb41693bdc92286b80d5bdae13358436219ffc0abeab"
+      },
+      "build_exit_code": 0,
+      "build_log": {
+        "path": "state/research/evidence/round-0002/verify-20261129T122445309657+0000-08648dcf/lake-build.log",
+        "sha256": "c21eb81383a59012affa42352ab301b54183163441aa71cd421f30964fd7b94a"
+      },
+      "probe_exit_code": 0,
+      "probe_source": {
+        "path": "state/research/evidence/round-0002/verify-20261129T122445309657+0000-08648dcf/axiom-probe-source.txt",
+        "sha256": "4cbaeaa23dd2aecacea40d52e70af4a89eefe35927cb3ba8016f8e262a93bde3"
+      },
+      "run_id": "verify-20261129T122445309657+0000-08648dcf",
+      "started_utc": "2026-11-29T12:24:45.309657+00:00",
+      "status": "verified",
+      "theorem": "MathGacha.fibPrimeIndexNeighborQuotient_eq_twiceWeightedSum"
+    }
+  ]
+}

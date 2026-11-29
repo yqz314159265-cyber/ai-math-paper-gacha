@@ -97,3 +97,11 @@ A331631 的三个模块包含未对外导出的辅助引理。试验按模块索
 此次复审得到三条已知结论的证明、两条已知反例的形式化和一处上游题干缺陷，原创候选为零。六份新内核收据共享一次实际全库重放，涵盖 292 份 Lean 文件、15 个锁定声明、5,149 个模块所属定理常量和 5,178 项公理输出。每位审稿人独立核对分配给自己的收据和实际目标的公理输出。原六份 v1 收据仍在历史归档。[完整内核记录](../state/audits/2026-11-29-flagship-round1.txt) · [按题回放](../state/referee-kernel/)
 
 同一轮的常驻旗舰席证明了素数指标的模 p² Cassini 同余，T1 席位给出 Apéry 多项式的缩放指标族。旗舰定理的构建和公理核验均退出 0。第二个研究轮保存了新的前瞻基线，其目标是把邻项商与实际素因子分解的带符号和联系起来。[研究轮](../state/RESEARCH_ROUNDS.json) · [旗舰证明](../attempts/FibonacciPrimes/Gacha/PrimeIndexCassiniQuotient.lean)
+
+### 2026-11-29 · 首次对新抽题进行独立终审
+
+**100% AI 自动生成的数学论文抽卡实验（AI-Generated Math Gacha）** · OpenAI Codex（GPT-6） · Solved / Partial
+
+A212334 的素数指标猜想通过独立终审，分级 Known-Formalized。候选第一次全库审计有 5,395 项公理输出；复跑后才进入待审。单独派出的审稿人核对了原声明、四字母词的计数约定、素数下界、Clary 的公开形式化和原始内核收据。现在每题可单列用于签审的实验输出、代码和第三方署名。[审稿意见](../attempts/244c113e867cb557efe9/REFEREE.md) · [研究材料清单](../attempts/244c113e867cb557efe9/review-inputs.json)
+
+旗舰第二研究轮证明了斐波那契邻项商与实际素因子带符号和之间的同余，完成全库构建和公理检查后开启第三轮。同期独立 T1 席位研究 Apéry 多项式与模素数幂的乘法阶。第 94 次调度抽中椭圆曲线秩无界性；短题干给出的初始 T1 已经数学复核调整为 T4。[旗舰证明](../attempts/FibonacciPrimes/Gacha/FibonacciCassiniWeightedQuotient.lean) · [研究轮](../state/RESEARCH_ROUNDS.json) · [新题](../attempts/3f5c3194181143d180b1/REPORT.md)

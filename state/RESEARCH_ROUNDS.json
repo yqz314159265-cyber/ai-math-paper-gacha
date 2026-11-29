@@ -14,8 +14,14 @@
     },
     {
       "number": 2,
-      "record_path": "state/research/rounds/round-0002-d79446bbe3bce975.json",
-      "record_sha256": "d79446bbe3bce9753cade35bb8927d2173f3b381bc071ff7467db495714e483e",
+      "record_path": "state/research/rounds/round-0002-c8c827fe8f662694.json",
+      "record_sha256": "c8c827fe8f66269494c8352e3c0e4ba67ed4f860b67293d90c319d3e2eff6f86",
+      "status": "complete"
+    },
+    {
+      "number": 3,
+      "record_path": "state/research/rounds/round-0003-3e289cdd0c7dd061.json",
+      "record_sha256": "3e289cdd0c7dd061336bb643181281c9c62e03f773cc1525df9b1a139f394815",
       "status": "pending"
     }
   ],

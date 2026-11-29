@@ -8,12 +8,11 @@
   },
   "FibonacciPrimes": {
     "direction": "旗舰常驻席 · 斐波那契素数",
-    "conclusion": "常驻旗舰研究轮得到模 p² 的首项修正：2ε(Fₚ−ε)≡F_(p−ε)，其中 ε=(5/p)，p>5 为素数。无限性仍开放。",
+    "conclusion": "设 ε=(5/p)。对素数 p>5，Lean 证明 F_(p−ε)/p 模 p 等于其邻项 Fₚ 完整素因子分解的带符号乘数和的两倍，并得到平方整除的双向判据。无限性仍待证。",
     "lean_files": [
-      "attempts/FibonacciPrimes/Gacha/PrimeIndexCassiniQuotient.lean",
-      "attempts/FibonacciPrimes/Gacha/MultiplierMod20.lean",
-      "attempts/FibonacciPrimes/Gacha/EighthBoundaryQuartic.lean",
-      "attempts/FibonacciPrimes/Gacha/FourBoundaryCutoff.lean"
+      "attempts/FibonacciPrimes/Gacha/FibonacciCassiniWeightedQuotient.lean",
+      "attempts/FibonacciPrimes/Gacha/FibonacciFlagshipWeightedFactors.lean",
+      "attempts/FibonacciPrimes/Gacha/PrimeIndexCassiniQuotient.lean"
     ]
   },
   "OEIS-A189409": {
@@ -167,9 +166,24 @@
   },
   "97f243d22d72e5cc086e": {
     "direction": "A002326 · 模素数幂的乘法阶",
-    "conclusion": "100 万以内核查 78,497 个奇素数，未见三阶同余例外。已知普通例外 1093、3511 在模 p³ 时均按题意升阶，普遍结论待证。",
+    "conclusion": "在 100 万以内复核 78,497 个奇素数。Lean 核验两个已知二阶例外在更高一阶的确切商余数 487、51，并证明除数指数到费马指数的赋值保持。",
     "lean_files": [
-      "attempts/97f243d22d72e5cc086e/A002326Source.lean"
+      "attempts/97f243d22d72e5cc086e/A002326Source.lean",
+      "attempts/97f243d22d72e5cc086e/WieferichFinite.lean",
+      "attempts/97f243d22d72e5cc086e/A002326ValuationCompare.lean"
     ]
+  },
+  "244c113e867cb557efe9": {
+    "direction": "OEIS A212334 · 素数指标的五次幂同余",
+    "conclusion": "独立复审通过。移植 Clary、Jetski 已公开的 Lean 证明，覆盖所有素数 p≥5；另有公开的逐项初等证明。",
+    "lean_files": [
+      "attempts/244c113e867cb557efe9/A212334ClaryPort.lean",
+      "attempts/244c113e867cb557efe9/A212334Source.lean"
+    ]
+  },
+  "3f5c3194181143d180b1": {
+    "direction": "椭圆曲线 · 有理数上的秩无界性",
+    "conclusion": "数学评估调至 T4。按高度枚举约化方程，研究任意高秩见证越过高度界的必要条件。",
+    "lean_files": []
   }
 }

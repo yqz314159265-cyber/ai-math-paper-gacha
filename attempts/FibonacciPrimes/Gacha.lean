@@ -83,3 +83,4 @@ import Gacha.PrimeIndexResidueWeight
 import Gacha.EighthBoundaryPowerTest
 import Gacha.PrimeIndexCassiniQuotient
 import Gacha.MultiplierMod20
+import Gacha.FibonacciCassiniWeightedQuotient

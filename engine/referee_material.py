@@ -351,7 +351,21 @@ def load_material(root: Path, attempt_id: str) -> dict[str, Any]:
                       and p.name.casefold() in EVIDENCE_NAMES
                       and p.name.casefold() not in mutable_names
                       and "__pycache__" not in p.parts]
-    evidence_files.sort(key=lambda p: p.relative_to(root).as_posix())
+    manifest_path = evidence_dir / "review-inputs.json"
+    if manifest_path.exists():
+        manifest_path = _rooted(evidence_dir, "review-inputs.json")
+        inputs = _load_json(manifest_path).get("files")
+        if not isinstance(inputs, list) or not inputs:
+            raise ValueError("review-inputs.json must list the submitted evidence files")
+        for entry in inputs:
+            if not isinstance(entry, str) or Path(entry).is_absolute() or ".." in Path(entry).parts:
+                raise ValueError("review input must be relative to the attempt")
+            path = _rooted(evidence_dir, entry)
+            if path.name.casefold() in mutable_names | {"referee.md", "review-inputs.json"} or path.suffix.casefold() == ".lean":
+                raise ValueError(f"review input is a review artifact or Lean source: {entry}")
+            evidence_files.append(path)
+        evidence_files.append(manifest_path)
+    evidence_files = sorted(set(evidence_files), key=lambda path: path.relative_to(root).as_posix())
     if not evidence_files:
         raise ValueError(f"attempt {attempt_id} has no review evidence files")
     evidence = _relative_digest_rows(root, evidence_files)

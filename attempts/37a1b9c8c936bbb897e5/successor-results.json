@@ -1,0 +1,95 @@
+{
+  "tested_primes": 166,
+  "range": [
+    5,
+    997
+  ],
+  "exceptional_small_indices": [
+    {
+      "p": 2,
+      "residue": 0,
+      "expected": 0,
+      "sparse_mod_p": true,
+      "valuation_one": false
+    },
+    {
+      "p": 3,
+      "residue": 0,
+      "expected": 0,
+      "sparse_mod_p": true,
+      "valuation_one": false
+    }
+  ],
+  "first_checks": [
+    {
+      "p": 5,
+      "residue": 10,
+      "expected": 10,
+      "sparse_mod_p": true,
+      "valuation_one": true
+    },
+    {
+      "p": 7,
+      "residue": 21,
+      "expected": 21,
+      "sparse_mod_p": true,
+      "valuation_one": true
+    },
+    {
+      "p": 11,
+      "residue": 44,
+      "expected": 44,
+      "sparse_mod_p": true,
+      "valuation_one": true
+    },
+    {
+      "p": 13,
+      "residue": 104,
+      "expected": 104,
+      "sparse_mod_p": true,
+      "valuation_one": true
+    },
+    {
+      "p": 17,
+      "residue": 272,
+      "expected": 272,
+      "sparse_mod_p": true,
+      "valuation_one": true
+    },
+    {
+      "p": 19,
+      "residue": 19,
+      "expected": 19,
+      "sparse_mod_p": true,
+      "valuation_one": true
+    },
+    {
+      "p": 23,
+      "residue": 115,
+      "expected": 115,
+      "sparse_mod_p": true,
+      "valuation_one": true
+    },
+    {
+      "p": 29,
+      "residue": 319,
+      "expected": 319,
+      "sparse_mod_p": true,
+      "valuation_one": true
+    },
+    {
+      "p": 31,
+      "residue": 403,
+      "expected": 403,
+      "sparse_mod_p": true,
+      "valuation_one": true
+    },
+    {
+      "p": 37,
+      "residue": 703,
+      "expected": 703,
+      "sparse_mod_p": true,
+      "valuation_one": true
+    }
+  ]
+}

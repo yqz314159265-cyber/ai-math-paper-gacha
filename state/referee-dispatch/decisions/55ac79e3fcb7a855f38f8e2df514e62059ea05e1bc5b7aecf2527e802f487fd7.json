@@ -1,0 +1,226 @@
+{
+  "agent_run_id": "call_fa3538653f4248f7a623d2410f4eb699",
+  "attempt_id": "244c113e867cb557efe9",
+  "checks": {
+    "anti_vacuity": {
+      "reason": "Universal prime domain is retained. Boundary p=5 gives a(5)=87501=1+28*5^5. Excluded p=2,3 have a(2)=9 and a(3)=163 and fail the residue, illustrating the stated lower bound. Finite probe is not treated as proof.",
+      "status": "pass"
+    },
+    "formalization_fidelity": {
+      "reason": "Pinned source at ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8; explicit sum/range/exponent, p>=5, modulus and residue match. Receipt verifies the definition as an exact copy with equal local/upstream declaration hash. The word-count interpretation and A005259 normalization, including the factor 12 and starting indices, were checked.",
+      "status": "pass"
+    },
+    "kernel_reproducibility": {
+      "reason": "Designated `python engine/referee_kernel.py --root . verify --attempt 244c113e867cb557efe9` exited 0: OeisA212334.conjecture_1 same 5395 reports. Archived v2 receipt and transcript hashes, source lock, live material identity, target, polarity, lake_build_exit=0, and target axioms [propext, Classical.choice, Quot.sound] were checked. No second Lean process was run.",
+      "status": "pass"
+    },
+    "prior_art": {
+      "reason": "Clary immutable Palomar revision includes formal proof of this exact conjecture, and rbajaj5 independently publishes an elementary p^5 proof. Grade Known-Formalized; no novelty claim.",
+      "status": "pass"
+    }
+  },
+  "claim": {
+    "id": "OeisA212334.conjecture_1",
+    "pinned_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+    "source_name": "OeisA212334.conjecture_1",
+    "source_path": "FormalConjectures/OEIS/212334.lean",
+    "source_sha256": "97e90571c17a1a4ea1f9e7f1c4277ff19bae9ed504615a9b2c395f4fdbb3700f",
+    "statement": "a p % (p ^ 5) = 1"
+  },
+  "claim_id": "OeisA212334.conjecture_1",
+  "contributor_ids": [
+    "/root",
+    "/root/prefix",
+    "/root/referee_gate",
+    "/root/referee_sequences",
+    "Jetski (Gemini 3 Pro)",
+    "sprint-limits",
+    "tanclary"
+  ],
+  "dispatch_id": "call_fa3538653f4248f7a623d2410f4eb699/244c113e867cb557efe9",
+  "dispatched_utc": "2026-11-29T12:30:29.505Z",
+  "grade": "Known-Formalized",
+  "material": {
+    "build_inputs": [
+      {
+        "path": "attempts/244c113e867cb557efe9/A212334ClaryPort.lean",
+        "sha256": "ea582ee9d1d00cf30071de19621c936617a0835413b7d1dbba1c899d082e591c"
+      },
+      {
+        "path": "attempts/244c113e867cb557efe9/A212334Source.lean",
+        "sha256": "c3c56e97cc6282a689fa0fa6e1ec9eb4ca8582b9abec3244b81bc2caff1c35d1"
+      },
+      {
+        "path": "engine/claims.json#OeisA212334.conjecture_1",
+        "sha256": "4759fca3f7e689c9eac610ffc6b6ceecaba89b2fa52a3c6a80f30894289e6558"
+      },
+      {
+        "path": "lake-manifest.json",
+        "sha256": "c5ebd4ff179b6870b470ec8b2f4838320eecd4a218ef79bbf39294d05239d24a"
+      },
+      {
+        "path": "lakefile.toml#build-config",
+        "sha256": "4f379c518717a1c90df2dc04bbb32c52509938e260c27ea38656231e215ccd05"
+      },
+      {
+        "path": "lean-toolchain",
+        "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      }
+    ],
+    "candidate_lean": [
+      {
+        "path": "attempts/244c113e867cb557efe9/A212334ClaryPort.lean",
+        "sha256": "ea582ee9d1d00cf30071de19621c936617a0835413b7d1dbba1c899d082e591c"
+      },
+      {
+        "path": "attempts/244c113e867cb557efe9/A212334Source.lean",
+        "sha256": "c3c56e97cc6282a689fa0fa6e1ec9eb4ca8582b9abec3244b81bc2caff1c35d1"
+      }
+    ],
+    "evidence": [
+      {
+        "path": "attempts/244c113e867cb557efe9/LICENSE-CLARY.txt",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "attempts/244c113e867cb557efe9/NOTICE.md",
+        "sha256": "059c3c2dc49b1aaef9e4c9bfb73c6d6d245ccae386ed7b8b795b4195d0731d3e"
+      },
+      {
+        "path": "attempts/244c113e867cb557efe9/probe.py",
+        "sha256": "4dad9cf077a5fbb5c38df74cc689ae16d00482834f4ac2968210fb588ae5f516"
+      },
+      {
+        "path": "attempts/244c113e867cb557efe9/results.json",
+        "sha256": "beea70258a60366765b2b69dd96567f04fcf0a425e7d0d1abd84812a3d0cfbcf"
+      },
+      {
+        "path": "attempts/244c113e867cb557efe9/review-inputs.json",
+        "sha256": "8284c77022da2ac2cf282309f4aba31417d22d14b8488216670c02e77d7b838b"
+      }
+    ],
+    "identity_sha256": "785aa61e4355e607acc1796efcb4ddf6fd9ea0b4aa80c478c6cc80a266e9fa7d"
+  },
+  "narrative_sha256": "69f3cbd930c42cf887d4d36d3a808e116e8cc4918d603d9584ab6f3d6a013f00",
+  "pinned_source": {
+    "commit": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+    "source_sha256": "97e90571c17a1a4ea1f9e7f1c4277ff19bae9ed504615a9b2c395f4fdbb3700f"
+  },
+  "primary_math_statement": {
+    "source_name": "OeisA212334.conjecture_1",
+    "source_path": "FormalConjectures/OEIS/212334.lean",
+    "text": "For every natural prime p with 5 ≤ p, the explicit binomial sum a(p) has remainder 1 modulo p^5."
+  },
+  "prior_art_searches": {
+    "MathOverflow": {
+      "query": "\"A212334\" MathOverflow; \"A212334\" \"p^5\"; Apéry binomial supercongruence",
+      "results": [
+        {
+          "result": "General discussion of Apéry-number and binomial congruences modulo p^3; not this sequence or p^5 claim.",
+          "url": "https://mathoverflow.net/questions/26137/binomial-supercongruences-is-there-any-reason-for-them"
+        },
+        {
+          "result": "No direct A212334-specific MathOverflow question/result found in targeted searches.",
+          "url": "https://mathoverflow.net/questions/tagged/binomial-coefficients"
+        }
+      ],
+      "status": "searched"
+    },
+    "OEIS": {
+      "query": "OEIS A212334 page/comments; A005259 normalization; Bala dated note linked from A357956",
+      "results": [
+        {
+          "result": "Primary sequence definition and Peter Bala prime-level p^5 claim dated 2021-12-12; higher-level claim dated 2022-10-13.",
+          "url": "https://oeis.org/A212334"
+        },
+        {
+          "result": "Peter Bala, 2022-10-27; classifies A212334 as C1(a)=A(n)+7A(n-1), labels stronger p^5 and p^(3r+3) family empirical/conjectural.",
+          "url": "https://oeis.org/A357956/a357956.pdf"
+        },
+        {
+          "result": "Apéry sequence values used to check index/normalization; A(0)=1,A(1)=5,A(4)=33001,A(5)=819005.",
+          "url": "https://oeis.org/A005259"
+        }
+      ],
+      "status": "searched"
+    },
+    "arXiv": {
+      "query": "\"A212334\"; \"A212334\" \"p^5\"; A212334 Apéry prime congruence",
+      "results": [
+        {
+          "result": "Straub, Multivariate Apéry numbers and supercongruences of rational functions; relevant classical p^3 Apéry supercongruence context, not the A212334 strengthened p^5 theorem.",
+          "url": "https://arxiv.org/abs/1401.0854"
+        },
+        {
+          "result": "Two congruences concerning Apéry numbers; related sums, not a direct proof of this A212334 claim.",
+          "url": "https://arxiv.org/abs/1909.08983"
+        },
+        {
+          "result": "On sums of Apéry polynomials and related congruences; related p^5 congruences, not this target statement.",
+          "url": "https://arxiv.org/abs/1101.1946"
+        },
+        {
+          "result": "No A212334-specific arXiv result surfaced; primary 2022 note identifies these strengthened claims as empirical conjectures at that date.",
+          "url": "https://oeis.org/A357956/a357956.pdf"
+        }
+      ],
+      "status": "searched"
+    },
+    "tracker": {
+      "query": "A212334 Formal Conjectures history; Palomar proof projects; public tracker and GitHub proof repositories",
+      "results": [
+        {
+          "result": "Immutable prior project source contains a Lean proof of conjecture_1 and conjecture_2.",
+          "url": "https://github.com/tanclary/oeis-a212334-palomar/tree/a44dee67cab478f440f3162e0a4bedce73b1b918"
+        },
+        {
+          "result": "Authorship and AI disclosure: Tanner Clary is author/maintainer; Jetski using Gemini 3 Pro credited with mathematical proof and formalization.",
+          "url": "https://github.com/tanclary/oeis-a212334-palomar/blob/a44dee67cab478f440f3162e0a4bedce73b1b918/formalization.yaml"
+        },
+        {
+          "result": "Separate public elementary p^5 proof for all primes p>=5; exact product formula and reciprocal-power cancellation.",
+          "url": "https://github.com/rbajaj5/a183068-supercongruence/blob/main/related-results/A212334EnhancedPrimeCongruence.md"
+        },
+        {
+          "result": "Tracker record for Clary package; record published 2026-11-27 after registration on 2026-11-26 and recognizes Bala conjecture provenance.",
+          "url": "https://aiproofwatch.com/updates/oeis-a212334-peter-bala-s-mod-p-5-and-mod-p-3r-3-supercongruence-conje-27a44aad"
+        },
+        {
+          "result": "Public Delphi listing dated 2026-11-26 identifies EliaSupernova and a second Palomar Registry proof of the prime-level p^5 congruence; AI Proof Watch says this separate package proves conjecture_1 only.",
+          "url": "https://delphi.science/?page=4&sort=week"
+        },
+        {
+          "result": "Public indexing page for Tanner Clary’s Palomar Registry entry, dated 2026-11-26; scope includes both conjectures.",
+          "url": "https://open-research-index.vercel.app/r/palomar/PALOMAR-2026-11-26-000050"
+        }
+      ],
+      "status": "searched"
+    }
+  },
+  "receipt_sha256": "bbc2871e6b5e37b58b0050836711a904f07c7cb94032be34b0f923ebed5796c9",
+  "reviewer_id": "/root/referee_a212334",
+  "schema": "referee-review-v1",
+  "side_condition_tests": [
+    {
+      "condition": "Sequence/index normalization, including the word-count convention.",
+      "evidence": "The term is exactly sum k=0..n-1 C(n,k)C(n-1,k)C(n+k-1,k)^2; a(0)=1. The word description has each of four letters occurring n times and a nonempty word starts with the first alphabet symbol. Cross-check: a(n)=(A005259(n)+7 A005259(n-1))/12; at n=5 this gives 87501.",
+      "result": "checked"
+    },
+    {
+      "condition": "Prime lower bound p>=5 and small-prime boundary.",
+      "evidence": "At p=5, a(5)=87501=1+28*3125. The excluded values a(2)=9 mod 32 and a(3)=163 mod 243 are not 1, but 2 and 3 do not satisfy p>=5.",
+      "result": "checked"
+    },
+    {
+      "condition": "Proof statement covers the full infinite quantified domain.",
+      "evidence": "Source theorem quantifies over every p with p.Prime and 5<=p. Native target is the same theorem, not a bounded computation; 93-prime probe through 499 is only a finite consistency check.",
+      "result": "checked"
+    }
+  ],
+  "signed_recommendation": {
+    "attestation": "FINAL: Independent four-check referee review. Dispatch call_fa3538653f4248f7a623d2410f4eb699/244c113e867cb557efe9. Narrative SHA-256: 69f3cbd930c42cf887d4d36d3a808e116e8cc4918d603d9584ab6f3d6a013f00. I inspected the exact source, prior art, and verified archived native receipt; I did not launch another Lean build.",
+    "rationale": "The exact pinned prime-level congruence is faithfully formalized and accepted by the archived native Lean audit. It is Known-Formalized because Clary’s immutable formal proof and an independent elementary proof note predate this port; accept only without a novelty claim. No Statement-Bug or veto found.",
+    "recommendation": "approve",
+    "reviewer_id": "/root/referee_a212334"
+  }
+}

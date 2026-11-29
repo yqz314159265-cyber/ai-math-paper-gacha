@@ -1988,4 +1988,16 @@ Audit passed: lake build; 1379 theorem/lemma axiom reports; 230 Lean files scann
 'MathGacha.eighthBoundaryDvdIffPowerTest' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-本次公开版本的全库核验结果为 `Audit passed: lake build; 15 source claims; 5178 axiom reports; 292 Lean files scanned; 5149 module-owned theorem constants inventoried.`。[完整公理输出](../../state/audits/2026-11-29-flagship-round1.txt)
+第一轮的全库核验结果为 `Audit passed: lake build; 15 source claims; 5178 axiom reports; 292 Lean files scanned; 5149 module-owned theorem constants inventoried.`。[完整公理输出](../../state/audits/2026-11-29-flagship-round1.txt)
+
+## 第二轮 · 从完整因子分解读出邻项商
+
+给定素数 $p>5$，取 $ε=(5/p)$。把 $F_p$ 的每个素因子 $q$ 按重数列出。每个 $q$ 都与 $+1$ 或 $-1$ 模 $p$ 同余；记相应的符号为 $ε_q$，整数乘数为 $k_q=(q-ε_q)/p$。令 $S$ 为所有 $ε_q k_q$ 的和。第二轮的目标是把能由完整因子分解计算的 $S$ 与相邻斐波那契数联系起来。[开轮记录](../../state/research/rounds/round-0002-dc54613b3979f40b.json)
+
+Lean 模块得到 $F_{p-ε}/p≡2S$ 模 $p$。因此 $p^2$ 整除 $F_{p-ε}$ 当且仅当 $S≡0$ 模 $p$。证明先把每个因子写成 $ε_q+pk_q$，在模 $p^2$ 的乘积中仅保留常数和一次项。由素因子符号乘积确定 $ε$，再代入第一轮的 Cassini 同余，最后在整数中约去 $p$。这一判据说明完整因子分解对相邻项的平方整除性有什么约束，斐波那契素数的无限性仍待证明。[完整因子乘积](Gacha/FibonacciFlagshipWeightedFactors.lean) · [邻项商及双向判据](Gacha/FibonacciCassiniWeightedQuotient.lean)
+
+例如 $F_{19}=37·113$，这两个因子的符号都是 $-1$，乘数分别为 2、6，故 $S=-8$。邻项 $F_{18}=2584$，除以 19 得 136；136 与 $2S=-16$ 模 19 都余 3。Python 还复核了从 7 到 97 的全部 22 个素数指标，逐项重乘完整分解并核对邻项商。[复算程序](full_factor_weighted_probe.py) · [逐项分解与商](full_factor_weighted_probe_100.txt)
+
+第二轮重新运行全库构建后，逐项检查了新邻项商定理。其公理输出仅含 `propext`、`Classical.choice`、`Quot.sound`。同轮的 Apéry 判据已登记，第三轮转向模 $p^3$ 的二次修正。[本轮公理原文](../../state/research/evidence/round-0002/verify-20261129T122445309657+0000-08648dcf/axiom-probe.log) · [结轮收据](../../state/research/rounds/round-0002-c8c827fe8f662694.json)
+
+该批次的全库构建核对了 18 项锁定声明和 307 个 Lean 文件，清点 5,362 个模块所属定理常量，取得 5,395 项公理输出。[本次逐项内核记录](../../state/audits/2026-11-29-a212334-candidate.txt)

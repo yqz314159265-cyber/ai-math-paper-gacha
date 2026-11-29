@@ -1,0 +1,60 @@
+{
+  "action": "Lift Cassini one order further: seek an explicit order-three congruence for the prime-index value and its selected neighbor via a second-order correction, backed by fresh computations. The previous first-order quotient and square-divisibility criterion predate this opening.",
+  "base_commit": "63dc0e5116314c6626978966a188fb945a19ab0e",
+  "baseline_path": "state/research/openings/round-0003-opening.json.gz",
+  "baseline_sha256": "f51e5537ba6a84fd066d6f2017725ec39579992468d39c282d95804a8e8aa821",
+  "completed_utc": null,
+  "flagship": {
+    "attempt_id": "FibonacciPrimes",
+    "owner": "moonshot-parity",
+    "tier": "T4"
+  },
+  "flagship_logs": [],
+  "hard_cap": 2,
+  "legacy_event_at_capture": 89,
+  "legacy_event_at_open": 89,
+  "nonflagship_cards": [
+    {
+      "actual_status": "assigned",
+      "id": "244c113e867cb557efe9",
+      "logs": [],
+      "owner": "sprint-limits",
+      "tier": "T1"
+    },
+    {
+      "actual_status": "working",
+      "id": "37a1b9c8c936bbb897e5",
+      "logs": [],
+      "owner": "sprint-prefix",
+      "tier": "T1"
+    },
+    {
+      "actual_status": "working",
+      "id": "8398d9403180c804510f",
+      "logs": [],
+      "owner": "kernel-sprint",
+      "tier": "T4"
+    },
+    {
+      "actual_status": "assigned",
+      "id": "97f243d22d72e5cc086e",
+      "logs": [],
+      "owner": "sprint-next",
+      "tier": "T1"
+    },
+    {
+      "actual_status": "working",
+      "id": "9c22c8b182b0ad441f84",
+      "logs": [],
+      "owner": "sprint-envelope",
+      "tier": "T2"
+    }
+  ],
+  "number": 3,
+  "opened_utc": "2026-11-29T12:26:28.302608+00:00",
+  "opening_input_sha256": "6050125b6c0fc31b225919c26681f826da2cb864064bfd24222b11d784f50ad2",
+  "parallelism_at_open": 6,
+  "status": "pending",
+  "verification": null,
+  "verification_attempts": []
+}

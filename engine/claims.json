@@ -483,6 +483,32 @@
         "relation": "lock",
         "classification": "pending"
       }
+    },
+    {
+      "id": "OeisA212334.conjecture_1",
+      "source": {
+        "name": "OeisA212334.conjecture_1",
+        "path": "FormalConjectures/OEIS/212334.lean",
+        "begin": "theorem conjecture_1 (p : ℕ) (hp : p.Prime) (hp5 : 5 ≤ p) :\n    ",
+        "statement": "a p % (p ^ 5) = 1",
+        "dependencies": [
+          {
+            "name": "OeisA212334.a",
+            "path": "FormalConjectures/OEIS/212334.lean",
+            "text": "def a (n : ℕ) : ℕ :=\n  if n = 0 then 1\n  else\n    ∑ k ∈ Finset.range n, n.choose k * (n - 1).choose k * (n + k - 1).choose k ^ 2",
+            "target_file": "attempts/244c113e867cb557efe9/A212334Source.lean",
+            "target_name": "OeisA212334.a"
+          }
+        ],
+        "probe_binders": "(p : ℕ) (hp : p.Prime) (hp5 : 5 ≤ p)"
+      },
+      "target": {
+        "file": "attempts/244c113e867cb557efe9/A212334ClaryPort.lean",
+        "module": "A212334ClaryPort",
+        "name": "OeisA212334.conjecture_1",
+        "relation": "same",
+        "classification": "solved"
+      }
     }
   ],
   "audit_files": []

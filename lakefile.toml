@@ -1,5 +1,5 @@
 name = "math_gacha"
-defaultTargets = ["Gacha", "CarmichaelSprint", "Erdos1056Sprint", "PrimorialSprint", "WOW133Sprint", "VCDimConvexR3", "N12Check", "OEISA086766Counterexample", "WOW133Paths", "OEISA086766Family", "BeurlingCollision", "LehmerEquivalence", "ProjectiveBlocking", "OEISA086766RepeatClosure", "LineCount", "FiniteColoring", "PierpontExponentObstruction", "PierpontLucasCertificate", "PrimeGapTug", "A331631Permutation", "PierpontFiniteClassification", "PrimeGapExact", "AperyCoeff", "PrimePowerCentralBinom", "PrimeGapFirstScore", "PrimeGapSecondScore", "BadLineCount", "RudinLiteralRefutation", "PrimeSquareExponentPeriod", "AperyUnbounded", "RudinSevenPointwise", "RabinSufficiency", "FranelBoundary", "FranelFiniteClassification", "AperyScaledFamily", "FranelFirstOccurrence", "FranelFermat", "Erdos1174CardinalObstruction", "FranelOrderTwo", "FranelSmallOrders", "AperyStrictExtension", "A002326Source"]
+defaultTargets = ["Gacha", "CarmichaelSprint", "Erdos1056Sprint", "PrimorialSprint", "WOW133Sprint", "VCDimConvexR3", "N12Check", "OEISA086766Counterexample", "WOW133Paths", "OEISA086766Family", "BeurlingCollision", "LehmerEquivalence", "ProjectiveBlocking", "OEISA086766RepeatClosure", "LineCount", "FiniteColoring", "PierpontExponentObstruction", "PierpontLucasCertificate", "PrimeGapTug", "A331631Permutation", "PierpontFiniteClassification", "PrimeGapExact", "AperyCoeff", "PrimePowerCentralBinom", "PrimeGapFirstScore", "PrimeGapSecondScore", "BadLineCount", "RudinLiteralRefutation", "PrimeSquareExponentPeriod", "AperyUnbounded", "RudinSevenPointwise", "RabinSufficiency", "FranelBoundary", "FranelFiniteClassification", "AperyScaledFamily", "FranelFirstOccurrence", "FranelFermat", "Erdos1174CardinalObstruction", "FranelOrderTwo", "FranelSmallOrders", "AperyStrictExtension", "A002326Source", "WieferichFinite", "A002326ValuationCompare", "TranslatedCriterion", "TranslatedEisenstein", "AperySuccessorCriterion", "A212334Source", "A212334ClaryPort"]
 
 [leanOptions]
 autoImplicit = false
@@ -249,3 +249,31 @@ srcDir = "attempts/37a1b9c8c936bbb897e5"
 [[lean_lib]]
 name = "A002326Source"
 srcDir = "attempts/97f243d22d72e5cc086e"
+
+[[lean_lib]]
+name = "WieferichFinite"
+srcDir = "attempts/97f243d22d72e5cc086e"
+
+[[lean_lib]]
+name = "A002326ValuationCompare"
+srcDir = "attempts/97f243d22d72e5cc086e"
+
+[[lean_lib]]
+name = "TranslatedCriterion"
+srcDir = "attempts/37a1b9c8c936bbb897e5"
+
+[[lean_lib]]
+name = "TranslatedEisenstein"
+srcDir = "attempts/37a1b9c8c936bbb897e5"
+
+[[lean_lib]]
+name = "AperySuccessorCriterion"
+srcDir = "attempts/37a1b9c8c936bbb897e5"
+
+[[lean_lib]]
+name = "A212334Source"
+srcDir = "attempts/244c113e867cb557efe9"
+
+[[lean_lib]]
+name = "A212334ClaryPort"
+srcDir = "attempts/244c113e867cb557efe9"

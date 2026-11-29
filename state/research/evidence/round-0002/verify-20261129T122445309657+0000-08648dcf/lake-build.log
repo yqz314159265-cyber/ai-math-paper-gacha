@@ -1,0 +1,10 @@
+✔ [3994/4110] Built Gacha.FibonacciFlagshipCofactor (13s)
+ℹ [4034/4112] Replayed Gacha.Negative2970
+info: attempts/FibonacciPrimes/Gacha/Negative2970.lean:90:0: 'MathGacha.noFibPrimeFrom1001Through2970' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: attempts/FibonacciPrimes/Gacha/Negative2970.lean:91:0: 'MathGacha.fib_prime_indices_through_2971' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [4057/4112] Built Gacha.FibonacciFlagshipWeightedFactors (13s)
+✔ [4109/4118] Built Gacha.FibonacciCassiniWeightedQuotient (13s)
+✔ [4111/4139] Built Gacha (14s)
+ℹ [4126/4139] Replayed VCDimConvexR3
+info: attempts/VCDimConvex_two_two_R3/VCDimConvexR3.lean:1091:0: 'VCDimConvex.hasAddVCNDimAtMost_two_two_of_convex_r3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (4254 jobs).

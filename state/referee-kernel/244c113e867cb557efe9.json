@@ -1,0 +1,50 @@
+{
+  "archive_version": 1,
+  "attempt_id": "244c113e867cb557efe9",
+  "material_identity_sha256": "785aa61e4355e607acc1796efcb4ddf6fd9ea0b4aa80c478c6cc80a266e9fa7d",
+  "receipt": {
+    "audit_inputs_sha256": "sha256:a9c697712644463280d4080ad72f0e664d3698be84629271716811a717fdbd8b",
+    "audited_tree": "sha256:a9c697712644463280d4080ad72f0e664d3698be84629271716811a717fdbd8b",
+    "claim_id": "OeisA212334.conjecture_1",
+    "classification": "solved",
+    "generated_probe_sha256": "8e714838af0e153fb2a6304e9cfa050b822b0c9f2c0ee78975f13205d912d193",
+    "lake_build_exit": 0,
+    "manifest_path": "engine/claims.json",
+    "manifest_sha256": "8177d5fbd588414deda8fd504cc1af07b92ee62c8c60f393319519fd2b1b5b57",
+    "receipt_version": 2,
+    "relation": "same",
+    "source_anchor_sha256": "7484cc7bbc3e1495571a2ce908928b6d36ff8145cd640509625abbdc586bde25",
+    "source_dependency_sha256": {
+      "OeisA212334.a": {
+        "local": "376355bdc315d179e2627447938907c832a70bd8b90c001f5270f09db106005e",
+        "path": "FormalConjectures/OEIS/212334.lean",
+        "target_file": "attempts/244c113e867cb557efe9/A212334Source.lean",
+        "target_name": "OeisA212334.a",
+        "upstream": "376355bdc315d179e2627447938907c832a70bd8b90c001f5270f09db106005e",
+        "verification": "exact_copy"
+      }
+    },
+    "source_name": "OeisA212334.conjecture_1",
+    "source_path": "FormalConjectures/OEIS/212334.lean",
+    "source_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+    "status": "audit_passed",
+    "target_file": "attempts/244c113e867cb557efe9/A212334ClaryPort.lean",
+    "target_module": "A212334ClaryPort",
+    "target_name": "OeisA212334.conjecture_1",
+    "upstream_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8"
+  },
+  "receipt_sha256": "bbc2871e6b5e37b58b0050836711a904f07c7cb94032be34b0f923ebed5796c9",
+  "shared": {
+    "axiom_audit": {
+      "sha256": "fcb4ada192be3d01f8dc4c07ac376a9c57cc13ef35f1067fee9d12d2624df438"
+    },
+    "declaration_inventory": {
+      "sha256": "23ed83b63cd47f6829fb22142ba35ad911de41c5fd5f5498ccabb6e7f9e68692"
+    },
+    "kernel_replays": {
+      "sha256": "06b9aa8b1b8ded8a3a7c0a527fd36a9dcf6a1bb4bd814bb902c3ffdea84fdf0a"
+    }
+  },
+  "transcript": "state/audits/2026-11-29-a212334-candidate.txt",
+  "transcript_sha256": "d62476c9aad14138900695a5b260f1e2cddf39e00ff6f23ba31a91e90ae977a1"
+}

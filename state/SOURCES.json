@@ -1,5 +1,14 @@
 {
   "attempts": {
+    "244c113e867cb557efe9": {
+      "answer_placeholder": false,
+      "declaration_header": "theorem conjecture_1 (p : ℕ) (hp : p.Prime) (hp5 : 5 ≤ p) :\n    a p % (p ^ 5) = 1",
+      "git_blob": "90a0892f605fe3601f110777d47f3eb147db1b8c",
+      "line": 66,
+      "path": "FormalConjectures/OEIS/212334.lean",
+      "question_value": false,
+      "source_name": "OeisA212334.conjecture_1"
+    },
     "35cc391c4f5efc2b5ade": {
       "answer_placeholder": false,
       "declaration_header": "theorem erdos_1174.parts.i :\n    ∃ (V : Type) (G : SimpleGraph V), G.CliqueFree 4 ∧\n      ∀ c : Sym2 V → ℕ, ∃ x y z : V,\n        G.Adj x y ∧ G.Adj y z ∧ G.Adj x z ∧\n        c s(x, y) = c s(y, z) ∧ c s(y, z) = c s(x, z)",
@@ -26,6 +35,15 @@
       "path": "FormalConjectures/Wikipedia/RudinsConjecture.lean",
       "question_value": false,
       "source_name": "RudinsConjecture.rudins_conjecture_unique"
+    },
+    "3f5c3194181143d180b1": {
+      "answer_placeholder": false,
+      "declaration_header": "theorem unbounded_rank_conjecture (n : ℕ) : ∃ E : RatEllipticCurve, n ≤ E.rank",
+      "git_blob": "77bbc2d9da97d46f94408fb61169871c28ed37a8",
+      "line": 232,
+      "path": "FormalConjectures/Wikipedia/EllipticCurveRank.lean",
+      "question_value": false,
+      "source_name": "EllipticCurveRank.RatEllipticCurve.unbounded_rank_conjecture"
     },
     "494e9b866bc6c96a405c": {
       "answer_placeholder": false,

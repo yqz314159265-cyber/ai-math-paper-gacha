@@ -1,0 +1,8 @@
+{
+  "files": [
+    "LICENSE-CLARY.txt",
+    "NOTICE.md",
+    "probe.py",
+    "results.json"
+  ]
+}

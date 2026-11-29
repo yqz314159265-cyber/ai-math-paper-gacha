@@ -110,3 +110,5 @@ Windows 上把工具链和缓存放到数据盘，在外层用 `windows_job.py` 
 5. 收到审稿人返回的正式意见后，执行 `python engine/referee_dispatch.py finish --attempt ID --dispatch DISPATCH_ID`，再按 `python engine/coordinator.py apply-review --help` 所列参数入账。每份最终意见按内容归档，每次重派记录新的调用。`python engine/referee_gate.py --root . --verify-closures` 和 `--verify-publication` 分别重放许可与核对报告。发布 checkpoint 会再次执行两项检查。
 
 固定上游仓库在自选路径时，将 `GACHA_UPSTREAM` 指向它。checkpoint 的 `--upstream` 会传给复审工具。签署内容及派工记录可逐份重放，代理身份的外部见证来自运行平台。
+
+每题可在 `attempts/<ID>/review-inputs.json` 的 `files` 列表中逐项列出实验程序、原始结果、移植署名与许可证。审稿快照同时核验清单及所列文件；已签审的传统输入继续按原规则哈希。审稿意见、可变报告和 Lean 源码各有自己的核验路径。
