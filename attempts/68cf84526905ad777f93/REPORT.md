@@ -20,3 +20,5 @@ theorem conjecture1 : ∃ n > 250000, a n > 0
 'OeisA92243.conjecture1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA92243.positive_at_261150' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+通过位筛检查时，一般计分恒等式将原题的符号和精确写为 1 加掩码内的上升数再减下降数。这一分来自被奇素数筛排除的最初三个素数 2、3、5。另作数值复算，在第 500000 步得到 241837 次上升、241320 次下降、16842 次持平，总分 517。[一般恒等式](PrimeGapExact.lean) · [两端点独立复算](verify_exact.py)

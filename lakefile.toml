@@ -1,5 +1,5 @@
 name = "math_gacha"
-defaultTargets = ["Gacha", "CarmichaelSprint", "Erdos1056Sprint", "PrimorialSprint", "WOW133Sprint", "VCDimConvexR3", "N12Check", "OEISA086766Counterexample", "WOW133Paths", "OEISA086766Family", "BeurlingCollision", "LehmerEquivalence", "ProjectiveBlocking", "OEISA086766RepeatClosure", "LineCount", "FiniteColoring", "PierpontExponentObstruction", "PierpontLucasCertificate", "PrimeGapTug"]
+defaultTargets = ["Gacha", "CarmichaelSprint", "Erdos1056Sprint", "PrimorialSprint", "WOW133Sprint", "VCDimConvexR3", "N12Check", "OEISA086766Counterexample", "WOW133Paths", "OEISA086766Family", "BeurlingCollision", "LehmerEquivalence", "ProjectiveBlocking", "OEISA086766RepeatClosure", "LineCount", "FiniteColoring", "PierpontExponentObstruction", "PierpontLucasCertificate", "PrimeGapTug", "A331631Permutation", "PierpontFiniteClassification", "PrimeGapExact", "AperyCoeff", "PrimePowerCentralBinom"]
 
 [leanOptions]
 autoImplicit = false
@@ -97,3 +97,31 @@ srcDir = "attempts/68cf84526905ad777f93"
 [[lean_lib]]
 name = "PierpontLucasCertificate"
 srcDir = "attempts/b68352c946b997a1ffa3"
+
+[[lean_lib]]
+name = "A331631DigitsPowers"
+srcDir = "attempts/494e9b866bc6c96a405c"
+
+[[lean_lib]]
+name = "A331631GreedyBlock"
+srcDir = "attempts/494e9b866bc6c96a405c"
+
+[[lean_lib]]
+name = "A331631Permutation"
+srcDir = "attempts/494e9b866bc6c96a405c"
+
+[[lean_lib]]
+name = "PierpontFiniteClassification"
+srcDir = "attempts/b68352c946b997a1ffa3"
+
+[[lean_lib]]
+name = "PrimeGapExact"
+srcDir = "attempts/68cf84526905ad777f93"
+
+[[lean_lib]]
+name = "AperyCoeff"
+srcDir = "attempts/37a1b9c8c936bbb897e5"
+
+[[lean_lib]]
+name = "PrimePowerCentralBinom"
+srcDir = "attempts/37a1b9c8c936bbb897e5"

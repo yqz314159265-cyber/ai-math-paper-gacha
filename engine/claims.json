@@ -282,6 +282,86 @@
         "relation": "same",
         "classification": "solved"
       }
+    },
+    {
+      "id": "OeisA331631.conjecture",
+      "classification": "solved",
+      "source": {
+        "name": "OeisA331631.conjecture",
+        "path": "FormalConjectures/OEIS/331631.lean",
+        "begin": "theorem conjecture :\n    ",
+        "statement": "∃ a : ℕ → ℕ, FollowsRule a ∧ Function.Injective a ∧\n      ∀ k > 0, ∃ n, a n = k",
+        "dependencies": [
+          {
+            "name": "OeisA331631.FollowsRule",
+            "path": "FormalConjectures/OEIS/331631.lean",
+            "text": "def FollowsRule (a : ℕ → ℕ) : Prop :=\n  ∃ boundary stop : ℕ → ℕ,\n    boundary 0 = 0 ∧\n    ∀ blockIndex,\n      let start := boundary blockIndex\n      let seed := a start\n      LeastMissingBefore a start seed ∧\n        StopsAt seed (stop blockIndex) ∧\n        (∀ j ≤ stop blockIndex, a (start + j) = seed * 3 ^ j) ∧\n        boundary (blockIndex + 1) = start + stop blockIndex + 1",
+            "target_file": "attempts/494e9b866bc6c96a405c/A331631Permutation.lean",
+            "target_name": "OeisA331631.FollowsRule"
+          },
+          {
+            "name": "OeisA331631.LeastMissingBefore",
+            "path": "FormalConjectures/OEIS/331631.lean",
+            "text": "def LeastMissingBefore (a : ℕ → ℕ) (start seed : ℕ) : Prop :=\n  MissingBefore a start seed ∧\n    ∀ value, MissingBefore a start value → seed ≤ value",
+            "target_file": "attempts/494e9b866bc6c96a405c/A331631Permutation.lean",
+            "target_name": "OeisA331631.LeastMissingBefore"
+          },
+          {
+            "name": "OeisA331631.MissingBefore",
+            "path": "FormalConjectures/OEIS/331631.lean",
+            "text": "def MissingBefore (a : ℕ → ℕ) (start value : ℕ) : Prop :=\n  0 < value ∧ ∀ i < start, a i ≠ value",
+            "target_file": "attempts/494e9b866bc6c96a405c/A331631Permutation.lean",
+            "target_name": "OeisA331631.MissingBefore"
+          },
+          {
+            "name": "OeisA331631.StopsAt",
+            "path": "FormalConjectures/OEIS/331631.lean",
+            "text": "def StopsAt (seed exponent : ℕ) : Prop :=\n  0 < exponent ∧\n    ContainsSeed seed (seed * 3 ^ exponent) ∧\n    ∀ j, 0 < j → j < exponent → ¬ContainsSeed seed (seed * 3 ^ j)",
+            "target_file": "attempts/494e9b866bc6c96a405c/A331631Permutation.lean",
+            "target_name": "OeisA331631.StopsAt"
+          },
+          {
+            "name": "OeisA331631.ContainsSeed",
+            "path": "FormalConjectures/OEIS/331631.lean",
+            "text": "def ContainsSeed (seed value : ℕ) : Prop :=\n  (Nat.digits 10 seed).IsInfix (Nat.digits 10 value)",
+            "target_file": "attempts/494e9b866bc6c96a405c/A331631Permutation.lean",
+            "target_name": "OeisA331631.ContainsSeed"
+          }
+        ]
+      },
+      "target": {
+        "file": "attempts/494e9b866bc6c96a405c/A331631Permutation.lean",
+        "module": "A331631Permutation",
+        "name": "OeisA331631.conjecture",
+        "relation": "same",
+        "classification": "solved"
+      }
+    },
+    {
+      "id": "OeisA5258.conjecture",
+      "classification": "pending",
+      "source": {
+        "name": "OeisA5258.conjecture",
+        "path": "FormalConjectures/OEIS/5258.lean",
+        "begin": "theorem conjecture (n : ℕ) (hn : 1 ≤ n) : ",
+        "statement": "Irreducible (aperyPoly n)",
+        "probe_binders": "(n : ℕ) (hn : 1 ≤ n)",
+        "dependencies": [
+          {
+            "name": "OeisA5258.aperyPoly",
+            "path": "FormalConjectures/OEIS/5258.lean",
+            "text": "noncomputable def aperyPoly (n : ℕ) : ℚ[X] :=\n  ∑ k ∈ Finset.range (n + 1),\n    C (((n.choose k) ^ 2 * ((n + k).choose k) : ℕ) : ℚ) * X ^ k",
+            "target_file": "attempts/37a1b9c8c936bbb897e5/AperyCoeff.lean"
+          }
+        ]
+      },
+      "target": {
+        "file": "attempts/37a1b9c8c936bbb897e5/AperyCoeff.lean",
+        "module": "AperyCoeff",
+        "name": "OeisA5258.Original",
+        "relation": "lock",
+        "classification": "pending"
+      }
     }
   ],
   "audit_files": []

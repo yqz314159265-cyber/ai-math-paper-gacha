@@ -9,6 +9,15 @@
       "question_value": false,
       "source_name": "OeisA5258.conjecture"
     },
+    "39209ab27a2020066ae2": {
+      "answer_placeholder": false,
+      "declaration_header": "theorem rudins_conjecture_unique (N : ℕ) (hN : 6 ≤ N) (q a : ℕ)\n    (hqa : IsNontrivial q a) (hmax : Q N q a = Qmax N) : q = 24",
+      "git_blob": "5844e2222da1b1963df7d8212405c85a222e5b14",
+      "line": 119,
+      "path": "FormalConjectures/Wikipedia/RudinsConjecture.lean",
+      "question_value": false,
+      "source_name": "RudinsConjecture.rudins_conjecture_unique"
+    },
     "494e9b866bc6c96a405c": {
       "answer_placeholder": false,
       "declaration_header": "theorem conjecture :\n    ∃ a : ℕ → ℕ, FollowsRule a ∧ Function.Injective a ∧\n      ∀ k > 0, ∃ n, a n = k",

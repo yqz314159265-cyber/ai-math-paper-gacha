@@ -958,24 +958,28 @@ def tugOfWarCheck (E B smComp dep kMax D n : ℕ) : Bool :=
   (r.1 == (1 <<< (B - 1))) && (swarPopcount E P == n) &&
     Nat.ble (swarPopcount E r.2.2) (swarPopcount E r.2.1)
 
-/-- Main general bridge theorem: if `tugOfWarCheck` succeeds and `smComp` only marks odd
-non-primes, then the prime-gap tug-of-war score at stage `n` is strictly positive. -/
-theorem primeGapTugOfWar_pos_of_bitmask (E B smComp dep kMax D n : ℕ)
+/-- Exact score identity from a successful bitmask check: the score is one plus
+the number of gap increases minus the number of gap decreases. -/
+theorem primeGapTugOfWar_score_eq_of_bitmask (E B smComp dep kMax D n : ℕ)
     (hB_ge2 : 2 ≤ B) (hB_lt22 : B < 2 ^ 22) (hBE : B ≤ 2 ^ E) (hn_ge2 : 2 ≤ n)
     (hkMax_len : kMax ≤ 2 ^ dep)
     (hbound : 2 * B ≤ (2 * kMax + 3) ^ 2)
     (hsm_sound : ∀ k, smComp.testBit k = true → ¬ Nat.Prime (2 * k + 1))
     (hcheck : tugOfWarCheck E B smComp dep kMax D n = true) :
-    0 < ∑ k ∈ Finset.Icc 2 n,
+    (∑ k ∈ Finset.Icc 2 n,
       (((Nat.nth Nat.Prime k - Nat.nth Nat.Prime (k - 1) : ℕ) : ℤ) -
-        ((Nat.nth Nat.Prime (k - 1) - Nat.nth Nat.Prime (k - 2) : ℕ) : ℤ)).sign := by
+        ((Nat.nth Nat.Prime (k - 1) - Nat.nth Nat.Prime (k - 2) : ℕ) : ℤ)).sign) =
+      1 + (swarPopcount E (gapGo (oddPrimeMask B smComp dep kMax) D 1
+        (oddPrimeMask B smComp dep kMax) 0 0 0 0).2.1 : ℤ) -
+        (swarPopcount E (gapGo (oddPrimeMask B smComp dep kMax) D 1
+          (oddPrimeMask B smComp dep kMax) 0 0 0 0).2.2 : ℤ) := by
   classical
   unfold tugOfWarCheck at hcheck
   dsimp only at hcheck
   set P := oddPrimeMask B smComp dep kMax
   set r := gapGo P D 1 P 0 0 0 0
   simp only [Bool.and_eq_true, beq_iff_eq, Nat.ble_eq] at hcheck
-  rcases hcheck with ⟨⟨hopen, hcnt⟩, hle_cnt⟩
+  rcases hcheck with ⟨⟨hopen, hcnt⟩, _hle_cnt⟩
   have hP_iff : ∀ i, P.testBit i = true ↔ i < B ∧ Nat.Prime (2 * i + 1) :=
     fun i => testBit_oddPrimeMask_iff B smComp dep kMax i (by omega) hB_lt22 hkMax_len hbound hsm_sound
   have hP_ltB : P < 2 ^ B := oddPrimeMask_lt B smComp dep kMax (by omega) hB_lt22
@@ -1318,6 +1322,32 @@ theorem primeGapTugOfWar_pos_of_bitmask (E B smComp dep kMax D n : ℕ)
         rw [Int.sign_eq_neg_one_of_neg hneg, if_neg (not_lt_of_gt hgt), if_pos hgt]; ring
     rw [Finset.sum_congr rfl hterm, Finset.sum_sub_distrib, Finset.sum_boole, Finset.sum_boole]
   rw [hsum_split, hcard_inc, hcard_dec]
+  ring
+
+/-- Positivity form retained as a corollary of the exact score identity. -/
+theorem primeGapTugOfWar_pos_of_bitmask (E B smComp dep kMax D n : ℕ)
+    (hB_ge2 : 2 ≤ B) (hB_lt22 : B < 2 ^ 22) (hBE : B ≤ 2 ^ E) (hn_ge2 : 2 ≤ n)
+    (hkMax_len : kMax ≤ 2 ^ dep)
+    (hbound : 2 * B ≤ (2 * kMax + 3) ^ 2)
+    (hsm_sound : ∀ k, smComp.testBit k = true → ¬ Nat.Prime (2 * k + 1))
+    (hcheck : tugOfWarCheck E B smComp dep kMax D n = true) :
+    0 < ∑ k ∈ Finset.Icc 2 n,
+      (((Nat.nth Nat.Prime k - Nat.nth Nat.Prime (k - 1) : ℕ) : ℤ) -
+        ((Nat.nth Nat.Prime (k - 1) - Nat.nth Nat.Prime (k - 2) : ℕ) : ℤ)).sign := by
+  have hscore := primeGapTugOfWar_score_eq_of_bitmask E B smComp dep kMax D n
+    hB_ge2 hB_lt22 hBE hn_ge2 hkMax_len hbound hsm_sound hcheck
+  have hle : swarPopcount E
+      (gapGo (oddPrimeMask B smComp dep kMax) D 1
+        (oddPrimeMask B smComp dep kMax) 0 0 0 0).2.2 ≤
+      swarPopcount E
+      (gapGo (oddPrimeMask B smComp dep kMax) D 1
+        (oddPrimeMask B smComp dep kMax) 0 0 0 0).2.1 := by
+    unfold tugOfWarCheck at hcheck
+    dsimp only at hcheck
+    simp only [Bool.and_eq_true, beq_iff_eq, Nat.ble_eq] at hcheck
+    rcases hcheck with ⟨⟨_, _⟩, hle⟩
+    exact hle
+  rw [hscore]
   omega
 
 end PrimeGapBitmask

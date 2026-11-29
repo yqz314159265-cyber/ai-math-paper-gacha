@@ -28,3 +28,5 @@ Lean 逐行核查 77 份 Lucas 素性证书和 364 个真因子，并验证行�
 'PierpontExponentObstruction.pierpontRows_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PierpontExponentObstruction.pierpont_prime_count' does not depend on any axioms
 ```
+
+现已将逐行结果合为一个可直接使用的等价式：对 a,b≤20，候选数为素数，当且仅当 (a,b) 属于明列的 77 个正例键。[有限分类定理](PierpontFiniteClassification.lean)

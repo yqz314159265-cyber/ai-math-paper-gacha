@@ -492,47 +492,63 @@
       "validation_status": "Partial"
     },
     {
-      "actual_status": "assigned",
+      "actual_status": "working",
       "discovered_round": 33,
-      "id": "494e9b866bc6c96a405c",
+      "id": "39209ab27a2020066ae2",
       "mainline": "",
-      "name": "OeisA331631.conjecture",
-      "next_action": "核定数字包含、每块最早停止、贪心种子和 FollowsRule 的完整定义，使用固定上游重放置换证书。",
-      "owner": "sprint-powers",
-      "path": "FormalConjectures/OEIS/331631.lean",
-      "rationale": "定向复核固定卡池中的全称问题。公开分块置换构造依赖有限前缀生成及 log₁₀3 的无理性，与 A092243 的数值证书不同。",
+      "name": "RudinsConjecture.rudins_conjecture_unique",
+      "next_action": "核验独立实现和三个固定定义，再对原题唯一性作整体否定。",
+      "owner": "sprint-next",
+      "path": "FormalConjectures/Wikipedia/RudinsConjecture.lean",
+      "rationale": "定向复核 Terry-cyx 对固定原题唯一性形式提出的边界反例，与原论文的量词限制分开记录。",
       "rounds": [
         {
-          "action": "Bound to actual owner sprint-powers",
+          "action": "Bound to actual owner sprint-next",
           "actual_status": "assigned",
           "decision_status": "open",
-          "event_id": "494e9b866bc6c96a405c:55:1",
-          "owner": "sprint-powers",
-          "round": 55
+          "event_id": "39209ab27a2020066ae2:60:1",
+          "owner": "sprint-next",
+          "round": 60
         },
         {
           "action": "Candidate claimed into portfolio",
           "actual_status": "assigned",
           "decision_status": "open",
           "details": {
-            "owner": "sprint-powers",
-            "rationale": "定向复核固定卡池中的全称问题。公开分块置换构造依赖有限前缀生成及 log₁₀3 的无理性，与 A092243 的数值证书不同。",
+            "owner": "sprint-next",
+            "rationale": "定向复核 Terry-cyx 对固定原题唯一性形式提出的边界反例，与原论文的量词限制分开记录。",
             "source": {
               "scan_root": "upstream"
             }
           },
-          "event_id": "494e9b866bc6c96a405c:55:2",
+          "event_id": "39209ab27a2020066ae2:60:2",
           "owner": null,
-          "round": 55
+          "round": 60
+        },
+        {
+          "action": "核对作者：Terry-cyx 给出见证，Kuberwastaken 在议题中发布证明，Deicyde 的 PR 修订陈述；本仓从数学论证独立实现。",
+          "actual_status": "working",
+          "decision_status": "open",
+          "details": {
+            "actual_status": "working",
+            "evidence_ref": null,
+            "proposed_outcome": null
+          },
+          "event_id": "39209ab27a2020066ae2:62:3",
+          "owner": "sprint-next",
+          "round": 62,
+          "route": "按平方差 24 无相邻平方以及有限枚举证明所有公差 24 数列的六项上界。"
         }
       ],
-      "routes": [],
-      "score": 80.0,
+      "routes": [
+        "按平方差 24 无相邻平方以及有限枚举证明所有公差 24 数列的六项上界。"
+      ],
+      "score": 89.0,
       "source": {
         "scan_root": "upstream"
       },
       "source_ids": [
-        "494e9b866bc6c96a405c"
+        "39209ab27a2020066ae2"
       ],
       "status": "open",
       "tier": "T1",
@@ -26135,39 +26151,6 @@
           }
         ],
         "reason": "inequalities matched statement:≤, declaration_header:≤",
-        "rule_version": "math-topics-keywords-v1",
-        "topics": [
-          "inequalities"
-        ]
-      }
-    },
-    {
-      "base_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-      "id": "39209ab27a2020066ae2",
-      "mainline": "",
-      "name": "RudinsConjecture.rudins_conjecture_unique",
-      "next_action": "Review scout finding and choose a concrete next action",
-      "path": "FormalConjectures/Wikipedia/RudinsConjecture.lean",
-      "rationale": "",
-      "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-      "score": 89.0,
-      "snapshot_round": 33,
-      "source": {
-        "scan_root": "upstream"
-      },
-      "source_ids": [
-        "39209ab27a2020066ae2"
-      ],
-      "tier": "T1",
-      "topic_preference": {
-        "matches": [
-          {
-            "field": "declaration_header",
-            "term": "≤",
-            "topic": "inequalities"
-          }
-        ],
-        "reason": "inequalities matched declaration_header:≤",
         "rule_version": "math-topics-keywords-v1",
         "topics": [
           "inequalities"
@@ -66523,47 +66506,63 @@
       "validation_status": "Partial"
     },
     {
-      "actual_status": "assigned",
+      "actual_status": "working",
       "discovered_round": 33,
-      "id": "494e9b866bc6c96a405c",
+      "id": "39209ab27a2020066ae2",
       "mainline": "",
-      "name": "OeisA331631.conjecture",
-      "next_action": "核定数字包含、每块最早停止、贪心种子和 FollowsRule 的完整定义，使用固定上游重放置换证书。",
-      "owner": "sprint-powers",
-      "path": "FormalConjectures/OEIS/331631.lean",
-      "rationale": "定向复核固定卡池中的全称问题。公开分块置换构造依赖有限前缀生成及 log₁₀3 的无理性，与 A092243 的数值证书不同。",
+      "name": "RudinsConjecture.rudins_conjecture_unique",
+      "next_action": "核验独立实现和三个固定定义，再对原题唯一性作整体否定。",
+      "owner": "sprint-next",
+      "path": "FormalConjectures/Wikipedia/RudinsConjecture.lean",
+      "rationale": "定向复核 Terry-cyx 对固定原题唯一性形式提出的边界反例，与原论文的量词限制分开记录。",
       "rounds": [
         {
-          "action": "Bound to actual owner sprint-powers",
+          "action": "Bound to actual owner sprint-next",
           "actual_status": "assigned",
           "decision_status": "open",
-          "event_id": "494e9b866bc6c96a405c:55:1",
-          "owner": "sprint-powers",
-          "round": 55
+          "event_id": "39209ab27a2020066ae2:60:1",
+          "owner": "sprint-next",
+          "round": 60
         },
         {
           "action": "Candidate claimed into portfolio",
           "actual_status": "assigned",
           "decision_status": "open",
           "details": {
-            "owner": "sprint-powers",
-            "rationale": "定向复核固定卡池中的全称问题。公开分块置换构造依赖有限前缀生成及 log₁₀3 的无理性，与 A092243 的数值证书不同。",
+            "owner": "sprint-next",
+            "rationale": "定向复核 Terry-cyx 对固定原题唯一性形式提出的边界反例，与原论文的量词限制分开记录。",
             "source": {
               "scan_root": "upstream"
             }
           },
-          "event_id": "494e9b866bc6c96a405c:55:2",
+          "event_id": "39209ab27a2020066ae2:60:2",
           "owner": null,
-          "round": 55
+          "round": 60
+        },
+        {
+          "action": "核对作者：Terry-cyx 给出见证，Kuberwastaken 在议题中发布证明，Deicyde 的 PR 修订陈述；本仓从数学论证独立实现。",
+          "actual_status": "working",
+          "decision_status": "open",
+          "details": {
+            "actual_status": "working",
+            "evidence_ref": null,
+            "proposed_outcome": null
+          },
+          "event_id": "39209ab27a2020066ae2:62:3",
+          "owner": "sprint-next",
+          "round": 62,
+          "route": "按平方差 24 无相邻平方以及有限枚举证明所有公差 24 数列的六项上界。"
         }
       ],
-      "routes": [],
-      "score": 80.0,
+      "routes": [
+        "按平方差 24 无相邻平方以及有限枚举证明所有公差 24 数列的六项上界。"
+      ],
+      "score": 89.0,
       "source": {
         "scan_root": "upstream"
       },
       "source_ids": [
-        "494e9b866bc6c96a405c"
+        "39209ab27a2020066ae2"
       ],
       "status": "open",
       "tier": "T1",
@@ -68330,7 +68329,7 @@
   ],
   "parallelism_cap": 6,
   "pending_audit": [],
-  "round": 58,
+  "round": 62,
   "seed": "c93e7da29af3e1c8",
   "upstream_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
   "version": 1

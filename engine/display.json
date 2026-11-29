@@ -90,8 +90,9 @@
     "direction": "Pierpont 素数 · 指数约化及有限分类",
     "conclusion": "除素数 2，指数的最大公因数必为 2 的幂；在 0≤a,b≤20 的 441 对中，Lucas 证书和真因子给出 77 个素数、364 个合数。无穷性开放。",
     "lean_files": [
-      "attempts/b68352c946b997a1ffa3/PierpontExponentObstruction.lean",
-      "attempts/b68352c946b997a1ffa3/PierpontLucasCertificate.lean"
+      "attempts/b68352c946b997a1ffa3/PierpontFiniteClassification.lean",
+      "attempts/b68352c946b997a1ffa3/PierpontLucasCertificate.lean",
+      "attempts/b68352c946b997a1ffa3/PierpontExponentObstruction.lean"
     ]
   },
   "68cf84526905ad777f93": {
@@ -99,13 +100,18 @@
     "conclusion": "已为固定原题给出第 261150 步的正分见证，来源为 Prime Puzzle 271 与 wiseguy325 的公开证明。",
     "lean_files": [
       "attempts/68cf84526905ad777f93/PrimeGapTug.lean",
-      "attempts/68cf84526905ad777f93/PrimeGapBitmask.lean"
+      "attempts/68cf84526905ad777f93/PrimeGapBitmask.lean",
+      "attempts/68cf84526905ad777f93/PrimeGapExact.lean"
     ]
   },
   "494e9b866bc6c96a405c": {
     "direction": "OEIS A331631 · 贪心三倍数列",
-    "conclusion": "复算前八个分段，检查最小停止指数和分段互不相交。公开全序列证明正在移植。",
-    "lean_files": []
+    "conclusion": "复核 Chris Wiseman 的公开证明：每段有最小停止指数，贪心拼接无重复并遍历所有正整数。",
+    "lean_files": [
+      "attempts/494e9b866bc6c96a405c/A331631Permutation.lean",
+      "attempts/494e9b866bc6c96a405c/A331631DigitsPowers.lean",
+      "attempts/494e9b866bc6c96a405c/A331631GreedyBlock.lean"
+    ]
   },
   "9c22c8b182b0ad441f84": {
     "direction": "Erdős 670 · 欧氏空间中的分离距离",
@@ -114,7 +120,15 @@
   },
   "37a1b9c8c936bbb897e5": {
     "direction": "OEIS A005258 · Apéry 多项式不可约性",
-    "conclusion": "第 57 轮抽中，正在对 2 的幂指标研究艾森斯坦判别。",
+    "conclusion": "Lean 核验 C(2m,m) 在 m=pʳ 时模 p² 等于 2，以及原多项式整数模型的系数、次数和有理数域映射。",
+    "lean_files": [
+      "attempts/37a1b9c8c936bbb897e5/AperyCoeff.lean",
+      "attempts/37a1b9c8c936bbb897e5/PrimePowerCentralBinom.lean"
+    ]
+  },
+  "39209ab27a2020066ae2": {
+    "direction": "Rudin 平方项问题 · 公差唯一性",
+    "conclusion": "正在复核 N=6 的公开反例，并与原论文的唯一性条件核对。",
     "lean_files": []
   }
 }
