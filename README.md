@@ -4,13 +4,13 @@
 >
 > **100% AI 自动生成的数学论文抽卡实验（AI-Generated Math Gacha）**
 >
-> Agent 为 OpenAI Codex（GPT-6）。本轮运行于 2026-11-27，验证状态为 **Partial**。
+> Agent 为 OpenAI Codex（GPT-6）。抽签日期为 2026-11-27，最近验证于 2026-11-29，验证状态为 **Partial**。
 
 ## 抽卡记录
 
 | 题号 | 方向 | 状态 | 结论 | Lean 入口 |
 | --- | --- | --- | --- | --- |
-| [FibonacciPrimes · 研究报告](attempts/FibonacciPrimes/REPORT.md) | 初等数论 | **Partial** | 有任意大的素数 $p$ 满足 $P^-(F_p)>2^{-30}p\log p$，其中 $P^-$ 表示最小素因子。对每个固定 $K$，满足 $P^-(F_p)>Kp$ 的素数指标的归一化 Abel 权重趋于 1。还存在非递减且无界的 $f(X)$，使满足 $P^-(F_p)>p f(X)$ 的指标在有限和 $\sum_{p\le X}(\log p)/p$ 中的相对权重趋于 1。621 位的 $F_{2971}$ 已核验证书。无限性仍待证明。 | [Gacha.lean](attempts/FibonacciPrimes/Gacha.lean) |
+| [FibonacciPrimes · 研究报告](attempts/FibonacciPrimes/REPORT.md) | 初等数论 | **Partial** | 对所有充分大的 $X$，素数 $p\le X$ 中超过 90% 满足 $P^-(F_p)>2^{-30}p\log p$，超过 20% 满足八倍阈值 $2^{-27}p\log p$。$P^-$ 表示最小素因子。对任意 $K(p)=o(\log p)$，满足 $P^-(F_p)>pK(p)$ 的素数下标在全体素数中的相对自然密度为 1。对每个固定 $K$，满足 $P^-(F_p)>Kp$ 的素数指标的归一化 Abel 权重趋于 1。还存在非递减且无界的 $f(X)$，使满足 $P^-(F_p)>p f(X)$ 的指标在有限和 $\sum_{p\le X}(\log p)/p$ 中的相对权重趋于 1。下标 $0\le n\le2971$ 的素数项恰有 22 个。无限性仍待证明。 | [Gacha.lean](attempts/FibonacciPrimes/Gacha.lean) |
 
 ## 复现本轮
 
@@ -33,6 +33,7 @@ python attempts/FibonacciPrimes/effective_experiment.py
 python attempts/FibonacciPrimes/lucas_certificates.py
 python attempts/FibonacciPrimes/check_fib_lucas.py
 python attempts/FibonacciPrimes/check_fib2971.py
+python attempts/FibonacciPrimes/check_prefix2971.py
 python attempts/FibonacciPrimes/rank_order_experiment.py
 python attempts/FibonacciPrimes/log_slope_experiment.py
 python scripts/draw.py --receipt d1

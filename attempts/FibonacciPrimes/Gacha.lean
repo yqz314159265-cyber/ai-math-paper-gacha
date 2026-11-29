@@ -52,3 +52,5 @@ import Gacha.CoprimePairMass
 import Gacha.FactorMultiplicity
 import Gacha.AveragePairCount
 import Gacha.LogRoughIndices
+import Gacha.Negative2970
+import Gacha.PrimeRelativeDensity
