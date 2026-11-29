@@ -16,6 +16,16 @@ theorem conjecture (n : ℕ) (hn : 1 ≤ n) : Irreducible (aperyPoly n)
 
 对任意素数 $p$ 和任意自然数 $r$，Lean 已证明 $P_{p-1}$ 和 $P_{2^r}$ 在有理数域上不可约。因此已证指标构成无限集。对其余指标，原问题仍开放。
 
+## 全部素数方向的缩放
+
+对任意素数 p 和 r≥0，令 n=(p−1)pʳ，原有理多项式 Pₙ 在 ℚ 上不可约。Lucas 数位同余把内部系数的 p 整除性从 n 传到 pn。对中央二项系数，阶乘的赋值式给出 vₚ(C(2pn,pn))=vₚ(C(2n,n))。初始指标 p−1 的赋值恰为 1，故缩放后的每一步仍满足倒数多项式的 Eisenstein 判据。n=20 就给出超出先前两族的一项：20 不是二的幂，而 21 为合数。[主定理](AperyScaledFamily.lean) · [中央系数赋值](AperyScaledCentral.lean) · [内部系数](AperyScaledCoefficients.lean)
+
+独立分模块构建 `lake build AperyScaledFamily` 已通过。对完整工作树的公理输出另随本次公开存档登记。
+
+## 有限域不可约证书的充分性
+
+对有限域上的首一多项式，已把 Rabin 判据的整除条件和互素条件接到不可约性。该结果提供新的证书验证入口；当前公开的 Apéry 无限指标族仍由 Eisenstein 路线给出。[判据](RabinSufficiency.lean) · [逐项内核公理输出](../../state/audits/2026-11-29-native-inventory.txt)
+
 ## 已编译的二项式同余
 
 令 p 为素数，m=pʳ，r 可以为零。Vandermonde 恒等式把中央二项式系数 C(2m,m) 写成一整行二项式系数的平方和。两个端点各贡献 1；其余的 C(m,k) 都被 p 整除，所以整行平方和模 p² 等于 2。Lean 已单独核验该同余，并验证整数多项式升到有理数域后恰等于原题中的多项式。[同余证明](PrimePowerCentralBinom.lean) · [系数与原题](AperyCoeff.lean)
@@ -44,3 +54,9 @@ Python 对 $1≤n≤128$ 检查了中间系数的奇偶性，以及首项系数�
 'AperyFamilies.aperyPoly_irreducible_twoPow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AperyFamilies.infinitely_many_irreducible_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+本次公开版本的全库核验结果为 `Audit passed: lake build; 15 source claims; 5178 axiom reports; 292 Lean files scanned; 5149 module-owned theorem constants inventoried.`。[完整公理输出](../../state/audits/2026-11-29-flagship-round1.txt)
+
+### 第二轮 T1 计算证书
+
+在 2≤n≤80 中剔除此前研究的指标族及单独处理的 n=14，得到 27 个候选。对于 n=24，倒数多项式代入 X−2 后模 23 等于 X²⁴，常数项为 −216074917300069492964，模 23² 余 115。n=15 则有模 37 的 Rabin 证书。完整输出列出余式、两个最大公因式和额外枚举的平移范围。这些计算已用 Python 复算；本段两个指标的 Lean 证书仍待核验。[复算程序](small_prime_witness_search.py) · [确定性输出](small-prime-witnesses.txt)

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Locked, deterministic coordinator for the research attempt portfolio.
 
-PORTFOLIO.json is the only authoritative state. QUEUE.json is a rebuildable
-view of that state and its last persisted scout snapshot.
+PORTFOLIO.json and its referenced history archives hold the authoritative state.
+QUEUE.json can be rebuilt from the current portfolio and its pinned scout catalog.
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ VERSION = 1
 TIERS = {"T1", "T2", "T3", "T4"}
 HARD_TIERS = {"T3", "T4"}
 ACTIVE_ACTUAL = {"assigned", "working", "blocked"}
-DECISIONS = {"open", "pending_audit", "solved", "disproved", "archived"}
+DECISIONS = {"open", "pending_audit", "pending_review", "statement_bug", "solved", "disproved", "archived"}
 
 
 def _load_draw_rules() -> Any:
@@ -43,6 +43,19 @@ def _load_draw_rules() -> Any:
 
 
 DRAW_RULES = _load_draw_rules()
+
+
+def _load_state_shard_adapter() -> Any:
+    adapter_path = Path(__file__).with_name("state_shards.py")
+    module_spec = importlib.util.spec_from_file_location("coordinator_state_shards", adapter_path)
+    if module_spec is None or module_spec.loader is None:
+        raise RuntimeError(f"Cannot load state shard adapter: {adapter_path}")
+    module = importlib.util.module_from_spec(module_spec)
+    module_spec.loader.exec_module(module)
+    return module
+
+
+STATE_SHARDS = _load_state_shard_adapter()
 
 
 class CoordinatorError(Exception):
@@ -119,6 +132,7 @@ def load_state(path: Path) -> dict[str, Any]:
         raise CoordinatorError(f"Portfolio not found: {path}; run init first") from exc
     except json.JSONDecodeError as exc:
         raise CoordinatorError(f"Invalid portfolio JSON at {path}: {exc}") from exc
+    data = STATE_SHARDS.hydrate_portfolio(data, path)
     validate_state(data)
     return data
 
@@ -147,6 +161,17 @@ def validate_state(data: Any) -> None:
             raise CoordinatorError(f"Attempt {key!r} has invalid decision status")
         if not isinstance(record.get("routes", []), list) or not isinstance(record.get("rounds", []), list):
             raise CoordinatorError(f"Attempt {key!r} routes and rounds must be lists")
+
+    seat = data.get("flagship_seat")
+    if seat is not None:
+        flag = data["attempts"].get("FibonacciPrimes", {})
+        if not isinstance(seat, dict) or not isinstance(seat.get("owner"), str) or not seat["owner"].strip():
+            raise CoordinatorError("The reserved flagship seat requires a named owner")
+        if _hard_cap(data["parallelism"]) < 1 or not flag:
+            raise CoordinatorError("The reserved flagship seat requires a registered card and hard-seat capacity")
+        if flag["status"] == "open" and (flag["tier"] != "T4" or flag.get("owner") != seat["owner"]
+                                          or flag.get("actual_status") not in ACTIVE_ACTUAL):
+            raise CoordinatorError("The open FibonacciPrimes flagship must retain its dedicated T4 worker")
 
 
 def queue_path_for(state_path: Path, requested: str | None) -> Path:
@@ -205,7 +230,7 @@ def _queue_snapshot(state: dict[str, Any]) -> dict[str, Any]:
 
 def _commit(state_path: Path, queue_path: Path, state: dict[str, Any]) -> None:
     validate_state(state)
-    atomic_json(state_path, state)
+    STATE_SHARDS.write_portfolio(state_path, state, atomic_json)
     atomic_json(queue_path, _queue_snapshot(state))
 
 
@@ -305,7 +330,7 @@ AUDIT_RECEIPT_FIELDS = (
     "source_name", "source_path", "source_anchor_sha256", "source_dependency_sha256",
     "target_file", "target_name", "target_module", "relation", "manifest_path",
     "manifest_sha256", "audited_tree", "audit_inputs_sha256", "generated_probe_sha256",
-    "kernel_replays", "lake_build_exit", "axiom_audit",
+    "kernel_replays", "lake_build_exit", "axiom_audit", "declaration_inventory",
 )
 
 
@@ -314,14 +339,21 @@ def _read_receipt(path: Path) -> dict[str, Any]:
         receipt = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise CoordinatorError(f"Cannot read audit receipt {path}: {exc}") from exc
+    return validate_kernel_receipt(receipt)
+
+
+def validate_kernel_receipt(receipt: Any) -> dict[str, Any]:
     if not isinstance(receipt, dict):
         raise CoordinatorError("Audit receipt must be a JSON object")
-    missing = [key for key in AUDIT_RECEIPT_FIELDS if key not in receipt]
+    legacy_fields = tuple(key for key in AUDIT_RECEIPT_FIELDS if key != "declaration_inventory")
+    version = receipt.get("receipt_version")
+    required_fields = legacy_fields if version == 1 else AUDIT_RECEIPT_FIELDS
+    missing = [key for key in required_fields if key not in receipt]
     if missing:
         raise CoordinatorError(f"Audit receipt is missing fields: {', '.join(missing)}")
     if receipt["status"] != "audit_passed" or receipt["lake_build_exit"] != 0:
         raise CoordinatorError("Audit receipt does not record a successful full audit")
-    if receipt["receipt_version"] != 1:
+    if version not in {1, 2}:
         raise CoordinatorError("Unsupported audit receipt version")
     if not isinstance(receipt["axiom_audit"], dict) or receipt["axiom_audit"].get("status") != "passed":
         raise CoordinatorError("Audit receipt has no successful axiom audit")
@@ -394,8 +426,79 @@ def _read_receipt(path: Path) -> dict[str, Any]:
         raise CoordinatorError("Audit receipt axiom audit must list the reported declarations")
     if not isinstance(receipt["axiom_audit"].get("report_count"), int):
         raise CoordinatorError("Audit receipt axiom report_count must be an integer")
-    if receipt["target_name"] not in receipt["axiom_audit"]["reported_names"]:
+    reported_names = receipt["axiom_audit"]["reported_names"]
+    if (not all(isinstance(name, str) for name in reported_names)
+            or len(reported_names) != len(set(reported_names))
+            or receipt["axiom_audit"]["report_count"] != len(reported_names)):
+        raise CoordinatorError("Audit receipt axiom report list has duplicates or inconsistent count")
+    if receipt["target_name"] not in reported_names:
         raise CoordinatorError("Audit receipt target is absent from the reported theorem/lemma set")
+    if version == 2:
+        inventory = receipt["declaration_inventory"]
+        if not isinstance(inventory, dict):
+            raise CoordinatorError("Audit receipt declaration_inventory must be an object")
+        modules = inventory.get("modules")
+        names = inventory.get("kernel_names")
+        count = inventory.get("theorem_count")
+        occurrences = inventory.get("occurrences")
+        occurrence_count = inventory.get("occurrence_count")
+        if (not isinstance(modules, list) or not isinstance(names, list)
+                or not isinstance(occurrences, list)
+                or type(count) is not int or type(occurrence_count) is not int
+                or not all(isinstance(name, str) for name in names)
+                or count != len(names) or occurrence_count != len(occurrences)):
+            raise CoordinatorError("Audit receipt theorem inventory has malformed names or counts")
+        name_set = set(names)
+        if names != sorted(name_set):
+            raise CoordinatorError("Audit receipt kernel_names must be sorted and unique")
+        if any(not isinstance(row, dict) for row in modules):
+            raise CoordinatorError("Audit receipt theorem inventory has malformed module rows")
+        if any(not isinstance(row.get("module"), str) or not row["module"]
+               or type(row.get("module_index")) is not int
+               or type(row.get("theorem_count")) is not int or row["theorem_count"] < 0
+               for row in modules):
+            raise CoordinatorError("Audit receipt theorem inventory has malformed module fields")
+        module_names = [row["module"] for row in modules]
+        module_indices = [row["module_index"] for row in modules]
+        if len(module_names) != len(set(module_names)) or len(module_indices) != len(set(module_indices)):
+            raise CoordinatorError("Audit receipt theorem inventory repeats a module or module index")
+        module_index_by_name = {row["module"]: row["module_index"] for row in modules}
+        occurrence_keys: set[tuple[str, int, str]] = set()
+        occurrence_counts: dict[str, int] = {}
+        projected_names: set[str] = set()
+        for row in occurrences:
+            if not isinstance(row, dict):
+                raise CoordinatorError("Audit receipt theorem occurrence is malformed")
+            module = row.get("module")
+            index = row.get("module_index")
+            name = row.get("kernel_name")
+            is_private = row.get("is_private")
+            alias = row.get("private_alias")
+            if (not isinstance(module, str) or type(index) is not int or not isinstance(name, str)
+                    or type(is_private) is not bool
+                    or module not in module_index_by_name or index != module_index_by_name[module]):
+                raise CoordinatorError("Audit receipt theorem occurrence has invalid ownership fields")
+            if (is_private and not isinstance(alias, str)) or (not is_private and alias is not None):
+                raise CoordinatorError("Audit receipt theorem occurrence has an inconsistent private alias")
+            occurrence_key = (module, index, name)
+            if occurrence_key in occurrence_keys:
+                raise CoordinatorError("Audit receipt theorem inventory repeats an occurrence")
+            occurrence_keys.add(occurrence_key)
+            projected_names.add(name)
+            occurrence_counts[module] = occurrence_counts.get(module, 0) + 1
+        reported_name_set = set(reported_names)
+        if projected_names != name_set:
+            raise CoordinatorError("Audit receipt kernel_names do not equal the occurrence-name projection")
+        if sum(row["theorem_count"] for row in modules) != occurrence_count:
+            raise CoordinatorError("Audit receipt per-module counts do not sum to occurrence_count")
+        if any(occurrence_counts.get(row["module"], 0) != row["theorem_count"] for row in modules):
+            raise CoordinatorError("Audit receipt per-module occurrence list differs from its count")
+        if not name_set.issubset(reported_name_set):
+            raise CoordinatorError("Audit receipt axiom reports omit module-owned theorem constants")
+        payload = {key: value for key, value in inventory.items() if key != "sha256"}
+        canonical = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        if inventory.get("sha256") != hashlib.sha256(canonical.encode("utf-8")).hexdigest():
+            raise CoordinatorError("Audit receipt theorem inventory hash does not match its contents")
     for key in ("claim_id", "upstream_revision", "source_name", "source_path", "target_file",
                 "target_name", "target_module", "manifest_path"):
         if not isinstance(receipt[key], str) or not receipt[key].strip():
@@ -554,7 +657,9 @@ def _rebalance_and_assign(state: dict[str, Any], workers: list[str] | None, roun
     active_hard = [a for a in attempts.values()
                  if a.get("owner") and a.get("actual_status") in ACTIVE_ACTUAL
                  and a.get("status") == "open" and a.get("tier") in HARD_TIERS]
-    active_hard.sort(key=lambda a: (-_score(a), _seed_key(state["seed"], round_no, a["id"]), a["id"]))
+    active_hard.sort(key=lambda a: (
+        0 if state.get("flagship_seat") and a["id"] == "FibonacciPrimes" else 1,
+        -_score(a), _seed_key(state["seed"], round_no, a["id"]), a["id"]))
     for record in active_hard[hard_cap:]:
         old_owner = record["owner"]
         record["owner"] = None
@@ -1082,11 +1187,13 @@ class Coordinator:
             if hashlib.sha256(manifest_path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() != fresh["manifest_sha256"]:
                 raise CoordinatorError("Audit manifest changed after the full audit; rerun acceptance")
             round_no = _begin_round(state, "Successful live audit accepted")
-            current["status"] = expected_outcome
-            current["validation_status"] = expected_outcome.capitalize()
+            current["status"] = "pending_review"
+            current["validation_status"] = "Under-Review"
+            current["review_status"] = "pending"
+            current["kernel_outcome"] = expected_outcome
             current["audit_status"] = "accepted"
-            current["next_action"] = "已归档，保留内核审计收据。"
-            current["audit_receipt"] = {key: fresh[key] for key in AUDIT_RECEIPT_FIELDS}
+            current["next_action"] = "交由独立审稿人核查题意、非退化性、在先结果与内核复现。"
+            current["audit_receipt"] = {key: fresh[key] for key in AUDIT_RECEIPT_FIELDS if key in fresh}
             current["audit_accepted_round"] = round_no
             _append_attempt_event(current, round_no, f"Audit accepted: {expected_outcome}",
                                   details={"claim_id": audited_claim_id,
@@ -1098,6 +1205,129 @@ class Coordinator:
                                            "relation": fresh["relation"]})
             _commit(self.state_path, self.queue_path, state)
             return current
+
+    def apply_review(self, attempt_id: str, root: str | Path | None = None) -> dict[str, Any]:
+        """Apply a completed independent referee result after revalidating all live bindings."""
+        root_path = Path(root).resolve() if root is not None else self.state_path.resolve().parents[1]
+        with state_lock(self.state_path):
+            initial = load_state(self.state_path)
+            record = initial["attempts"].get(attempt_id)
+            if record is None:
+                raise CoordinatorError(f"Unknown attempt: {attempt_id}")
+            if record.get("status") not in {"pending_review", "statement_bug", "solved", "disproved"}:
+                raise CoordinatorError("Only an audited pending review or previously reviewed claim can be reviewed")
+            expected = {"status": record.get("status"), "rounds": list(record.get("rounds", [])),
+                        "kernel_outcome": record.get("kernel_outcome"),
+                        "audit_receipt": record.get("audit_receipt"),
+                        "last_review": record.get("referee_review")}
+            upstream_revision = initial["upstream_revision"]
+        try:
+            gate = importlib.import_module("referee_gate")
+            verdict = gate.validate_review(root_path, attempt_id, portfolio_record=record, for_application=True)
+        except (ImportError, AttributeError, OSError, ValueError, KeyError, TypeError) as exc:
+            raise CoordinatorError(f"Independent referee validation failed: {exc}") from exc
+        if verdict.get("decision") not in {"approved", "Statement-Bug", "Blocked", "Under-Review"}:
+            raise CoordinatorError("Unknown independent referee decision")
+        if expected["last_review"] and expected["last_review"].get("review_sha256") == verdict.get("review_sha256"):
+            raise CoordinatorError("This exact referee report was already applied")
+
+        with state_lock(self.state_path):
+            state = load_state(self.state_path)
+            current = state["attempts"].get(attempt_id)
+            if current is None or state["upstream_revision"] != upstream_revision:
+                raise CoordinatorError("Portfolio or upstream pin changed while the referee report was validated")
+            current_snapshot = {"status": current.get("status"), "rounds": list(current.get("rounds", [])),
+                                "kernel_outcome": current.get("kernel_outcome"),
+                                "audit_receipt": current.get("audit_receipt"),
+                                "last_review": current.get("referee_review")}
+            if current_snapshot != expected:
+                raise CoordinatorError("Attempt changed while the referee report was validated; retry")
+            round_no = _begin_round(state, f"Independent referee decision: {verdict['decision']}")
+            # The native v2 receipt supersedes any migrated legacy receipt only
+            # after the independent gate binds the same claim, target, polarity,
+            # source pin and live material. state_shards preserves the old receipt.
+            current["audit_receipt"] = verdict["receipt"]
+            current["referee_kernel_receipt"] = {
+                "path": f"state/referee-kernel/{attempt_id}.json",
+                "receipt_sha256": verdict["receipt_sha256"],
+                "material_identity_sha256": verdict["material_identity_sha256"],
+            }
+            if verdict["decision"] == "approved":
+                current["status"] = verdict["outcome"]
+                current["validation_status"] = "Solved" if verdict["outcome"] == "solved" else "Disproved"
+                current["review_status"] = "accepted"
+                current["originality_grade"] = verdict["grade"]
+                current["next_action"] = "独立复审和内核收据均通过；保留审稿档案及可复核证据。"
+            elif verdict["decision"] == "Statement-Bug":
+                current["status"] = "statement_bug"
+                current["validation_status"] = "Statement-Bug"
+                current["review_status"] = "statement_bug"
+                current["originality_grade"] = "Statement-Bug"
+                current["next_action"] = "修正题意或形式化差异后，重新提交独立复审。"
+            elif verdict["decision"] == "Blocked":
+                current["status"] = "pending_review"
+                current["validation_status"] = "Blocked"
+                current["review_status"] = "blocked"
+                current["originality_grade"] = verdict["grade"]
+                current["next_action"] = "处理审稿中记录的阻塞项，再提交新的独立复审报告。"
+            else:
+                current["status"] = "pending_review"
+                current["validation_status"] = "Under-Review"
+                current["review_status"] = "pending"
+                current["originality_grade"] = verdict["grade"]
+                current["next_action"] = "补齐待审证据后，提交新的独立复审报告。"
+            current["referee_review"] = {"review_sha256": verdict["review_sha256"],
+                                         "receipt_sha256": verdict["receipt_sha256"],
+                                         "reviewer_id": verdict["reviewer_id"],
+                                         "dispatch_id": verdict["dispatch_id"],
+                                         "grade": verdict["grade"], "decision": verdict["decision"],
+                                         "outcome": verdict["outcome"], "applied_round": round_no}
+            _append_attempt_event(current, round_no, f"Independent referee applied: {verdict['decision']}",
+                                  details={"review_sha256": verdict["review_sha256"],
+                                           "receipt_sha256": verdict["receipt_sha256"],
+                                           "reviewer_id": verdict["reviewer_id"],
+                                           "dispatch_id": verdict["dispatch_id"],
+                                           "grade": verdict["grade"], "outcome": verdict["outcome"]})
+            _commit(self.state_path, self.queue_path, state)
+            return {key: current.get(key) for key in (
+                "id", "status", "validation_status", "review_status", "originality_grade",
+                "referee_review", "next_action")}
+
+    def migrate_storage(self) -> dict[str, Any]:
+        """Convert a legacy snapshot without recording a research or scheduling event."""
+        with state_lock(self.state_path):
+            logical = load_state(self.state_path)
+            before = self.state_path.stat().st_size
+            logical_hash = hashlib.sha256(STATE_SHARDS.canonical_bytes(logical)).hexdigest()
+            existing = json.loads(self.state_path.read_text(encoding="utf-8"))
+            if "_state_shards" not in existing:
+                compact = STATE_SHARDS.shard_portfolio(logical, self.state_path)
+                if STATE_SHARDS.hydrate_portfolio(compact, self.state_path) != logical:
+                    raise CoordinatorError("The staged archive did not preserve the full portfolio")
+                atomic_json(self.state_path, compact)
+            if load_state(self.state_path) != logical:
+                raise CoordinatorError("The installed portfolio did not pass the round-trip check")
+            atomic_json(self.queue_path, _queue_snapshot(logical))
+            return {"round": logical["round"], "attempts": len(logical["attempts"]),
+                    "events": len(logical["events"]), "scout_entries": len(logical["scout_snapshot"]),
+                    "receipts": sum("audit_receipt" in record for record in logical["attempts"].values()),
+                    "logical_sha256": logical_hash, "bytes_before": before,
+                    "bytes_after": self.state_path.stat().st_size, "exact_roundtrip": True}
+
+    def reserve_flagship(self, owner: str) -> dict[str, Any]:
+        """Reserve one existing hard seat for the active FibonacciPrimes worker."""
+        with state_lock(self.state_path):
+            state = load_state(self.state_path)
+            record = state["attempts"].get("FibonacciPrimes")
+            if (not record or record.get("status") != "open" or record.get("tier") != "T4"
+                    or record.get("actual_status") not in ACTIVE_ACTUAL or record.get("owner") != owner):
+                raise CoordinatorError("Bind the real flagship worker before reserving its seat")
+            seat = {"id": "FibonacciPrimes", "owner": owner, "rounds": "state/RESEARCH_ROUNDS.json"}
+            if state.get("flagship_seat") != seat:
+                state["flagship_seat"] = seat
+                _begin_round(state, "Dedicated FibonacciPrimes research seat reserved")
+                _commit(self.state_path, self.queue_path, state)
+            return seat
 
     def promote(self, attempt_id: str, tier: str, reason: str, workers: list[str] | None = None) -> dict[str, Any]:
         tier = tier.upper()
@@ -1212,6 +1442,11 @@ def build_parser() -> argparse.ArgumentParser:
     accept.add_argument("--manifest", required=True, help="claim manifest used for the audit")
     accept.add_argument("--claim-id", help="audit claim ID (defaults to the receipt claim_id)")
 
+    review = sub.add_parser("apply-review", help="verify and apply one independently dispatched review")
+    _add_store_args(review)
+    review.add_argument("id", help="portfolio attempt ID")
+    review.add_argument("--root", type=Path, help="project root (default: parent of the state directory)")
+
     promote = sub.add_parser("promote", help="change tier and rebalance under the T3/T4 hard cap")
     _add_store_args(promote)
     promote.add_argument("id")
@@ -1221,6 +1456,19 @@ def build_parser() -> argparse.ArgumentParser:
 
     show = sub.add_parser("show", help="print authoritative portfolio")
     _add_store_args(show)
+
+    reserve = sub.add_parser("reserve-flagship", help="retain the assigned flagship T4 worker across scheduling updates")
+    _add_store_args(reserve)
+    reserve.add_argument("--owner", required=True)
+
+    migrate = sub.add_parser("migrate-storage", help="archive and verify the current portfolio without advancing a round")
+    _add_store_args(migrate)
+
+    history = sub.add_parser("history", help="read recent or archived scheduling events")
+    _add_store_args(history)
+    history.add_argument("--attempt", help="limit history to one attempt ID")
+    history.add_argument("--after", type=int, default=-1, help="first excluded event number")
+    history.add_argument("--limit", type=int, default=10, help="maximum number of latest matching events")
 
     rebuild = sub.add_parser("rebuild-queue", help="recreate QUEUE.json from current portfolio")
     _add_store_args(rebuild)
@@ -1252,10 +1500,27 @@ def _run(args: argparse.Namespace) -> Any:
                             args.evidence, args.next_action)
     if args.command == "accept-audit":
         return coord.accept_audit(args.id, args.receipt, args.root, args.upstream, args.manifest, args.claim_id)
+    if args.command == "apply-review":
+        return coord.apply_review(args.id, args.root)
     if args.command == "promote":
         return coord.promote(args.id, args.tier, args.reason, args.workers)
     if args.command == "show":
         return coord.show()
+    if args.command == "reserve-flagship":
+        return coord.reserve_flagship(args.owner)
+    if args.command == "migrate-storage":
+        return coord.migrate_storage()
+    if args.command == "history":
+        if args.limit < 1:
+            raise CoordinatorError("--limit must be positive")
+        state = coord.show()
+        if args.attempt is None:
+            rows = state["events"]
+        else:
+            if args.attempt not in state["attempts"]:
+                raise CoordinatorError(f"Unknown attempt: {args.attempt}")
+            rows = state["attempts"][args.attempt]["rounds"]
+        return [row for row in rows if row["round"] > args.after][-args.limit:]
     if args.command == "rebuild-queue":
         return coord.rebuild_queue()
     raise CoordinatorError(f"Unknown command: {args.command}")

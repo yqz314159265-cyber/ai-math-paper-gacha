@@ -404,6 +404,41 @@
         "relation": "negation",
         "classification": "disproved"
       }
+    },
+    {
+      "id": "OeisA242174.conjecture_2",
+      "classification": "pending",
+      "source": {
+        "name": "OeisA242174.conjecture_2",
+        "path": "FormalConjectures/OEIS/242174.lean",
+        "begin": "theorem conjecture_2 (r : ℕ) (hr : 2 < r) :\n    ",
+        "statement": "∃ N : ℕ, ∀ n : ℕ, N ≤ n → primitivePrimeDivisorFranel r n ≠ 1",
+        "probe_binders": "(r : ℕ) (hr : 2 < r)",
+        "dependencies": [
+          {
+            "name": "OeisA242174.franel",
+            "text": "def franel (r n : ℕ) : ℕ :=\n  ∑ k ∈ range (n + 1), n.choose k ^ r",
+            "path": "FormalConjectures/OEIS/242174.lean",
+            "target_file": "attempts/c8e810438bfaa593c8a1/FranelSource.lean",
+            "target_name": "OeisA242174.franel"
+          },
+          {
+            "name": "OeisA242174.primitivePrimeDivisorFranel",
+            "text": "def primitivePrimeDivisorFranel (r n : ℕ) : ℕ :=\n  let b := franel r\n  ((b n).primeFactorsList.filter fun p =>\n    (List.range' 1 (n - 1)).all fun k => !(p ∣ b k)).head?.getD 1",
+            "path": "FormalConjectures/OEIS/242174.lean",
+            "target_file": "attempts/c8e810438bfaa593c8a1/FranelSource.lean",
+            "target_name": "OeisA242174.primitivePrimeDivisorFranel"
+          }
+        ],
+        "context": "open Finset\n"
+      },
+      "target": {
+        "file": "attempts/c8e810438bfaa593c8a1/FranelSource.lean",
+        "module": "FranelSource",
+        "name": "OeisA242174.EventualPrimitive",
+        "relation": "lock",
+        "classification": "pending"
+      }
     }
   ],
   "audit_files": []

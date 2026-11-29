@@ -1,0 +1,202 @@
+{
+  "agent_run_id": "call_8f3f6c1a6013457089f73061129ba228",
+  "attempt_id": "39209ab27a2020066ae2",
+  "checks": {
+    "anti_vacuity": {
+      "reason": "At N=6, (120,49) is admissible, has four squares and attains true Qmax(6)=4 by the paper. Lean’s refutation derives Qmax≤4 conditionally from assumed uniqueness using the 24,a bound, then Qmax≥4 from the witness, before deriving 120=24.",
+      "status": "pass"
+    },
+    "formalization_fidelity": {
+      "reason": "The theorem asserts literal q=24 for every N≥6. The source has uniqueness only up to equivalence at record-increase lengths in its proved range, and proposes the super-strong version only for N=GP_k+1≥8; these restrictions are absent.",
+      "status": "fail"
+    },
+    "kernel_reproducibility": {
+      "reason": "Production referee_kernel.py verify accepted the archived v2 receipt and raw transcript: exit-0 whole-project build, exact claim/source/negation polarity, candidate material identity match, target axiom list [propext, Classical.choice, Quot.sound], and no sorryAx or custom axiom. The transcript records 15 source locks, 5,178 axiom reports, 292 Lean files, and 5,149 module-owned theorem constants. No Lean runner was invoked by this referee.",
+      "status": "pass"
+    },
+    "prior_art": {
+      "reason": "The primary 2014 paper establishes the qualified scope and N=6 maximum; public issue #4568 already records this exact literal counterexample.",
+      "status": "pass"
+    }
+  },
+  "claim": {
+    "id": "RudinsConjecture.rudins_conjecture_unique",
+    "pinned_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+    "source_name": "RudinsConjecture.rudins_conjecture_unique",
+    "source_path": "FormalConjectures/Wikipedia/RudinsConjecture.lean",
+    "source_sha256": "08b044e68fcfa73d98b311fd2d4dbc8a48d51bd2fb582c421aca1b915fd5c19b",
+    "statement": "q = 24"
+  },
+  "claim_id": "RudinsConjecture.rudins_conjecture_unique",
+  "contributor_ids": [
+    "/root",
+    "sprint-next"
+  ],
+  "dispatch_id": "call_8f3f6c1a6013457089f73061129ba228/39209ab27a2020066ae2",
+  "dispatched_utc": "2026-11-29T11:27:11.953Z",
+  "grade": "Statement-Bug",
+  "material": {
+    "build_inputs": [
+      {
+        "path": "attempts/39209ab27a2020066ae2/RudinLiteralRefutation.lean",
+        "sha256": "8add79e15ceba22d772845b9b396bdb62f9b8bc43cf7ba1ee84f83c1c639ac7c"
+      },
+      {
+        "path": "engine/claims.json#RudinsConjecture.rudins_conjecture_unique",
+        "sha256": "3746450cb04452c26360e68969841d2053a669e920db46ce08365730d760918b"
+      },
+      {
+        "path": "lake-manifest.json",
+        "sha256": "c5ebd4ff179b6870b470ec8b2f4838320eecd4a218ef79bbf39294d05239d24a"
+      },
+      {
+        "path": "lakefile.toml#build-config",
+        "sha256": "ff8e061551f6f797bbe5fa38fe445297dfac0a03b89759c8edfe2b1a61ba439a"
+      },
+      {
+        "path": "lean-toolchain",
+        "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      }
+    ],
+    "candidate_lean": [
+      {
+        "path": "attempts/39209ab27a2020066ae2/RudinLiteralRefutation.lean",
+        "sha256": "8add79e15ceba22d772845b9b396bdb62f9b8bc43cf7ba1ee84f83c1c639ac7c"
+      }
+    ],
+    "evidence": [
+      {
+        "path": "attempts/39209ab27a2020066ae2/STATEMENT_BUG.md",
+        "sha256": "ec4a6208c9bdbabea1fe57167a9e0770b8da8f9bd5f0e8d698039ef083e6a392"
+      },
+      {
+        "path": "attempts/39209ab27a2020066ae2/verify.py",
+        "sha256": "015bae18c0dbf838d57b7f1034e17bf30943de376726ec453a80d974773297ee"
+      }
+    ],
+    "identity_sha256": "bd47faa3f89a93865e2c267c6e6e18d0c8f6554eb3a371b118aad57c18278fad"
+  },
+  "narrative_sha256": "987420c6f514adb2eb2cc63e530af4d77c36eac80a8f4b0ef1232a7f7d9380b8",
+  "pinned_source": {
+    "commit": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+    "source_sha256": "08b044e68fcfa73d98b311fd2d4dbc8a48d51bd2fb582c421aca1b915fd5c19b"
+  },
+  "primary_math_statement": {
+    "source_name": "RudinsConjecture.rudins_conjecture_unique",
+    "source_path": "FormalConjectures/Wikipedia/RudinsConjecture.lean",
+    "text": "For every N : ℕ with 6 ≤ N and every q,a : ℕ, if IsNontrivial q a and Q N q a = Qmax N, then q = 24. Q counts square terms among q*n+a for n<N; IsNontrivial requires q≥1, a≥1, gcd(q,a)=1, and (q,a)≠(1,1)."
+  },
+  "prior_art_searches": {
+    "MathOverflow": {
+      "query": "site:mathoverflow.net Rudin conjecture squares arithmetic progression uniqueness 24n+1; MathOverflow Rudin conjecture squares progression 24n+1; site:mathoverflow.net \"Rudin's conjecture\" squares arithmetic progression",
+      "results": [
+        {
+          "date": "asked 2012; opened 2026-11-29",
+          "scope": "General Rudin O(sqrt N) discussion, not evidence for uniqueness at every N≥6.",
+          "title": "Squares in an arithmetic progression",
+          "url": "https://mathoverflow.net/questions/92707/squares-in-an-arithmetic-progression"
+        },
+        {
+          "date": "asked 2020; opened 2026-11-29",
+          "scope": "Related discussion points to González-Jiménez–Xarles; no all-N uniqueness result.",
+          "title": "Number of perfect squares in AP of length n",
+          "url": "https://mathoverflow.net/questions/361783/the-number-of-perfect-squares-which-can-occur-in-an-arithmetic-progression-of-le/361786"
+        }
+      ],
+      "status": "searched"
+    },
+    "OEIS": {
+      "query": "site:oeis.org \"Rudin's conjecture\" \"24n+1\"; site:oeis.org \"squares in arithmetic progression\" González-Jiménez Xarles",
+      "results": [
+        {
+          "date": "opened 2026-11-29",
+          "scope": "Related maximum-count sequence; cites González-Jiménez–Xarles.",
+          "title": "OEIS A221671: Maximum number of squares in a non-constant arithmetic progression",
+          "url": "https://oeis.org/A221671"
+        },
+        {
+          "date": "opened 2026-11-29",
+          "scope": "Related record-increase lengths, not itself the primary uniqueness statement.",
+          "title": "OEIS A221672: Length of shortest non-constant AP containing n squares",
+          "url": "https://oeis.org/A221672/internal"
+        }
+      ],
+      "status": "searched"
+    },
+    "arXiv": {
+      "query": "González-Jiménez Xarles On a conjecture of Rudin squares arithmetic progressions 2014 pdf; Rudin conjecture squares arithmetic progressions q a uniqueness N 24n+1 120 49",
+      "results": [
+        {
+          "date": "submitted 2013-01-22; journal version 2014",
+          "scope": "Primary source: strong equality for N≥6; uniqueness only up to equivalence at listed record-increase lengths 8,13,16,23,27,36,41,52 in the proved range; super-strong conjecture only for GP_k+1≥8.",
+          "title": "González-Jiménez and Xarles, On a conjecture of Rudin on squares in Arithmetic Progressions",
+          "url": "https://arxiv.org/abs/1301.5122"
+        }
+      ],
+      "status": "searched"
+    },
+    "tracker": {
+      "query": "opened Formal Conjectures issues #2282, #4568 and PR #4434",
+      "results": [
+        {
+          "date": "opened 2026-11-29; issue opened 2026-02-13",
+          "scope": "Simplified all-N uniqueness summary; explicitly AI-generated and treated only as tracking history.",
+          "title": "Formal Conjectures issue #2282",
+          "url": "https://github.com/google-deepmind/formal-conjectures/issues/2282"
+        },
+        {
+          "date": "merged 2026-07-21",
+          "scope": "Introduced the broad literal uniqueness theorem for every N≥6.",
+          "title": "Formal Conjectures PR #4434",
+          "url": "https://github.com/google-deepmind/formal-conjectures/pull/4434"
+        },
+        {
+          "date": "opened 2026-07-23",
+          "scope": "Records N=6 counterexample and source restrictions; primary paper independently checked.",
+          "title": "Formal Conjectures issue #4568",
+          "url": "https://github.com/google-deepmind/formal-conjectures/issues/4568"
+        }
+      ],
+      "status": "searched"
+    }
+  },
+  "receipt_sha256": "9743e5b3e9b7a3b2ef53e8c4d54f9292a662c1214b9111adb80cbc62fd22d882",
+  "reviewer_id": "/root/referee_fidelity",
+  "schema": "referee-review-v1",
+  "side_condition_tests": [
+    {
+      "condition": "N≥6",
+      "evidence": "Witness uses N=6, meeting the inclusive lower bound.",
+      "result": "checked"
+    },
+    {
+      "condition": "IsNontrivial(120,49)",
+      "evidence": "120≥1, 49≥1, gcd(120,49)=1 and (120,49)≠(1,1).",
+      "result": "checked"
+    },
+    {
+      "condition": "(120,49) attains the actual maximum at N=6",
+      "evidence": "González-Jiménez–Xarles (2014), Theorem 1(S), proves Q(N)=Q(N;24,1) for 6≤N≤52. Q(6;24,1)=4 and direct count gives Q(6;120,49)=4, so Qmax(6)=4. The local Lean refutation itself derives this maximum conditionally from assumed uniqueness; it does not use the paper theorem.",
+      "result": "checked"
+    },
+    {
+      "condition": "square count is nonvacuous",
+      "evidence": "120n+49 for n=0,...,5 is 49,169,289,409,529,649; four are squares (7²,13²,17²,23²), and 409,649 lie strictly between consecutive squares.",
+      "result": "checked"
+    }
+  ],
+  "signed_recommendation": {
+    "attestation": "I, /root/referee_fidelity, attest that this recommendation reflects my independent review of the pinned statement, primary-source comparison, prior-art searches, nonvacuity evidence, exact candidate material, and verified native receipt. I did not run Lean or edit production files.",
+    "rationale": "The literal Lean uniqueness statement is a misformalization of the cited source: it drops equivalence and length restrictions, and has a concrete N=6 counterexample. The v2 receipt verifies the matching formal negation, but that does not turn it into a refutation of the source conjecture.",
+    "recommendation": "Statement-Bug",
+    "reviewer_id": "/root/referee_fidelity"
+  },
+  "statement_bug": {
+    "evidence": [
+      "González-Jiménez–Xarles, arXiv:1301.5122, abstract/introduction/Theorem 1: strong equality for N≥6, uniqueness up to equivalence only at specified record-increase lengths, and super-strong conjecture at GP_k+1≥8.",
+      "Same paper Table 2 (p.63) lists (24,1) and (168,121) at N=6 with four squares.",
+      "Formal Conjectures issue #4568 (opened 2026-07-23) records (6,120,49) as another maximizing admissible pair."
+    ],
+    "source_mismatch": "The locked theorem removes source scope restrictions: it asserts literal q=24 for every N≥6, while source uniqueness is up to equivalence at record-increase lengths and the super-strong conjecture is for GP_k+1≥8. At N=6, (120,49) is another primitive maximizer."
+  }
+}

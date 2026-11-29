@@ -48,3 +48,11 @@ $$(T^2-1)C=(AT^r-B)(AT^r+B).$$
 ```text
 'OEISA086766RepeatClosure.repeatBlock_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## Adversarial Review
+
+正整数 104040 满足排除十的幂的条件。证明对任意正连写次数构造真因子，覆盖定义中的无限量词。OEIS 已记载猜想为假；2026-11-27 的上游记录还明确给出 104040、750760、相同的平方差分解和 Palomar 形式化编号。见证及核心代数方法均已有公开出处。[OEIS](https://oeis.org/A086766) · [带证书和署名的上游记录](https://github.com/google-deepmind/formal-conjectures/pull/8408)
+
+Grade: Known-Formalized
+
+审稿人 `/root/referee_fidelity` 已核对新收据、声明及原始公理输出。四项审查均通过。核对目标为 `OeisA86766Counterexample.conjecture2_universal_false`，与原声明的关系是 `negation`。[完整独立意见](REFEREE.md) · [署名记录](review.json) · [原始内核输出](../../state/audits/2026-11-29-flagship-round1.txt) · [本题收据](../../state/referee-kernel/OeisA86766_conjecture2.json)

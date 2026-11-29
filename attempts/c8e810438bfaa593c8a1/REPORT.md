@@ -11,6 +11,10 @@ theorem conjecture_2 (r : ℕ) (hr : 2 < r) :
     ∃ N : ℕ, ∀ n : ℕ, N ≤ n → primitivePrimeDivisorFranel r n ≠ 1
 ```
 
+## 内核核准的 45 个参数对
+
+对 3≤r≤5、1≤n≤15，原题定义返回 1 当且仅当 (r,n)=(5,4)。其余 44 项各给一个 d>1，它整除当项且与此前各项互素。Lean 由 d 的一个素因子给出所需的新素因子，再核验整张表无遗漏。五阶的任何有效阈值因此至少为 5。[互素证书](FranelCoprimeWitness.lean) · [完整分类](FranelFiniteClassification.lean) · [逐项内核公理输出](../../state/audits/2026-11-29-native-inventory.txt)
+
 ## 计算实验
 
 对 $3≤r≤16$ 和 $1≤n≤500$ 的全部 7,000 对参数，只有 $(5,4)$ 没有新素因子。此时 $f_5(2)=34=2·17$ 而 $f_5(4)=9826=2·17^3$。所以五阶的阈值若存在，至少是 5。这与“充分大”这一量词相容。
@@ -21,4 +25,6 @@ theorem conjecture_2 (r : ℕ) (hr : 2 < r) :
 
 ## 数位路线
 
-广义 Apéry 数的 Lucas 同余在此给出 $f_r(n)≡f_r(n\bmod p)f_r(⌊n/p⌋)\pmod p$。当 $n≥p$ 而 $p$ 整除左边，两个比 $n$ 更小的指标中至少有一个已被 $p$ 整除。指标 0 的值恒为 1，故首次出现的素数必须大于其出现指标。下一步是把数位恒等式接到上游定义里对旧因子的过滤，并给出能由内核快速复查的存在证书。[Krattenthaler 与 Müller 关于广义 Apéry 数的论文](https://doi.org/10.1016/j.jnt.2014.08.016)
+广义 Apéry 数的 Lucas 同余在此给出 $f_r(n)≡f_r(n\bmod p)f_r(⌊n/p⌋)\pmod p$。当 $n≥p$ 而 $p$ 整除左边，两个比 $n$ 更小的指标中至少有一个已被 $p$ 整除。指标 0 的值恒为 1，故首次出现的素数必须大于其出现指标。已用 Lean 编译这一数位同余及其后果：对 r>0，若素数 p 首次出现在指标 n，则 p>n。若 p−1 整除 r 且 r>0，p 就是 fᵣ(p−1) 的新素因子；若 p>2 且 r 对 p−1 的余数是 1，p 永远不整除任何一项。这些条件可构造或排除指定的 p，仍未保证每个充分大的 n 都有新素因子。[数位同余](FranelLucas.lean) · [首次出现](FranelFirstOccurrence.lean) · [指数剩余类](FranelFermat.lean) · [Krattenthaler 与 Müller 关于广义 Apéry 数的论文](https://doi.org/10.1016/j.jnt.2014.08.016)
+
+本次公开版本的全库核验结果为 `Audit passed: lake build; 15 source claims; 5178 axiom reports; 292 Lean files scanned; 5149 module-owned theorem constants inventoried.`。[完整公理输出](../../state/audits/2026-11-29-flagship-round1.txt)

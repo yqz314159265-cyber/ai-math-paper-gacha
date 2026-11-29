@@ -1,0 +1,44 @@
+[
+  {
+    "bits": 1,
+    "vertices": 2,
+    "triangles": 0,
+    "monochromatic_triangles": 0
+  },
+  {
+    "bits": 2,
+    "vertices": 4,
+    "triangles": 4,
+    "monochromatic_triangles": 0
+  },
+  {
+    "bits": 3,
+    "vertices": 8,
+    "triangles": 56,
+    "monochromatic_triangles": 0
+  },
+  {
+    "bits": 4,
+    "vertices": 16,
+    "triangles": 560,
+    "monochromatic_triangles": 0
+  },
+  {
+    "bits": 5,
+    "vertices": 32,
+    "triangles": 4960,
+    "monochromatic_triangles": 0
+  },
+  {
+    "bits": 6,
+    "vertices": 64,
+    "triangles": 41664,
+    "monochromatic_triangles": 0
+  },
+  {
+    "bits": 7,
+    "vertices": 128,
+    "triangles": 341376,
+    "monochromatic_triangles": 0
+  }
+]

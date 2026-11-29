@@ -27,6 +27,21 @@ class CoordinatorFlow(unittest.TestCase):
     def rationale(self, s):
         return f"Substantive mathematical reason for investigating {s} now."
 
+    def test_reserved_flagship_survives_rotation_while_easy_worker_progresses(self):
+        self.c.register("FibonacciPrimes", "T4", "Flagship", "original.lean",
+                        self.rationale("flagship"), "Derive a new congruence and prove it")
+        self.c.bind("FibonacciPrimes", "innovation")
+        self.c.reserve_flagship("innovation")
+        before = self.c.show()["round"]
+        with self.assertRaisesRegex(mod.CoordinatorError, "dedicated T4 worker"):
+            self.c.result("FibonacciPrimes", "routine rotation", actual_status="paused")
+        self.assertEqual(self.c.show()["round"], before)
+        self.c.sync("scan-source", str(self.scout))
+        self.c.claim("cand-t2", self.rationale("independent"), "Verify the second card", "sprint")
+        self.c.result("cand-t2", "Checked a concrete boundary", actual_status="working")
+        self.assertEqual(self.c.show()["attempts"]["FibonacciPrimes"]["owner"], "innovation")
+        self.assertEqual(self.c.show()["attempts"]["cand-t2"]["owner"], "sprint")
+
     def test_snapshot_is_queue_only_then_claimed(self):
         result = self.c.sync("scan-source", str(self.scout))
         st = self.c.show()
@@ -270,8 +285,9 @@ class CoordinatorFlow(unittest.TestCase):
         with patch.object(mod, "_run_live_audit_receipt", side_effect=concurrent_unrelated_update) as live:
             accepted = self.c.accept_audit("oeis-claim", receipt_path, root, self.d, manifest)
         live.assert_called_once()
-        self.assertEqual(accepted["status"], "disproved")
-        self.assertEqual(accepted["validation_status"], "Disproved")
+        self.assertEqual(accepted["status"], "pending_review")
+        self.assertEqual(accepted["kernel_outcome"], "disproved")
+        self.assertEqual(accepted["validation_status"], "Under-Review")
         self.assertEqual(accepted["audit_status"], "accepted")
         self.assertEqual(accepted["audit_receipt"]["audited_tree"], receipt["audited_tree"])
         self.assertIn("parallel-item", self.c.show()["attempts"])

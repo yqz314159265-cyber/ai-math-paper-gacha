@@ -1,0 +1,118 @@
+{
+  "rounds": [
+    {
+      "action": "New necessary or sufficient factor mechanism at prime indices via signed multiplier or a different finite-field certificate. Existing quartic module is part of the opening baseline.",
+      "base_commit": "7d0312714f8f95ae06fe22add22a11f477d246c9",
+      "baseline_path": "state/research/openings/round-0001-opening.json",
+      "baseline_sha256": "8518f08000037f4b93ebedd7527aaa2a8efc8eaf742a866dffe399ec6222485f",
+      "completed_utc": "2026-11-29T11:47:12.846198+00:00",
+      "completion": {
+        "evidence_sha256": "95b45c261af12eb56b872a5338b1f644a3bebb7f7b6daf1e72a61557825cfa44",
+        "nonflagship_progress_cards": 1,
+        "source_sha256": "9c891239ccd87c828f22abeb101a36db7ef2cd29464ecd603b89cb3dd7122817",
+        "theorem": "MathGacha.primeIndexCassiniQuotient"
+      },
+      "flagship": {
+        "attempt_id": "FibonacciPrimes",
+        "owner": "moonshot-parity",
+        "tier": "T4"
+      },
+      "flagship_logs": [
+        {
+          "action": "Cassini 恒等式在 p² 提升素数下标的符号，独立串行 Lean 编译 exit 0。",
+          "actor": "moonshot-parity",
+          "artifact": "attempts/FibonacciPrimes/Gacha/PrimeIndexCassiniQuotient.lean",
+          "artifact_sha256": "9c891239ccd87c828f22abeb101a36db7ef2cd29464ecd603b89cb3dd7122817",
+          "at_utc": "2026-11-29T11:20:13.405785+00:00",
+          "hash_format": "git-lf-sha256",
+          "original_working_bytes_sha256": "a2f3da704e34dec3c0f516ed44901d591d662450257bd3963b185d54d6936767",
+          "status": "progress"
+        }
+      ],
+      "hard_cap": 2,
+      "legacy_event_at_capture": 72,
+      "legacy_event_at_open": 75,
+      "nonflagship_cards": [
+        {
+          "actual_status": "assigned",
+          "id": "35cc391c4f5efc2b5ade",
+          "logs": [],
+          "owner": "sprint-next",
+          "tier": "T2"
+        },
+        {
+          "actual_status": "working",
+          "id": "37a1b9c8c936bbb897e5",
+          "logs": [
+            {
+              "action": "证出全部 p,r 的 Apéry 缩放 Eisenstein 不可约族，并单独编译通过。",
+              "actor": "sprint-prefix",
+              "artifact": "attempts/37a1b9c8c936bbb897e5/AperyScaledFamily.lean",
+              "artifact_sha256": "c74e50533262d0cbac2da5e1c08d52a91502ae9b18122d3c4b6157af8656162d",
+              "at_utc": "2026-11-29T11:20:14.278637+00:00",
+              "hash_format": "git-lf-sha256",
+              "original_working_bytes_sha256": "a4cc72b6bb6edfe213506be0f16df3ecfb55f4575a8d70cf8bd47803d6fa9d69",
+              "status": "progress"
+            }
+          ],
+          "owner": "sprint-prefix",
+          "tier": "T1"
+        },
+        {
+          "actual_status": "working",
+          "id": "8398d9403180c804510f",
+          "logs": [],
+          "owner": "kernel-sprint",
+          "tier": "T4"
+        },
+        {
+          "actual_status": "working",
+          "id": "9c22c8b182b0ad441f84",
+          "logs": [],
+          "owner": "sprint-envelope",
+          "tier": "T2"
+        },
+        {
+          "actual_status": "working",
+          "id": "c8e810438bfaa593c8a1",
+          "logs": [],
+          "owner": "sprint-limits",
+          "tier": "T1"
+        }
+      ],
+      "number": 1,
+      "opened_utc": "2026-11-29T11:19:37.703992+00:00",
+      "opening_input_sha256": "c5a5c6a4814141c888bf8b7c3a3a15be43d7cf148eaa76ad51f88649c5e8b3b9",
+      "parallelism_at_open": 6,
+      "status": "complete",
+      "verification": {
+        "axiom_output": {
+          "path": "state/research/evidence/round-0001/verify-20261129T113333296535+0000-689cd97b/axiom-probe.log",
+          "sha256": "95b45c261af12eb56b872a5338b1f644a3bebb7f7b6daf1e72a61557825cfa44"
+        },
+        "axiom_output_text": "'MathGacha.primeIndexCassiniQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "build_exit_code": 0,
+        "build_log": {
+          "path": "state/research/evidence/round-0001/verify-20261129T113333296535+0000-689cd97b/lake-build.log",
+          "sha256": "dc8f87e895f64392461ffeafb8f408187ed782e71d09ef78dc575dc81b8c17b0"
+        },
+        "module": "Gacha.PrimeIndexCassiniQuotient",
+        "probe_exit_code": 0,
+        "probe_source": {
+          "path": "state/research/evidence/round-0001/verify-20261129T113333296535+0000-689cd97b/axiom-probe-source.txt",
+          "sha256": "f7f5a49ec5a89d21283a5f8549caf7f853834af33c753433218aabd4d5d28b78"
+        },
+        "source": "attempts/FibonacciPrimes/Gacha/PrimeIndexCassiniQuotient.lean",
+        "source_sha256": "9c891239ccd87c828f22abeb101a36db7ef2cd29464ecd603b89cb3dd7122817",
+        "theorem": "MathGacha.primeIndexCassiniQuotient",
+        "verified_utc": "2026-11-29T11:47:10.861756+00:00"
+      }
+    }
+  ],
+  "schema": 1
+}

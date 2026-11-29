@@ -1,0 +1,58 @@
+{
+  "archive_version": 1,
+  "attempt_id": "OEIS-A189409",
+  "material_identity_sha256": "bacc98ffd745e0842f20c6f6f62c13bcbb26463d13df15a1ec064cdc226ebb9e",
+  "receipt": {
+    "audit_inputs_sha256": "sha256:3b5faf107ef0a505d90e73fc075ee42ed49377bb2b6d17c886852369f5096d9e",
+    "audited_tree": "sha256:3b5faf107ef0a505d90e73fc075ee42ed49377bb2b6d17c886852369f5096d9e",
+    "claim_id": "OEIS-A189409.conjecture_1",
+    "classification": "disproved",
+    "generated_probe_sha256": "f1f022b3a924aea6cd969360cf26b0161206b641949b2355f278e6e005b7d2e2",
+    "lake_build_exit": 0,
+    "manifest_path": "engine/claims.json",
+    "manifest_sha256": "52ab7f706314c9ca72df4cd40bf6b16f50a25c3ac8be3fdb66a4fadd280d3322",
+    "receipt_version": 2,
+    "relation": "negation",
+    "source_anchor_sha256": "bcbba1387654641a980ffe6d17cdbc1e9e484ec2d5b716dfc69fcc166d0e4f23",
+    "source_dependency_sha256": {
+      "Nat.kthPrimorial": {
+        "local": "e98572a8b1f0cbc615b5c99e0659265728310d7c5c620885d4065416ffbd5578",
+        "path": "FormalConjecturesForMathlib/Data/Nat/Prime/Nth.lean",
+        "target_file": "attempts/OEIS-A189409/PrimorialSprint.lean",
+        "target_name": "Nat.kthPrimorial",
+        "upstream": "e98572a8b1f0cbc615b5c99e0659265728310d7c5c620885d4065416ffbd5578",
+        "verification": "exact_copy"
+      },
+      "OeisA189409.a": {
+        "local": "32d029bb113765d8fb9be301abe38b2b16c97baa07c128d1a41394b27ae9d51a",
+        "path": "FormalConjectures/OEIS/189409.lean",
+        "target_file": "attempts/OEIS-A189409/PrimorialSprint.lean",
+        "target_name": "OeisA189409.a",
+        "upstream": "32d029bb113765d8fb9be301abe38b2b16c97baa07c128d1a41394b27ae9d51a",
+        "verification": "exact_copy"
+      }
+    },
+    "source_name": "OeisA189409.conjecture_1",
+    "source_path": "FormalConjectures/OEIS/189409.lean",
+    "source_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+    "status": "audit_passed",
+    "target_file": "attempts/OEIS-A189409/PrimorialSprint.lean",
+    "target_module": "PrimorialSprint",
+    "target_name": "OeisA189409.disproved",
+    "upstream_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8"
+  },
+  "receipt_sha256": "f0a01348426ae4217eed39f268f18b5b67d1180dc28744939723a15313084349",
+  "shared": {
+    "axiom_audit": {
+      "sha256": "2340ace2b120c7a2a3f17e25dd2ec37fe919d1a4b72c66a138e4c4fd3cd1e8de"
+    },
+    "declaration_inventory": {
+      "sha256": "fb2bf7cf1ca9f66088aeba82ec27d7ed3bcaeea8bcb1d73bb6ae69aff1223d5e"
+    },
+    "kernel_replays": {
+      "sha256": "aeceff13259bbd1608cd39a3f54681ca6d3f97d57705234f4aa47e458bbb513b"
+    }
+  },
+  "transcript": "state/audits/2026-11-29-flagship-round1.txt",
+  "transcript_sha256": "14e9764b0d099d0ae17438cbd040b8f81f90e4aa3c48c4320445ff7760d81aec"
+}

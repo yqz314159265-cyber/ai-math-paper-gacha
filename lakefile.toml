@@ -1,5 +1,5 @@
 name = "math_gacha"
-defaultTargets = ["Gacha", "CarmichaelSprint", "Erdos1056Sprint", "PrimorialSprint", "WOW133Sprint", "VCDimConvexR3", "N12Check", "OEISA086766Counterexample", "WOW133Paths", "OEISA086766Family", "BeurlingCollision", "LehmerEquivalence", "ProjectiveBlocking", "OEISA086766RepeatClosure", "LineCount", "FiniteColoring", "PierpontExponentObstruction", "PierpontLucasCertificate", "PrimeGapTug", "A331631Permutation", "PierpontFiniteClassification", "PrimeGapExact", "AperyCoeff", "PrimePowerCentralBinom", "PrimeGapFirstScore", "PrimeGapSecondScore", "BadLineCount", "RudinLiteralRefutation", "PrimeSquareExponentPeriod", "AperyUnbounded"]
+defaultTargets = ["Gacha", "CarmichaelSprint", "Erdos1056Sprint", "PrimorialSprint", "WOW133Sprint", "VCDimConvexR3", "N12Check", "OEISA086766Counterexample", "WOW133Paths", "OEISA086766Family", "BeurlingCollision", "LehmerEquivalence", "ProjectiveBlocking", "OEISA086766RepeatClosure", "LineCount", "FiniteColoring", "PierpontExponentObstruction", "PierpontLucasCertificate", "PrimeGapTug", "A331631Permutation", "PierpontFiniteClassification", "PrimeGapExact", "AperyCoeff", "PrimePowerCentralBinom", "PrimeGapFirstScore", "PrimeGapSecondScore", "BadLineCount", "RudinLiteralRefutation", "PrimeSquareExponentPeriod", "AperyUnbounded", "RudinSevenPointwise", "RabinSufficiency", "FranelBoundary", "FranelFiniteClassification", "AperyScaledFamily", "FranelFirstOccurrence", "FranelFermat"]
 
 [leanOptions]
 autoImplicit = false
@@ -169,3 +169,63 @@ srcDir = "attempts/37a1b9c8c936bbb897e5"
 [[lean_lib]]
 name = "AperyUnbounded"
 srcDir = "attempts/37a1b9c8c936bbb897e5"
+
+[[lean_lib]]
+name = "RudinSevenPointwise"
+srcDir = "attempts/39209ab27a2020066ae2"
+
+[[lean_lib]]
+name = "RabinCriterion"
+srcDir = "attempts/37a1b9c8c936bbb897e5"
+
+[[lean_lib]]
+name = "RabinSufficiency"
+srcDir = "attempts/37a1b9c8c936bbb897e5"
+
+[[lean_lib]]
+name = "FranelSource"
+srcDir = "attempts/c8e810438bfaa593c8a1"
+
+[[lean_lib]]
+name = "FranelBoundary"
+srcDir = "attempts/c8e810438bfaa593c8a1"
+
+[[lean_lib]]
+name = "FranelFresh"
+srcDir = "attempts/c8e810438bfaa593c8a1"
+
+[[lean_lib]]
+name = "FranelCoprimeWitness"
+srcDir = "attempts/c8e810438bfaa593c8a1"
+
+[[lean_lib]]
+name = "FranelCoprimeRows"
+srcDir = "attempts/c8e810438bfaa593c8a1"
+
+[[lean_lib]]
+name = "FranelFiniteClassification"
+srcDir = "attempts/c8e810438bfaa593c8a1"
+
+[[lean_lib]]
+name = "AperyScaledCentral"
+srcDir = "attempts/37a1b9c8c936bbb897e5"
+
+[[lean_lib]]
+name = "AperyScaledCoefficients"
+srcDir = "attempts/37a1b9c8c936bbb897e5"
+
+[[lean_lib]]
+name = "AperyScaledFamily"
+srcDir = "attempts/37a1b9c8c936bbb897e5"
+
+[[lean_lib]]
+name = "FranelLucas"
+srcDir = "attempts/c8e810438bfaa593c8a1"
+
+[[lean_lib]]
+name = "FranelFirstOccurrence"
+srcDir = "attempts/c8e810438bfaa593c8a1"
+
+[[lean_lib]]
+name = "FranelFermat"
+srcDir = "attempts/c8e810438bfaa593c8a1"

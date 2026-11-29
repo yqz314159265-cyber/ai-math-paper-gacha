@@ -1,0 +1,224 @@
+{
+  "agent_run_id": "call_3489fb38506c420f89cc7c08be7d0678",
+  "attempt_id": "VCDimConvex_two_two_R3",
+  "checks": {
+    "anti_vacuity": {
+      "reason": "Group-to-additive bridge: target turns the additive VC witness into a 3x3 ShattersGrid; both Fin-indexed coordinates and subset masks are represented explicitly. Rank/degeneracy: cross3_ne_zero_of_shatters derives nonzero normal vectors by excluding planar 2x3 shattering, including zero-coordinate branches. Invertible normalization: cross3_orthog_eq_zero plus nonzero cross-cross vector establishes injectivity of the coordinate map before linear_image is applied. Ordering and zero gaps: exists_perm_sort3 sorts coordinates, while zero/interior cases are eliminated by explicit 2x3 plane contradictions. Sign/scale cases: shear_and_scale_contradiction handles zero coefficients and opposite signs; scale_paraboloid_contradiction reduces remaining positive case to paraboloid_contradiction and convex combinations.",
+      "status": "pass"
+    },
+    "formalization_fidelity": {
+      "reason": "The theorem name and statement match. Saved audit source_anchor_sha256 143ff08319d8510c3d389de6b832539189d7124ddfd0cbd2355940a6564432dd hashes the exact declaration anchor (source begin text plus statement); the ready material source_sha256 7d607f778215d74a7590a89b3e97ad753f82772c25cf441daefebec709bf2aa6 hashes the whole upstream Git blob. They authenticate different documented objects, not a digest mismatch.",
+      "status": "pass"
+    },
+    "kernel_reproducibility": {
+      "reason": "Verified archived native v2 receipt ee1c5f5101b181ab8994feef2f7d8d43d2ba4d8c4dd9a7b47da94f7bd25e4f80: status audit_passed, lake build exit 0, relation same, classification solved, exact claim and pinned revision. Receipt verifier reports 5,178 axioms; transcript audited 292 files and 5,149 owned declarations. Target axioms: propext, Classical.choice, Quot.sound. This referee verified the receipt/transcript and did not run Lean.",
+      "status": "pass"
+    },
+    "prior_art": {
+      "reason": "Known-Formalized. Port of n1ghtr1der365 Lean proof at afc12be8c8e26a0de28483ed12fec85e119f46ba; not an independent re-proof. Prior art is not a veto.",
+      "status": "pass"
+    }
+  },
+  "claim": {
+    "id": "VCDimConvex.hasAddVCNDimAtMost_two_two_of_convex_r3",
+    "pinned_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+    "source_name": "VCDimConvex.hasAddVCNDimAtMost_two_two_of_convex_r3",
+    "source_path": "FormalConjectures/Other/VCDimConvex.lean",
+    "source_sha256": "7d607f778215d74a7590a89b3e97ad753f82772c25cf441daefebec709bf2aa6",
+    "statement": "HasAddVCNDimAtMost C 2 2"
+  },
+  "claim_id": "VCDimConvex.hasAddVCNDimAtMost_two_two_of_convex_r3",
+  "contributor_ids": [
+    "/root",
+    "n1ghtr1der365",
+    "sprint-prefix"
+  ],
+  "dispatch_id": "call_3489fb38506c420f89cc7c08be7d0678/VCDimConvex_two_two_R3",
+  "dispatched_utc": "2026-11-29T11:26:57.107Z",
+  "grade": "Known-Formalized",
+  "material": {
+    "build_inputs": [
+      {
+        "path": "attempts/VCDimConvex_two_two_R3/VCDimConvexR3.lean",
+        "sha256": "eec97a3a25e96db4e91059484f86ef65abed35e14f448da44b94f1ed3a431a81"
+      },
+      {
+        "path": "engine/claims.json#VCDimConvex.hasAddVCNDimAtMost_two_two_of_convex_r3",
+        "sha256": "d5629c84a1f4ea973061302d2ead5284fe26dc8770cef4b2b59d40240b4212db"
+      },
+      {
+        "path": "lake-manifest.json",
+        "sha256": "c5ebd4ff179b6870b470ec8b2f4838320eecd4a218ef79bbf39294d05239d24a"
+      },
+      {
+        "path": "lakefile.toml#build-config",
+        "sha256": "c5294251e765805ad6afd19bfbcd02ef9ce9f08f01f2cfad207f191ad913098a"
+      },
+      {
+        "path": "lean-toolchain",
+        "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      }
+    ],
+    "candidate_lean": [
+      {
+        "path": "attempts/VCDimConvex_two_two_R3/VCDimConvexR3.lean",
+        "sha256": "eec97a3a25e96db4e91059484f86ef65abed35e14f448da44b94f1ed3a431a81"
+      }
+    ],
+    "evidence": [
+      {
+        "path": "attempts/VCDimConvex_two_two_R3/LICENSE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    ],
+    "identity_sha256": "c738fea79af1abcdb85fa76882c4d93c4be73e5acc4222c9c9246ac82f7e0cbc"
+  },
+  "narrative_sha256": "2fef1222c7389f7f41b47cf84d1a6bf11b503c308dcde3f52eef11d617476510",
+  "native_receipt": {
+    "claim_id": "VCDimConvex.hasAddVCNDimAtMost_two_two_of_convex_r3",
+    "classification": "solved",
+    "lake_build_exit": 0,
+    "lean_files": 292,
+    "material_identity_sha256": "c738fea79af1abcdb85fa76882c4d93c4be73e5acc4222c9c9246ac82f7e0cbc",
+    "owned_theorems": 5149,
+    "receipt_sha256": "ee1c5f5101b181ab8994feef2f7d8d43d2ba4d8c4dd9a7b47da94f7bd25e4f80",
+    "receipt_version": 2,
+    "relation": "same",
+    "reports": 5178,
+    "source_anchor_sha256": "143ff08319d8510c3d389de6b832539189d7124ddfd0cbd2355940a6564432dd",
+    "source_name": "VCDimConvex.hasAddVCNDimAtMost_two_two_of_convex_r3",
+    "source_path": "FormalConjectures/Other/VCDimConvex.lean",
+    "source_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+    "status": "audit_passed",
+    "target_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "target_file": "attempts/VCDimConvex_two_two_R3/VCDimConvexR3.lean",
+    "target_name": "VCDimConvex.hasAddVCNDimAtMost_two_two_of_convex_r3",
+    "transcript": "state/audits/2026-11-29-flagship-round1.txt",
+    "transcript_sha256": "14e9764b0d099d0ae17438cbd040b8f81f90e4aa3c48c4320445ff7760d81aec"
+  },
+  "pinned_source": {
+    "commit": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+    "source_sha256": "7d607f778215d74a7590a89b3e97ad753f82772c25cf441daefebec709bf2aa6"
+  },
+  "primary_math_statement": {
+    "exact_target_url": "https://github.com/google-deepmind/formal-conjectures/blob/ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8/FormalConjectures/Other/VCDimConvex.lean",
+    "proof_signatures": [
+      "ShattersGrid.not_shatters_3x3_r3",
+      "shear_and_scale_contradiction",
+      "scale_paraboloid_contradiction",
+      "paraboloid_contradiction",
+      "target theorem translates additive VC witness into a 3x3 shattering grid"
+    ],
+    "public_sources": [
+      {
+        "authors": "C. Terry and J. Wolf",
+        "location": "arXiv:2611.01101v1, Section 2.1, Definition 2.5; the definition is for subsets A of abelian groups, with elements a_i + b_j + c_S realizing iff (i,j) is in S.",
+        "scope_limit": "This supplies an independently published mathematical definition matching the additive shattering notion used by the target. It does not state or prove the convex-subset-of-R^3 upper bound; the bound itself appears as an open problem in the pinned Formal Conjectures source.",
+        "title": "A localized packing lemma for sets of bounded VC_2-dimension",
+        "url": "https://arxiv.org/abs/2611.01101"
+      }
+    ],
+    "source_name": "VCDimConvex.hasAddVCNDimAtMost_two_two_of_convex_r3",
+    "source_path": "FormalConjectures/Other/VCDimConvex.lean",
+    "text": "Every convex subset C of R^3 has additive VC_2 dimension at most 2; equivalently no 3x3 additive grid y_S + x_1(i_1) + x_2(i_2) can realize every subset mask S of [3]x[3]."
+  },
+  "prior_art_searches": {
+    "MathOverflow": {
+      "negative_scope": "Exact-name/phrase search only; no claim of exhaustive absence.",
+      "query": "site:mathoverflow.net additive VC dimension convex sets",
+      "results": [
+        {
+          "finding": "No matching exact theorem found.",
+          "url": "https://mathoverflow.net/search?q=%22hasAddVCNDimAtMost_two_two_of_convex_r3%22"
+        }
+      ],
+      "status": "searched"
+    },
+    "OEIS": {
+      "query": "OEIS search is not applicable to this convex geometry theorem.",
+      "results": [],
+      "status": "not_applicable"
+    },
+    "arXiv": {
+      "negative_scope": "Identifier and phrasing searches only; cannot rule out a source using different terminology.",
+      "query": "site:arxiv.org additive VC dimension convex sets | \"hasAddVCNDimAtMost_two_two_of_convex_r3\" | \"VC_2 dimension\" convex sets R^3",
+      "results": [
+        {
+          "finding": "Terry and Wolf, Section 2.1 Definition 2.5, provides the matching group-subset VC2 shattering definition; it does not assert the convex R3 bound.",
+          "url": "https://arxiv.org/abs/2611.01101"
+        },
+        {
+          "finding": "No result for the exact theorem-name query.",
+          "url": "https://export.arxiv.org/api/query?search_query=all%3AhasAddVCNDimAtMost_two_two_of_convex_r3"
+        }
+      ],
+      "status": "searched"
+    },
+    "tracker": {
+      "query": "VCdimConvex two_two convex R3 source, proof registry, and open-problem tracker",
+      "results": [
+        {
+          "finding": "Lists the two_two theorem as open and without proof; lists related lower-bound and finite-bound formal results. Snapshot is stale relative to the proof repo.",
+          "url": "https://trough.jackmccarthy.org/roadmap/formal-conjectures/other/index.html"
+        },
+        {
+          "finding": "Problem page says no claims/verified submissions at its captured state; it is a tracker, not a mathematical source.",
+          "url": "https://cairn-commons.com/problems/vc-dim-convex"
+        },
+        {
+          "finding": "Merged PR updates metadata while theorem body remains sorry; local report links Palomar record PALOMAR-2026-11-27-000053.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/pull/8446"
+        }
+      ],
+      "status": "searched"
+    }
+  },
+  "receipt_sha256": "ee1c5f5101b181ab8994feef2f7d8d43d2ba4d8c4dd9a7b47da94f7bd25e4f80",
+  "referee_metadata": {
+    "material_review": "Static hostile review of the ready material identity; no Lean process run.",
+    "proof_involvement": "No solving, proof preparation, proof repair, or Lean process involvement.",
+    "review_date": "2026-11-29",
+    "reviewer": "Codex desktop subagent, GPT-6; independent hostile referee"
+  },
+  "review_status": "final",
+  "reviewer_id": "/root/referee_evidence",
+  "schema": "referee-review-v1",
+  "side_condition_tests": [
+    {
+      "condition": "Group-to-additive bridge: target turns the additive VC witness into a 3x3 ShattersGrid; both Fin-indexed coordinates and subset masks are represented explicitly.",
+      "evidence": "Static hostile inspection of the candidate Lean declarations; no Lean process was run by this referee.",
+      "result": "checked"
+    },
+    {
+      "condition": "Rank/degeneracy: cross3_ne_zero_of_shatters derives nonzero normal vectors by excluding planar 2x3 shattering, including zero-coordinate branches.",
+      "evidence": "Static hostile inspection of the candidate Lean declarations; no Lean process was run by this referee.",
+      "result": "checked"
+    },
+    {
+      "condition": "Invertible normalization: cross3_orthog_eq_zero plus nonzero cross-cross vector establishes injectivity of the coordinate map before linear_image is applied.",
+      "evidence": "Static hostile inspection of the candidate Lean declarations; no Lean process was run by this referee.",
+      "result": "checked"
+    },
+    {
+      "condition": "Ordering and zero gaps: exists_perm_sort3 sorts coordinates, while zero/interior cases are eliminated by explicit 2x3 plane contradictions.",
+      "evidence": "Static hostile inspection of the candidate Lean declarations; no Lean process was run by this referee.",
+      "result": "checked"
+    },
+    {
+      "condition": "Sign/scale cases: shear_and_scale_contradiction handles zero coefficients and opposite signs; scale_paraboloid_contradiction reduces remaining positive case to paraboloid_contradiction and convex combinations.",
+      "evidence": "Static hostile inspection of the candidate Lean declarations; no Lean process was run by this referee.",
+      "result": "checked"
+    }
+  ],
+  "signed_recommendation": {
+    "attestation": "I, Codex desktop subagent GPT-6, independently reviewed the exact bound material and verified the canonical native v2 receipt. I did not solve, prepare, repair, or run Lean on this proof. Verdict: approve as Known-Formalized, with no statement-bug veto.",
+    "rationale": "Approve as Known-Formalized: exact statement and side conditions pass, no statement bug found, prior third-party formalization limits novelty but is not a veto, and the archived native v2 receipt verifies the exact pinned claim and material.",
+    "recommendation": "approve",
+    "reviewer_id": "/root/referee_evidence",
+    "signed_at_utc": "2026-11-29T11:55:11Z"
+  }
+}

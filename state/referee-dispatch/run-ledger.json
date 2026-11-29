@@ -1,0 +1,111 @@
+{
+  "reviewer_dispatches": [
+    {
+      "agent_run_id": "call_8f3f6c1a6013457089f73061129ba228",
+      "archive": "state/referee-dispatch/decisions/9576dcbf847a37ec51d3571381a0802a1ee598854f21a60265bbdb3633d4215e.json",
+      "attempt_id": "39209ab27a2020066ae2",
+      "claim_id": "RudinsConjecture.rudins_conjecture_unique",
+      "completed_utc": "2026-11-29T11:55:02.618600+00:00",
+      "contributor_ids": [
+        "/root",
+        "sprint-next"
+      ],
+      "dispatch_id": "call_8f3f6c1a6013457089f73061129ba228/39209ab27a2020066ae2",
+      "dispatched_utc": "2026-11-29T11:27:11.953Z",
+      "independence": "fresh context; no solution authorship; reviewer had read-only production scope",
+      "review_sha256": "9576dcbf847a37ec51d3571381a0802a1ee598854f21a60265bbdb3633d4215e",
+      "reviewer_id": "/root/referee_fidelity",
+      "status": "completed"
+    },
+    {
+      "agent_run_id": "call_3489fb38506c420f89cc7c08be7d0678",
+      "archive": "state/referee-dispatch/decisions/dd7fbee115ef40a99f82019e95d0af497ade80ab425ef117ca5b011bae887af6.json",
+      "attempt_id": "494e9b866bc6c96a405c",
+      "claim_id": "OeisA331631.conjecture",
+      "completed_utc": "2026-11-29T11:57:38.567640+00:00",
+      "contributor_ids": [
+        "/root",
+        "sprint-powers",
+        "wiseguy325"
+      ],
+      "dispatch_id": "call_3489fb38506c420f89cc7c08be7d0678/494e9b866bc6c96a405c",
+      "dispatched_utc": "2026-11-29T11:26:57.107Z",
+      "independence": "fresh context; no solution authorship; reviewer had read-only production scope",
+      "review_sha256": "dd7fbee115ef40a99f82019e95d0af497ade80ab425ef117ca5b011bae887af6",
+      "reviewer_id": "/root/referee_evidence",
+      "status": "completed"
+    },
+    {
+      "agent_run_id": "call_3ec1c4914be244eebc8f88eab4ffb673",
+      "archive": "state/referee-dispatch/decisions/b03f45aac598bf215ad8dddd2c48562d3711ba068401ccc841ff915e42df44bc.json",
+      "attempt_id": "68cf84526905ad777f93",
+      "claim_id": "OeisA92243.conjecture1",
+      "completed_utc": "2026-11-29T11:56:38.751305+00:00",
+      "contributor_ids": [
+        "/root",
+        "sprint-next",
+        "wiseguy325"
+      ],
+      "dispatch_id": "call_3ec1c4914be244eebc8f88eab4ffb673/68cf84526905ad777f93",
+      "dispatched_utc": "2026-11-29T11:27:04.323Z",
+      "independence": "fresh context; no solution authorship; reviewer had read-only production scope",
+      "review_sha256": "b03f45aac598bf215ad8dddd2c48562d3711ba068401ccc841ff915e42df44bc",
+      "reviewer_id": "/root/referee_sequences",
+      "status": "completed"
+    },
+    {
+      "agent_run_id": "call_3ec1c4914be244eebc8f88eab4ffb673",
+      "archive": "state/referee-dispatch/decisions/3cbc2b8fc26b174b7e78869835acd5dac05c4497f73853dcd627c74c876ecde6.json",
+      "attempt_id": "OEIS-A189409",
+      "claim_id": "OEIS-A189409.conjecture_1",
+      "completed_utc": "2026-11-29T11:56:40.311705+00:00",
+      "contributor_ids": [
+        "/root",
+        "coordinator",
+        "l4rp7"
+      ],
+      "dispatch_id": "call_3ec1c4914be244eebc8f88eab4ffb673/OEIS-A189409",
+      "dispatched_utc": "2026-11-29T11:27:04.323Z",
+      "independence": "fresh context; no solution authorship; reviewer had read-only production scope",
+      "review_sha256": "3cbc2b8fc26b174b7e78869835acd5dac05c4497f73853dcd627c74c876ecde6",
+      "reviewer_id": "/root/referee_sequences",
+      "status": "completed"
+    },
+    {
+      "agent_run_id": "call_8f3f6c1a6013457089f73061129ba228",
+      "archive": "state/referee-dispatch/decisions/d5bef6b623412392ba4f8271ededb21ab189bd2907f5f05f755228ffafcc766e.json",
+      "attempt_id": "OeisA86766_conjecture2",
+      "claim_id": "OeisA86766.conjecture2",
+      "completed_utc": "2026-11-29T11:54:59.589304+00:00",
+      "contributor_ids": [
+        "/root",
+        "sprint-prefix"
+      ],
+      "dispatch_id": "call_8f3f6c1a6013457089f73061129ba228/OeisA86766_conjecture2",
+      "dispatched_utc": "2026-11-29T11:27:11.953Z",
+      "independence": "fresh context; no solution authorship; reviewer had read-only production scope",
+      "review_sha256": "d5bef6b623412392ba4f8271ededb21ab189bd2907f5f05f755228ffafcc766e",
+      "reviewer_id": "/root/referee_fidelity",
+      "status": "completed"
+    },
+    {
+      "agent_run_id": "call_3489fb38506c420f89cc7c08be7d0678",
+      "archive": "state/referee-dispatch/decisions/b4998da4225f23d1f21964ffc8e5b12518dd27aad29833fc80f59991b6a3ba2c.json",
+      "attempt_id": "VCDimConvex_two_two_R3",
+      "claim_id": "VCDimConvex.hasAddVCNDimAtMost_two_two_of_convex_r3",
+      "completed_utc": "2026-11-29T11:57:36.769657+00:00",
+      "contributor_ids": [
+        "/root",
+        "n1ghtr1der365",
+        "sprint-prefix"
+      ],
+      "dispatch_id": "call_3489fb38506c420f89cc7c08be7d0678/VCDimConvex_two_two_R3",
+      "dispatched_utc": "2026-11-29T11:26:57.107Z",
+      "independence": "fresh context; no solution authorship; reviewer had read-only production scope",
+      "review_sha256": "b4998da4225f23d1f21964ffc8e5b12518dd27aad29833fc80f59991b6a3ba2c",
+      "reviewer_id": "/root/referee_evidence",
+      "status": "completed"
+    }
+  ],
+  "schema": "referee-dispatch-v1"
+}

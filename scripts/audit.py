@@ -17,9 +17,9 @@ DECLARATION = re.compile(
     r"([A-Za-z_][A-Za-z0-9_']*)\b"
 )
 AXIOM_BLOCK = re.compile(
-    r"(?m)^\s*'([^']+)' depends on axioms:\s*\[(.*?)\]\s*$", re.S
+    r"(?m)^[ \t]*'([^\r\n]+)' depends on axioms:[ \t]*(?:\r?\n[ \t]*)?\[(.*?)\][ \t]*$", re.S
 )
-NO_AXIOMS = re.compile(r"(?m)^\s*'([^']+)' does not depend on any axioms\s*$")
+NO_AXIOMS = re.compile(r"(?m)^[ \t]*'([^\r\n]+)' does not depend on any axioms[ \t]*$")
 FORBIDDEN = {
     "sorry": re.compile(r"\bsorry\b"),
     "placeholder axiom": re.compile(r"\bsorryAx\b"),

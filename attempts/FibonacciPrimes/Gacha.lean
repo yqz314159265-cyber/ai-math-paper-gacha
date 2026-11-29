@@ -1,3 +1,4 @@
+import Gacha.EighthBoundaryQuartic
 import Gacha.Reduction
 import Gacha.Sieve
 import Gacha.Squares
@@ -80,3 +81,5 @@ import Gacha.DynamicActiveCutoff
 import Gacha.FourBoundaryCutoff
 import Gacha.PrimeIndexResidueWeight
 import Gacha.EighthBoundaryPowerTest
+import Gacha.PrimeIndexCassiniQuotient
+import Gacha.MultiplierMod20

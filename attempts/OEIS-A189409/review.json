@@ -1,0 +1,161 @@
+{
+  "agent_run_id": "call_3ec1c4914be244eebc8f88eab4ffb673",
+  "attempt_id": "OEIS-A189409",
+  "checks": {
+    "anti_vacuity": {
+      "reason": "The card uses the explicit nondegenerate witness and satisfies all relevant strict bounds.",
+      "status": "pass"
+    },
+    "formalization_fidelity": {
+      "reason": "Pinned source statement and index translation were checked against the selected card theorem.",
+      "status": "pass"
+    },
+    "kernel_reproducibility": {
+      "reason": "Independent command `python engine/referee_kernel.py --root . verify --attempt OEIS-A189409` returned exit 0: `OEIS-A189409.conjecture_1 negation 5178 reports`. Archived v2 envelope validated against load_receipt and live referee_material: receipt_sha256=f0a01348426ae4217eed39f268f18b5b67d1180dc28744939723a15313084349; claim/material identity, source name/path/revision, relation, target, lake_build_exit=0 and transcript hash all match. Target appears in flagship audit with only [propext, Classical.choice, Quot.sound]. Shared audit reports 5178 axiom outputs, 292 files, and 5149 module-owned constants. No second Lean/Lake build was run.",
+      "status": "pass"
+    },
+    "prior_art": {
+      "reason": "Prior result is identified and the card is graded Known-Formalized; no novelty claim is accepted.",
+      "status": "pass"
+    }
+  },
+  "claim": {
+    "id": "OEIS-A189409.conjecture_1",
+    "pinned_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+    "source_name": "OeisA189409.conjecture_1",
+    "source_path": "FormalConjectures/OEIS/189409.lean",
+    "source_sha256": "bd71f03ceb54315c6496cc03626e760a7e05b5fec2352f3f54d7b18aa411d313",
+    "statement": "∀ n : ℕ, Squarefree (a n)"
+  },
+  "claim_id": "OEIS-A189409.conjecture_1",
+  "contributor_ids": [
+    "/root",
+    "coordinator",
+    "l4rp7"
+  ],
+  "dispatch_id": "call_3ec1c4914be244eebc8f88eab4ffb673/OEIS-A189409",
+  "dispatched_utc": "2026-11-29T11:27:04.323Z",
+  "grade": "Known-Formalized",
+  "material": {
+    "build_inputs": [
+      {
+        "path": "attempts/OEIS-A189409/PrimorialSprint.lean",
+        "sha256": "7f521bd221d7d846eeed6dd619cd2dc536f7aa41661d5495d587b1ce80c40f9a"
+      },
+      {
+        "path": "engine/claims.json#OEIS-A189409.conjecture_1",
+        "sha256": "a099ceda77177ea289dc1a18b5004463db21894da2114878aa9d984caab05291"
+      },
+      {
+        "path": "lake-manifest.json",
+        "sha256": "c5ebd4ff179b6870b470ec8b2f4838320eecd4a218ef79bbf39294d05239d24a"
+      },
+      {
+        "path": "lakefile.toml#build-config",
+        "sha256": "4dabda8602ac307069e1304b7fff98b4d567ff21205c4347f06bfecb4e5b3350"
+      },
+      {
+        "path": "lean-toolchain",
+        "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      }
+    ],
+    "candidate_lean": [
+      {
+        "path": "attempts/OEIS-A189409/PrimorialSprint.lean",
+        "sha256": "7f521bd221d7d846eeed6dd619cd2dc536f7aa41661d5495d587b1ce80c40f9a"
+      }
+    ],
+    "evidence": [
+      {
+        "path": "attempts/OEIS-A189409/search.py",
+        "sha256": "8fd84b513e1b7eb9f8b2bc4ffd1f34cb32d2ba0c18483fe4d586d12d8213a64f"
+      }
+    ],
+    "identity_sha256": "bacc98ffd745e0842f20c6f6f62c13bcbb26463d13df15a1ec064cdc226ebb9e"
+  },
+  "narrative_sha256": "6dda264293fc37debd9a40428fedf801037a9f241cc5af3a11ea5981a99187ab",
+  "pinned_source": {
+    "commit": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+    "source_sha256": "bd71f03ceb54315c6496cc03626e760a7e05b5fec2352f3f54d7b18aa411d313"
+  },
+  "primary_math_statement": {
+    "source_name": "OeisA189409.conjecture_1",
+    "source_path": "FormalConjectures/OEIS/189409.lean",
+    "text": "The universal squarefreeness claim for A189409 is false: for the zero-based primorial a(9), 29 squared divides a(9)."
+  },
+  "prior_art_searches": {
+    "MathOverflow": {
+      "query": "\"A189409\" squarefree primorial",
+      "results": [],
+      "status": "searched"
+    },
+    "OEIS": {
+      "query": "site:oeis.org/A189409 A189409 comments; A189409 sequence",
+      "results": [
+        {
+          "result": "Formula, offset 0,1, terms and comments; listed term at index 9.",
+          "url": "https://oeis.org/A189409"
+        }
+      ],
+      "status": "searched"
+    },
+    "arXiv": {
+      "query": "\"A189409\" squarefree; arXiv:2608.11941 OEIS Open",
+      "results": [
+        {
+          "result": "OEIS Open paper, submitted 2026-08-12; the exact earlier run is indexed in its public results repository.",
+          "url": "https://arxiv.org/abs/2608.11941"
+        }
+      ],
+      "status": "searched"
+    },
+    "tracker": {
+      "query": "OEIS A189409 in Formal Conjectures PRs/issues, OEIS Open results",
+      "results": [
+        {
+          "result": "Exact prior Lean theorem appears at introducing commit 2026-08-23; GPT-5.6 Sol; exact source uses matching index and refutes the squarefree-and-prime-infinitude conjunction by the n=9 witness.",
+          "url": "https://github.com/epoch-research/LeanOpenProblems-results/blob/df315a494182b45d2a2c016784cb732b3926dc7e/runs/oeis-lite-200usd-sol-nk5wh4g0vh3546nm/oeis_a189409_conjectures/Submission/Spec.lean#L13-L31"
+        },
+        {
+          "result": "SafeVerify check passed, Lean 4.27.0.",
+          "url": "https://github.com/epoch-research/LeanOpenProblems-results/blob/df315a494182b45d2a2c016784cb732b3926dc7e/runs/oeis-lite-200usd-sol-nk5wh4g0vh3546nm/oeis_a189409_conjectures/scores.txt"
+        },
+        {
+          "result": "Later same counterexample Lean PR by l4rp7, Nov 28 2026.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/pull/8598"
+        },
+        {
+          "result": "Nov 26 correction expressly credits earlier OEIS Open finding.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/issues/8336"
+        }
+      ],
+      "status": "searched"
+    }
+  },
+  "receipt_sha256": "f0a01348426ae4217eed39f268f18b5b67d1180dc28744939723a15313084349",
+  "reviewer_id": "/root/referee_sequences",
+  "schema": "referee-review-v1",
+  "side_condition_tests": [
+    {
+      "condition": "OEIS index and primorial length agree.",
+      "evidence": "OEIS offset 0,1 and Nat.kthPrimorial 9 both mean the first nine primes 2 through 23.",
+      "result": "checked"
+    },
+    {
+      "condition": "The counterexample is an explicit arithmetic witness.",
+      "evidence": "Primorial is 223092870; a(9)=49,770,428,644,836,901=29^2*59,180,057,841,661; 29 is prime and square divides a(9).",
+      "result": "checked"
+    },
+    {
+      "condition": "Negation targets the exact universal statement.",
+      "evidence": "Target theorem proves ¬(∀ n, Squarefree (a n)), logically the negation of conjecture_1.",
+      "result": "checked"
+    }
+  ],
+  "signed_recommendation": {
+    "attestation": "FINAL: I independently ran the receipt verifier and cross-checked the exact archived envelope, live material identity, claim/source, target and polarity. Narrative SHA-256: 6dda264293fc37debd9a40428fedf801037a9f241cc5af3a11ea5981a99187ab. Narrative paths are repo-relative or immutable upstream URLs.",
+    "rationale": "The exact pinned statement is faithfully formalized and the explicit witness is nondegenerate. Prior public work makes this Known-Formalized, not a novelty claim. Native v2 receipt, live claim/material binding, target polarity and target axiom output independently verify; no statement bug or veto found.",
+    "recommendation": "approve",
+    "reviewer_id": "/root/referee_sequences"
+  }
+}

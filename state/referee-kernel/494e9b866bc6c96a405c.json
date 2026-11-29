@@ -1,0 +1,82 @@
+{
+  "archive_version": 1,
+  "attempt_id": "494e9b866bc6c96a405c",
+  "material_identity_sha256": "0873950d579f5848f09016f723f7d2cfcab8198b7abe49f476679d9865ae8365",
+  "receipt": {
+    "audit_inputs_sha256": "sha256:3b5faf107ef0a505d90e73fc075ee42ed49377bb2b6d17c886852369f5096d9e",
+    "audited_tree": "sha256:3b5faf107ef0a505d90e73fc075ee42ed49377bb2b6d17c886852369f5096d9e",
+    "claim_id": "OeisA331631.conjecture",
+    "classification": "solved",
+    "generated_probe_sha256": "f1f022b3a924aea6cd969360cf26b0161206b641949b2355f278e6e005b7d2e2",
+    "lake_build_exit": 0,
+    "manifest_path": "engine/claims.json",
+    "manifest_sha256": "52ab7f706314c9ca72df4cd40bf6b16f50a25c3ac8be3fdb66a4fadd280d3322",
+    "receipt_version": 2,
+    "relation": "same",
+    "source_anchor_sha256": "4c02da1c7db3d5f61447eca73d74cfe3059dad960f7c26404faf431c3155d57b",
+    "source_dependency_sha256": {
+      "OeisA331631.ContainsSeed": {
+        "local": "4ccc3d0e0d1250887e16daeaf86f52299875ebbfce4a339ead8292a39764d292",
+        "path": "FormalConjectures/OEIS/331631.lean",
+        "target_file": "attempts/494e9b866bc6c96a405c/A331631Permutation.lean",
+        "target_name": "OeisA331631.ContainsSeed",
+        "upstream": "4ccc3d0e0d1250887e16daeaf86f52299875ebbfce4a339ead8292a39764d292",
+        "verification": "exact_copy"
+      },
+      "OeisA331631.FollowsRule": {
+        "local": "f91100276e966dbaf0317f0eefcb08c9157622f497bf06f3ad0b938b52277cd9",
+        "path": "FormalConjectures/OEIS/331631.lean",
+        "target_file": "attempts/494e9b866bc6c96a405c/A331631Permutation.lean",
+        "target_name": "OeisA331631.FollowsRule",
+        "upstream": "f91100276e966dbaf0317f0eefcb08c9157622f497bf06f3ad0b938b52277cd9",
+        "verification": "exact_copy"
+      },
+      "OeisA331631.LeastMissingBefore": {
+        "local": "a1d9b396314b54e3b8645c6866d37064180917742661f287479ebe13e64a3bc3",
+        "path": "FormalConjectures/OEIS/331631.lean",
+        "target_file": "attempts/494e9b866bc6c96a405c/A331631Permutation.lean",
+        "target_name": "OeisA331631.LeastMissingBefore",
+        "upstream": "a1d9b396314b54e3b8645c6866d37064180917742661f287479ebe13e64a3bc3",
+        "verification": "exact_copy"
+      },
+      "OeisA331631.MissingBefore": {
+        "local": "5a0692921977b0521e98505c47fb688977385ba257f3ff2a4a03a757b9dfc9f1",
+        "path": "FormalConjectures/OEIS/331631.lean",
+        "target_file": "attempts/494e9b866bc6c96a405c/A331631Permutation.lean",
+        "target_name": "OeisA331631.MissingBefore",
+        "upstream": "5a0692921977b0521e98505c47fb688977385ba257f3ff2a4a03a757b9dfc9f1",
+        "verification": "exact_copy"
+      },
+      "OeisA331631.StopsAt": {
+        "local": "013ea681d7228b9b8ddcb20f9931be30bec71504fe57e4729e63006f0364a681",
+        "path": "FormalConjectures/OEIS/331631.lean",
+        "target_file": "attempts/494e9b866bc6c96a405c/A331631Permutation.lean",
+        "target_name": "OeisA331631.StopsAt",
+        "upstream": "013ea681d7228b9b8ddcb20f9931be30bec71504fe57e4729e63006f0364a681",
+        "verification": "exact_copy"
+      }
+    },
+    "source_name": "OeisA331631.conjecture",
+    "source_path": "FormalConjectures/OEIS/331631.lean",
+    "source_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+    "status": "audit_passed",
+    "target_file": "attempts/494e9b866bc6c96a405c/A331631Permutation.lean",
+    "target_module": "A331631Permutation",
+    "target_name": "OeisA331631.conjecture",
+    "upstream_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8"
+  },
+  "receipt_sha256": "f28017e96fb473a594026e09f897f2f5348e288d3c189d81411ae4a84738a7ed",
+  "shared": {
+    "axiom_audit": {
+      "sha256": "2340ace2b120c7a2a3f17e25dd2ec37fe919d1a4b72c66a138e4c4fd3cd1e8de"
+    },
+    "declaration_inventory": {
+      "sha256": "fb2bf7cf1ca9f66088aeba82ec27d7ed3bcaeea8bcb1d73bb6ae69aff1223d5e"
+    },
+    "kernel_replays": {
+      "sha256": "aeceff13259bbd1608cd39a3f54681ca6d3f97d57705234f4aa47e458bbb513b"
+    }
+  },
+  "transcript": "state/audits/2026-11-29-flagship-round1.txt",
+  "transcript_sha256": "14e9764b0d099d0ae17438cbd040b8f81f90e4aa3c48c4320445ff7760d81aec"
+}

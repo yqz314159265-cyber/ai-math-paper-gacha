@@ -1,6 +1,7 @@
 """Audit the staged research milestone, commit it, and optionally push the audited commit."""
 
 import argparse
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -28,7 +29,7 @@ def main() -> None:
     parser.add_argument("--date", required=True, help="research date, YYYY-MM-DD")
     parser.add_argument("--model", required=True)
     parser.add_argument("--status", required=True, action="append",
-                        choices=["Partial", "Solved", "Disproved", "Blocked"])
+                        choices=["Partial", "Solved", "Disproved", "Blocked", "Under-Review", "Statement-Bug"])
     parser.add_argument("--push", action="store_true")
     args = parser.parse_args()
     from datetime import date
@@ -52,6 +53,12 @@ def main() -> None:
         [sys.executable, str(ROOT / "engine" / "audit.py"), "--upstream", str(upstream),
          "--manifest", "engine/claims.json"],
         cwd=ROOT, check=True,
+    )
+    gate_env = os.environ.copy()
+    gate_env["GACHA_UPSTREAM"] = str(upstream)
+    subprocess.run(
+        [sys.executable, str(ROOT / "engine" / "referee_gate.py"), "--root", str(ROOT),
+         "--verify-closures", "--verify-publication"], cwd=ROOT, env=gate_env, check=True,
     )
     if staged_tree() != tree or git("rev-parse", "HEAD") != base:
         raise RuntimeError("Work changed during verification. Audit the new tree.")

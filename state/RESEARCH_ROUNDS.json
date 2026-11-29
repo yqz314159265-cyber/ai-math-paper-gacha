@@ -1,0 +1,23 @@
+{
+  "migrations": [
+    {
+      "path": "state/research/migrations/inline-ledger-c5ff38a9fbc926a4.json",
+      "sha256": "c5ff38a9fbc926a4d4ca5410e9d2807d5a59dd0bfcf89bedb24f28fb5e1d8fd9"
+    }
+  ],
+  "rounds": [
+    {
+      "number": 1,
+      "record_path": "state/research/rounds/round-0001-6de689c27211ce7f.json",
+      "record_sha256": "6de689c27211ce7fad9cc447bf60e051b8b38722fc05ce0dd9d80d86b4e7a257",
+      "status": "complete"
+    },
+    {
+      "number": 2,
+      "record_path": "state/research/rounds/round-0002-d79446bbe3bce975.json",
+      "record_sha256": "d79446bbe3bce9753cade35bb8927d2173f3b381bc071ff7467db495714e483e",
+      "status": "pending"
+    }
+  ],
+  "schema": 1
+}

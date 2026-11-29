@@ -1,0 +1,58 @@
+{
+  "archive_version": 1,
+  "attempt_id": "68cf84526905ad777f93",
+  "material_identity_sha256": "1e7a5bb0362b70199ca42a6fa1adae7a07a7d6c9b976e7063581a405d6396cd4",
+  "receipt": {
+    "audit_inputs_sha256": "sha256:3b5faf107ef0a505d90e73fc075ee42ed49377bb2b6d17c886852369f5096d9e",
+    "audited_tree": "sha256:3b5faf107ef0a505d90e73fc075ee42ed49377bb2b6d17c886852369f5096d9e",
+    "claim_id": "OeisA92243.conjecture1",
+    "classification": "solved",
+    "generated_probe_sha256": "f1f022b3a924aea6cd969360cf26b0161206b641949b2355f278e6e005b7d2e2",
+    "lake_build_exit": 0,
+    "manifest_path": "engine/claims.json",
+    "manifest_sha256": "52ab7f706314c9ca72df4cd40bf6b16f50a25c3ac8be3fdb66a4fadd280d3322",
+    "receipt_version": 2,
+    "relation": "same",
+    "source_anchor_sha256": "25c25fcdf917754f48cdfff73f99188f339be42001d4691b8ea31aded628149c",
+    "source_dependency_sha256": {
+      "OeisA92243.a": {
+        "local": "2a02313cecf38cc3c380ff22c9198768dabc3d68a8f5a3ffd82f5e67e2850beb",
+        "path": "FormalConjectures/OEIS/92243.lean",
+        "target_file": "attempts/68cf84526905ad777f93/PrimeGapTug.lean",
+        "target_name": "OeisA92243.a",
+        "upstream": "2a02313cecf38cc3c380ff22c9198768dabc3d68a8f5a3ffd82f5e67e2850beb",
+        "verification": "exact_copy"
+      },
+      "OeisA92243.primeGap": {
+        "local": "6c30f54482fd007bafe12ccd6a809e677fa342505496f54d0fdc9f4cd6b9908a",
+        "path": "FormalConjectures/OEIS/92243.lean",
+        "target_file": "attempts/68cf84526905ad777f93/PrimeGapTug.lean",
+        "target_name": "OeisA92243.primeGap",
+        "upstream": "6c30f54482fd007bafe12ccd6a809e677fa342505496f54d0fdc9f4cd6b9908a",
+        "verification": "exact_copy"
+      }
+    },
+    "source_name": "OeisA92243.conjecture1",
+    "source_path": "FormalConjectures/OEIS/92243.lean",
+    "source_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+    "status": "audit_passed",
+    "target_file": "attempts/68cf84526905ad777f93/PrimeGapTug.lean",
+    "target_module": "PrimeGapTug",
+    "target_name": "OeisA92243.conjecture1",
+    "upstream_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8"
+  },
+  "receipt_sha256": "7762bc7b7b6d8481678f02951b6d383d8d487e1534d4ac15e4c4cd56ec2ce99d",
+  "shared": {
+    "axiom_audit": {
+      "sha256": "2340ace2b120c7a2a3f17e25dd2ec37fe919d1a4b72c66a138e4c4fd3cd1e8de"
+    },
+    "declaration_inventory": {
+      "sha256": "fb2bf7cf1ca9f66088aeba82ec27d7ed3bcaeea8bcb1d73bb6ae69aff1223d5e"
+    },
+    "kernel_replays": {
+      "sha256": "aeceff13259bbd1608cd39a3f54681ca6d3f97d57705234f4aa47e458bbb513b"
+    }
+  },
+  "transcript": "state/audits/2026-11-29-flagship-round1.txt",
+  "transcript_sha256": "14e9764b0d099d0ae17438cbd040b8f81f90e4aa3c48c4320445ff7760d81aec"
+}

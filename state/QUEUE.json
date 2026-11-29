@@ -335,7 +335,7 @@
       "id": "FibonacciPrimes",
       "mainline": "",
       "name": "FibonacciPrimes.fib_primes_infinite",
-      "next_action": "下次轮换检验双剩余类中的素因子数目，寻找超出必要条件的密度信息。",
+      "next_action": "证明模 p² 带符号线性因子的显式逆元，用真实因子和同模 p 的错误候选作成对证书，逐项编译并审计。",
       "owner": "moonshot-parity",
       "rationale": "接续已验 1379 个定理和引理的旧档；固定截断完整周期平均无法迁移到素数下标。",
       "rounds": [
@@ -423,13 +423,28 @@
           "event_id": "FibonacciPrimes:51:8",
           "owner": "moonshot-parity",
           "round": 51
+        },
+        {
+          "action": "设立常驻旗舰研究席。已保存含 236 个既有 Lean 文件的开轮基线，新增路线研究已知因子与剩余余因子在 p² 下的带符号同余。",
+          "actual_status": "working",
+          "decision_status": "open",
+          "details": {
+            "actual_status": "working",
+            "evidence_ref": null,
+            "proposed_outcome": null
+          },
+          "event_id": "FibonacciPrimes:74:9",
+          "owner": "moonshot-parity",
+          "round": 74,
+          "route": "将 q=kp±1 的因子约束升级到模 p²，检验模 p 同号但不能成为余因子的候选。"
         }
       ],
       "routes": [
         "旧档 e6cf476，固定截断逃逸",
         "用秩和奇偶性约束全部候选因子，再把权重积缩到这两个边界。",
         "将已验的 6p−1 之前精确截断扩大至 10p−1 之前，利用 q≡1 (mod 4) 与 p∣q±1。",
-        "由现有乘数模 4 的分类得到 q≡1 或 2p−1 (mod 4p)，再限制有限乘积的支撑。"
+        "由现有乘数模 4 的分类得到 q≡1 或 2p−1 (mod 4p)，再限制有限乘积的支撑。",
+        "将 q=kp±1 的因子约束升级到模 p²，检验模 p 同号但不能成为余因子的候选。"
       ],
       "score": 0,
       "source": {
@@ -826,6 +841,294 @@
       "validation_status": "Partial"
     },
     {
+      "actual_status": "assigned",
+      "discovered_round": 33,
+      "draw": {
+        "candidate_shortlist_sha256": "c330016899c127dfb44f03c2c4974ecf61ac3a074af30c2f177919241b3e230b",
+        "candidates": [
+          {
+            "id": "35cc391c4f5efc2b5ade",
+            "name": "Erdos1174.erdos_1174.parts.i",
+            "path": "FormalConjectures/ErdosProblems/1174.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "statement",
+                  "term": "Graph",
+                  "topic": "graph_theory"
+                },
+                {
+                  "field": "statement",
+                  "term": "Clique",
+                  "topic": "graph_theory"
+                },
+                {
+                  "field": "declaration_header",
+                  "term": "Graph",
+                  "topic": "graph_theory"
+                }
+              ],
+              "reason": "graph_theory matched statement:Graph, statement:Clique, declaration_header:Graph",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "graph_theory"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 72.0,
+            "source_ids": [
+              "35cc391c4f5efc2b5ade"
+            ],
+            "tier": "T2"
+          },
+          {
+            "id": "5f5c3045dee2b22848b1",
+            "name": "TwinPrimes.twin_primes",
+            "path": "FormalConjectures/Wikipedia/TwinPrimes.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "path",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                },
+                {
+                  "field": "name",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                },
+                {
+                  "field": "statement",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                }
+              ],
+              "reason": "number_theory matched path:Prime, name:Prime, statement:Prime",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "number_theory"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 89.0,
+            "source_ids": [
+              "5f5c3045dee2b22848b1"
+            ],
+            "tier": "T1"
+          },
+          {
+            "id": "f3dd4058dac6058deade",
+            "name": "Erdos358.erdos_358.variants.prime_set",
+            "path": "FormalConjectures/ErdosProblems/358.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "name",
+                  "term": "prime",
+                  "topic": "number_theory"
+                },
+                {
+                  "field": "statement",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                },
+                {
+                  "field": "declaration_header",
+                  "term": "prime",
+                  "topic": "number_theory"
+                }
+              ],
+              "reason": "number_theory matched name:prime, statement:Prime, declaration_header:prime",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "number_theory"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 99.0,
+            "source_ids": [
+              "f3dd4058dac6058deade"
+            ],
+            "tier": "T1"
+          }
+        ],
+        "draw_protocol": "gacha-draw-v1.1-three-candidates",
+        "eligible_pool_sha256": "11347c504bebabe16c59499d091711e65211846119b48e1cc95d120b17e07f11",
+        "pool_size": 1648,
+        "preference_reason": "882 of 1648 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+        "preference_rule_version": "math-topics-keywords-v1",
+        "preferred_pool_sha256": "31e114302979e72a8a5403fdd6f0bc6b567773ea887655e5e2c73d53784de148",
+        "preferred_pool_size": 882,
+        "round": 73,
+        "seed_material": "'c93e7da29af3e1c8'\u000073",
+        "seed_sha256": "dec6925c420943c2753fa58df7cc27dc5f0a6610ce1a9f4ade106b740c83f1c4",
+        "selected_id": "35cc391c4f5efc2b5ade",
+        "selected_index": 0,
+        "shortlist_sha256": "7d79b77f369d48288b97c0480114d0be1426e87f808e0b2af428fe3fabb19ba1",
+        "snapshot_round": 33
+      },
+      "id": "35cc391c4f5efc2b5ade",
+      "mainline": "",
+      "name": "Erdos1174.erdos_1174.parts.i",
+      "next_action": "锁定该声明，核对适用范围，做第一轮精确计算并检查可形式化的边界。",
+      "owner": "sprint-next",
+      "path": "FormalConjectures/ErdosProblems/1174.lean",
+      "rationale": "Selected by uniform choice from 3 displayed candidates. 882 of 1648 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+      "rounds": [
+        {
+          "action": "Bound to actual owner sprint-next",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "event_id": "35cc391c4f5efc2b5ade:73:1",
+          "owner": "sprint-next",
+          "round": 73
+        },
+        {
+          "action": "Uniformly drawn and bound from scout snapshot",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "details": {
+            "candidate_shortlist_sha256": "c330016899c127dfb44f03c2c4974ecf61ac3a074af30c2f177919241b3e230b",
+            "candidates": [
+              {
+                "id": "35cc391c4f5efc2b5ade",
+                "name": "Erdos1174.erdos_1174.parts.i",
+                "path": "FormalConjectures/ErdosProblems/1174.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "statement",
+                      "term": "Graph",
+                      "topic": "graph_theory"
+                    },
+                    {
+                      "field": "statement",
+                      "term": "Clique",
+                      "topic": "graph_theory"
+                    },
+                    {
+                      "field": "declaration_header",
+                      "term": "Graph",
+                      "topic": "graph_theory"
+                    }
+                  ],
+                  "reason": "graph_theory matched statement:Graph, statement:Clique, declaration_header:Graph",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "graph_theory"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 72.0,
+                "source_ids": [
+                  "35cc391c4f5efc2b5ade"
+                ],
+                "tier": "T2"
+              },
+              {
+                "id": "5f5c3045dee2b22848b1",
+                "name": "TwinPrimes.twin_primes",
+                "path": "FormalConjectures/Wikipedia/TwinPrimes.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "path",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    },
+                    {
+                      "field": "name",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    },
+                    {
+                      "field": "statement",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    }
+                  ],
+                  "reason": "number_theory matched path:Prime, name:Prime, statement:Prime",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "number_theory"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 89.0,
+                "source_ids": [
+                  "5f5c3045dee2b22848b1"
+                ],
+                "tier": "T1"
+              },
+              {
+                "id": "f3dd4058dac6058deade",
+                "name": "Erdos358.erdos_358.variants.prime_set",
+                "path": "FormalConjectures/ErdosProblems/358.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "name",
+                      "term": "prime",
+                      "topic": "number_theory"
+                    },
+                    {
+                      "field": "statement",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    },
+                    {
+                      "field": "declaration_header",
+                      "term": "prime",
+                      "topic": "number_theory"
+                    }
+                  ],
+                  "reason": "number_theory matched name:prime, statement:Prime, declaration_header:prime",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "number_theory"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 99.0,
+                "source_ids": [
+                  "f3dd4058dac6058deade"
+                ],
+                "tier": "T1"
+              }
+            ],
+            "draw_protocol": "gacha-draw-v1.1-three-candidates",
+            "eligible_pool_sha256": "11347c504bebabe16c59499d091711e65211846119b48e1cc95d120b17e07f11",
+            "pool_size": 1648,
+            "preference_reason": "882 of 1648 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+            "preference_rule_version": "math-topics-keywords-v1",
+            "preferred_pool_sha256": "31e114302979e72a8a5403fdd6f0bc6b567773ea887655e5e2c73d53784de148",
+            "preferred_pool_size": 882,
+            "round": 73,
+            "seed_material": "'c93e7da29af3e1c8'\u000073",
+            "seed_sha256": "dec6925c420943c2753fa58df7cc27dc5f0a6610ce1a9f4ade106b740c83f1c4",
+            "selected_id": "35cc391c4f5efc2b5ade",
+            "selected_index": 0,
+            "shortlist_sha256": "7d79b77f369d48288b97c0480114d0be1426e87f808e0b2af428fe3fabb19ba1",
+            "snapshot_round": 33
+          },
+          "event_id": "35cc391c4f5efc2b5ade:73:2",
+          "owner": "sprint-next",
+          "round": 73
+        }
+      ],
+      "routes": [],
+      "score": 72.0,
+      "source": {
+        "scan_root": "upstream"
+      },
+      "source_ids": [
+        "35cc391c4f5efc2b5ade"
+      ],
+      "status": "open",
+      "tier": "T2",
+      "validation_status": "Partial"
+    },
+    {
       "actual_status": "working",
       "discovered_round": 33,
       "draw": {
@@ -925,7 +1228,7 @@
       "id": "37a1b9c8c936bbb897e5",
       "mainline": "",
       "name": "OeisA5258.conjecture",
-      "next_action": "对奇素数幂的倒数多项式平移，接通模平方的常数项和非 Wieferich 条件。",
+      "next_action": "完成同一工作树的全公理审计；研究未平移 Eisenstein 的数位必要条件及奇素数幂的平移路线。",
       "owner": "sprint-prefix",
       "path": "FormalConjectures/OEIS/5258.lean",
       "rationale": "Selected by uniform choice from 3 displayed candidates. 886 of 1652 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
@@ -1053,10 +1356,25 @@
           "owner": "sprint-prefix",
           "round": 66,
           "route": "倒数多项式、二项式赋值、艾森斯坦与高斯引理"
+        },
+        {
+          "action": "串行 Lake 编译通过 AperyScaledFamily：全部素数 p、所有 r≥0 时 P_((p−1)p^r) 在 ℚ 上不可约。",
+          "actual_status": "working",
+          "decision_status": "open",
+          "details": {
+            "actual_status": "working",
+            "evidence_ref": null,
+            "proposed_outcome": null
+          },
+          "event_id": "37a1b9c8c936bbb897e5:75:4",
+          "owner": "sprint-prefix",
+          "round": 75,
+          "route": "Lucas 缩放内部系数，Legendre 阶乘赋值保持中央系数的一阶性，再对倒数多项式使用 Eisenstein。"
         }
       ],
       "routes": [
-        "倒数多项式、二项式赋值、艾森斯坦与高斯引理"
+        "倒数多项式、二项式赋值、艾森斯坦与高斯引理",
+        "Lucas 缩放内部系数，Legendre 阶乘赋值保持中央系数的一阶性，再对倒数多项式使用 Eisenstein。"
       ],
       "score": 96.0,
       "source": {
@@ -50866,49 +51184,6 @@
     },
     {
       "base_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-      "id": "35cc391c4f5efc2b5ade",
-      "mainline": "",
-      "name": "Erdos1174.erdos_1174.parts.i",
-      "next_action": "Review scout finding and choose a concrete next action",
-      "path": "FormalConjectures/ErdosProblems/1174.lean",
-      "rationale": "",
-      "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-      "score": 72.0,
-      "snapshot_round": 33,
-      "source": {
-        "scan_root": "upstream"
-      },
-      "source_ids": [
-        "35cc391c4f5efc2b5ade"
-      ],
-      "tier": "T2",
-      "topic_preference": {
-        "matches": [
-          {
-            "field": "statement",
-            "term": "Graph",
-            "topic": "graph_theory"
-          },
-          {
-            "field": "statement",
-            "term": "Clique",
-            "topic": "graph_theory"
-          },
-          {
-            "field": "declaration_header",
-            "term": "Graph",
-            "topic": "graph_theory"
-          }
-        ],
-        "reason": "graph_theory matched statement:Graph, statement:Clique, declaration_header:Graph",
-        "rule_version": "math-topics-keywords-v1",
-        "topics": [
-          "graph_theory"
-        ]
-      }
-    },
-    {
-      "base_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
       "id": "4cf706ea613ae5121363",
       "mainline": "",
       "name": "Erdos931.erdos_931.variants.exists_prime",
@@ -66561,7 +66836,7 @@
       "id": "37a1b9c8c936bbb897e5",
       "mainline": "",
       "name": "OeisA5258.conjecture",
-      "next_action": "对奇素数幂的倒数多项式平移，接通模平方的常数项和非 Wieferich 条件。",
+      "next_action": "完成同一工作树的全公理审计；研究未平移 Eisenstein 的数位必要条件及奇素数幂的平移路线。",
       "owner": "sprint-prefix",
       "path": "FormalConjectures/OEIS/5258.lean",
       "rationale": "Selected by uniform choice from 3 displayed candidates. 886 of 1652 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
@@ -66689,10 +66964,25 @@
           "owner": "sprint-prefix",
           "round": 66,
           "route": "倒数多项式、二项式赋值、艾森斯坦与高斯引理"
+        },
+        {
+          "action": "串行 Lake 编译通过 AperyScaledFamily：全部素数 p、所有 r≥0 时 P_((p−1)p^r) 在 ℚ 上不可约。",
+          "actual_status": "working",
+          "decision_status": "open",
+          "details": {
+            "actual_status": "working",
+            "evidence_ref": null,
+            "proposed_outcome": null
+          },
+          "event_id": "37a1b9c8c936bbb897e5:75:4",
+          "owner": "sprint-prefix",
+          "round": 75,
+          "route": "Lucas 缩放内部系数，Legendre 阶乘赋值保持中央系数的一阶性，再对倒数多项式使用 Eisenstein。"
         }
       ],
       "routes": [
-        "倒数多项式、二项式赋值、艾森斯坦与高斯引理"
+        "倒数多项式、二项式赋值、艾森斯坦与高斯引理",
+        "Lucas 缩放内部系数，Legendre 阶乘赋值保持中央系数的一阶性，再对倒数多项式使用 Eisenstein。"
       ],
       "score": 96.0,
       "source": {
@@ -67021,6 +67311,294 @@
       ],
       "status": "open",
       "tier": "T1",
+      "validation_status": "Partial"
+    },
+    {
+      "actual_status": "assigned",
+      "discovered_round": 33,
+      "draw": {
+        "candidate_shortlist_sha256": "c330016899c127dfb44f03c2c4974ecf61ac3a074af30c2f177919241b3e230b",
+        "candidates": [
+          {
+            "id": "35cc391c4f5efc2b5ade",
+            "name": "Erdos1174.erdos_1174.parts.i",
+            "path": "FormalConjectures/ErdosProblems/1174.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "statement",
+                  "term": "Graph",
+                  "topic": "graph_theory"
+                },
+                {
+                  "field": "statement",
+                  "term": "Clique",
+                  "topic": "graph_theory"
+                },
+                {
+                  "field": "declaration_header",
+                  "term": "Graph",
+                  "topic": "graph_theory"
+                }
+              ],
+              "reason": "graph_theory matched statement:Graph, statement:Clique, declaration_header:Graph",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "graph_theory"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 72.0,
+            "source_ids": [
+              "35cc391c4f5efc2b5ade"
+            ],
+            "tier": "T2"
+          },
+          {
+            "id": "5f5c3045dee2b22848b1",
+            "name": "TwinPrimes.twin_primes",
+            "path": "FormalConjectures/Wikipedia/TwinPrimes.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "path",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                },
+                {
+                  "field": "name",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                },
+                {
+                  "field": "statement",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                }
+              ],
+              "reason": "number_theory matched path:Prime, name:Prime, statement:Prime",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "number_theory"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 89.0,
+            "source_ids": [
+              "5f5c3045dee2b22848b1"
+            ],
+            "tier": "T1"
+          },
+          {
+            "id": "f3dd4058dac6058deade",
+            "name": "Erdos358.erdos_358.variants.prime_set",
+            "path": "FormalConjectures/ErdosProblems/358.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "name",
+                  "term": "prime",
+                  "topic": "number_theory"
+                },
+                {
+                  "field": "statement",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                },
+                {
+                  "field": "declaration_header",
+                  "term": "prime",
+                  "topic": "number_theory"
+                }
+              ],
+              "reason": "number_theory matched name:prime, statement:Prime, declaration_header:prime",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "number_theory"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 99.0,
+            "source_ids": [
+              "f3dd4058dac6058deade"
+            ],
+            "tier": "T1"
+          }
+        ],
+        "draw_protocol": "gacha-draw-v1.1-three-candidates",
+        "eligible_pool_sha256": "11347c504bebabe16c59499d091711e65211846119b48e1cc95d120b17e07f11",
+        "pool_size": 1648,
+        "preference_reason": "882 of 1648 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+        "preference_rule_version": "math-topics-keywords-v1",
+        "preferred_pool_sha256": "31e114302979e72a8a5403fdd6f0bc6b567773ea887655e5e2c73d53784de148",
+        "preferred_pool_size": 882,
+        "round": 73,
+        "seed_material": "'c93e7da29af3e1c8'\u000073",
+        "seed_sha256": "dec6925c420943c2753fa58df7cc27dc5f0a6610ce1a9f4ade106b740c83f1c4",
+        "selected_id": "35cc391c4f5efc2b5ade",
+        "selected_index": 0,
+        "shortlist_sha256": "7d79b77f369d48288b97c0480114d0be1426e87f808e0b2af428fe3fabb19ba1",
+        "snapshot_round": 33
+      },
+      "id": "35cc391c4f5efc2b5ade",
+      "mainline": "",
+      "name": "Erdos1174.erdos_1174.parts.i",
+      "next_action": "锁定该声明，核对适用范围，做第一轮精确计算并检查可形式化的边界。",
+      "owner": "sprint-next",
+      "path": "FormalConjectures/ErdosProblems/1174.lean",
+      "rationale": "Selected by uniform choice from 3 displayed candidates. 882 of 1648 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+      "rounds": [
+        {
+          "action": "Bound to actual owner sprint-next",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "event_id": "35cc391c4f5efc2b5ade:73:1",
+          "owner": "sprint-next",
+          "round": 73
+        },
+        {
+          "action": "Uniformly drawn and bound from scout snapshot",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "details": {
+            "candidate_shortlist_sha256": "c330016899c127dfb44f03c2c4974ecf61ac3a074af30c2f177919241b3e230b",
+            "candidates": [
+              {
+                "id": "35cc391c4f5efc2b5ade",
+                "name": "Erdos1174.erdos_1174.parts.i",
+                "path": "FormalConjectures/ErdosProblems/1174.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "statement",
+                      "term": "Graph",
+                      "topic": "graph_theory"
+                    },
+                    {
+                      "field": "statement",
+                      "term": "Clique",
+                      "topic": "graph_theory"
+                    },
+                    {
+                      "field": "declaration_header",
+                      "term": "Graph",
+                      "topic": "graph_theory"
+                    }
+                  ],
+                  "reason": "graph_theory matched statement:Graph, statement:Clique, declaration_header:Graph",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "graph_theory"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 72.0,
+                "source_ids": [
+                  "35cc391c4f5efc2b5ade"
+                ],
+                "tier": "T2"
+              },
+              {
+                "id": "5f5c3045dee2b22848b1",
+                "name": "TwinPrimes.twin_primes",
+                "path": "FormalConjectures/Wikipedia/TwinPrimes.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "path",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    },
+                    {
+                      "field": "name",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    },
+                    {
+                      "field": "statement",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    }
+                  ],
+                  "reason": "number_theory matched path:Prime, name:Prime, statement:Prime",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "number_theory"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 89.0,
+                "source_ids": [
+                  "5f5c3045dee2b22848b1"
+                ],
+                "tier": "T1"
+              },
+              {
+                "id": "f3dd4058dac6058deade",
+                "name": "Erdos358.erdos_358.variants.prime_set",
+                "path": "FormalConjectures/ErdosProblems/358.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "name",
+                      "term": "prime",
+                      "topic": "number_theory"
+                    },
+                    {
+                      "field": "statement",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    },
+                    {
+                      "field": "declaration_header",
+                      "term": "prime",
+                      "topic": "number_theory"
+                    }
+                  ],
+                  "reason": "number_theory matched name:prime, statement:Prime, declaration_header:prime",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "number_theory"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 99.0,
+                "source_ids": [
+                  "f3dd4058dac6058deade"
+                ],
+                "tier": "T1"
+              }
+            ],
+            "draw_protocol": "gacha-draw-v1.1-three-candidates",
+            "eligible_pool_sha256": "11347c504bebabe16c59499d091711e65211846119b48e1cc95d120b17e07f11",
+            "pool_size": 1648,
+            "preference_reason": "882 of 1648 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+            "preference_rule_version": "math-topics-keywords-v1",
+            "preferred_pool_sha256": "31e114302979e72a8a5403fdd6f0bc6b567773ea887655e5e2c73d53784de148",
+            "preferred_pool_size": 882,
+            "round": 73,
+            "seed_material": "'c93e7da29af3e1c8'\u000073",
+            "seed_sha256": "dec6925c420943c2753fa58df7cc27dc5f0a6610ce1a9f4ade106b740c83f1c4",
+            "selected_id": "35cc391c4f5efc2b5ade",
+            "selected_index": 0,
+            "shortlist_sha256": "7d79b77f369d48288b97c0480114d0be1426e87f808e0b2af428fe3fabb19ba1",
+            "snapshot_round": 33
+          },
+          "event_id": "35cc391c4f5efc2b5ade:73:2",
+          "owner": "sprint-next",
+          "round": 73
+        }
+      ],
+      "routes": [],
+      "score": 72.0,
+      "source": {
+        "scan_root": "upstream"
+      },
+      "source_ids": [
+        "35cc391c4f5efc2b5ade"
+      ],
+      "status": "open",
+      "tier": "T2",
       "validation_status": "Partial"
     },
     {
@@ -69046,7 +69624,7 @@
       "id": "FibonacciPrimes",
       "mainline": "",
       "name": "FibonacciPrimes.fib_primes_infinite",
-      "next_action": "下次轮换检验双剩余类中的素因子数目，寻找超出必要条件的密度信息。",
+      "next_action": "证明模 p² 带符号线性因子的显式逆元，用真实因子和同模 p 的错误候选作成对证书，逐项编译并审计。",
       "owner": "moonshot-parity",
       "rationale": "接续已验 1379 个定理和引理的旧档；固定截断完整周期平均无法迁移到素数下标。",
       "rounds": [
@@ -69134,13 +69712,28 @@
           "event_id": "FibonacciPrimes:51:8",
           "owner": "moonshot-parity",
           "round": 51
+        },
+        {
+          "action": "设立常驻旗舰研究席。已保存含 236 个既有 Lean 文件的开轮基线，新增路线研究已知因子与剩余余因子在 p² 下的带符号同余。",
+          "actual_status": "working",
+          "decision_status": "open",
+          "details": {
+            "actual_status": "working",
+            "evidence_ref": null,
+            "proposed_outcome": null
+          },
+          "event_id": "FibonacciPrimes:74:9",
+          "owner": "moonshot-parity",
+          "round": 74,
+          "route": "将 q=kp±1 的因子约束升级到模 p²，检验模 p 同号但不能成为余因子的候选。"
         }
       ],
       "routes": [
         "旧档 e6cf476，固定截断逃逸",
         "用秩和奇偶性约束全部候选因子，再把权重积缩到这两个边界。",
         "将已验的 6p−1 之前精确截断扩大至 10p−1 之前，利用 q≡1 (mod 4) 与 p∣q±1。",
-        "由现有乘数模 4 的分类得到 q≡1 或 2p−1 (mod 4p)，再限制有限乘积的支撑。"
+        "由现有乘数模 4 的分类得到 q≡1 或 2p−1 (mod 4p)，再限制有限乘积的支撑。",
+        "将 q=kp±1 的因子约束升级到模 p²，检验模 p 同号但不能成为余因子的候选。"
       ],
       "score": 0,
       "source": {
@@ -69164,7 +69757,7 @@
   ],
   "parallelism_cap": 6,
   "pending_audit": [],
-  "round": 72,
+  "round": 83,
   "seed": "c93e7da29af3e1c8",
   "upstream_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
   "version": 1

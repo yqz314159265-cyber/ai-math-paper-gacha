@@ -13,7 +13,7 @@ spec.loader.exec_module(dashboard_module)
 
 class DashboardTests(unittest.TestCase):
     def test_round_dashboard_has_direction_conclusion_and_lean_columns(self):
-        portfolio = json.loads((ROOT / "state" / "PORTFOLIO.json").read_text(encoding="utf-8"))
+        portfolio = dashboard_module._load_state(ROOT / "state" / "PORTFOLIO.json")
         output = dashboard_module.dashboard(portfolio, ROOT)
         self.assertIn("方向 | 已证结论与证据范围 | Lean 文件", output)
         for attempt_id in portfolio["attempts"]:

@@ -1,5 +1,14 @@
 {
   "attempts": {
+    "35cc391c4f5efc2b5ade": {
+      "answer_placeholder": false,
+      "declaration_header": "theorem erdos_1174.parts.i :\n    ∃ (V : Type) (G : SimpleGraph V), G.CliqueFree 4 ∧\n      ∀ c : Sym2 V → ℕ, ∃ x y z : V,\n        G.Adj x y ∧ G.Adj y z ∧ G.Adj x z ∧\n        c s(x, y) = c s(y, z) ∧ c s(y, z) = c s(x, z)",
+      "git_blob": "e7a3b792c3dfa754093aa5730e611088aed73be6",
+      "line": 50,
+      "path": "FormalConjectures/ErdosProblems/1174.lean",
+      "question_value": false,
+      "source_name": "Erdos1174.erdos_1174.parts.i"
+    },
     "37a1b9c8c936bbb897e5": {
       "answer_placeholder": false,
       "declaration_header": "theorem conjecture (n : ℕ) (hn : 1 ≤ n) : Irreducible (aperyPoly n)",

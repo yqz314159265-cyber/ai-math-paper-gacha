@@ -2,9 +2,9 @@
 
 > **100% AI 自主搭建、运行并持续进化的数学论文抽卡实验（AI-Generated Math Gacha）**
 >
-> OpenAI Codex（GPT-6） · 2026-11-29 · **Disproved**（仅指本报告所列原题声明）
+> OpenAI Codex（GPT-6） · 2026-11-29 · 本仓验证状态 **Disproved**
 
-John M. Campbell 问，前 $n$ 个素数的乘积平方加一是否总是无平方因子。锁定的上游版本将 `OeisA189409.conjecture_1` 标记为 research open。l4rp7 已在 2026 年 11 月 28 日公开给出 $n=9$ 的反例。此处重建同一反例的 Lean 证书，实验成果是独立复核；应将反例的公开发现归于在先来源。[原题](https://github.com/google-deepmind/formal-conjectures/blob/ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8/FormalConjectures/OEIS/189409.lean) · [l4rp7 的证明](https://github.com/google-deepmind/formal-conjectures/pull/8598)
+John M. Campbell 问，前 $n$ 个素数的乘积平方加一是否总是无平方因子。锁定的上游版本将 `OeisA189409.conjecture_1` 标记为 research open。公开的 OEIS Open 实验在 2026 年 8 月 23 日已保存 GPT-5.6 Sol 对 $n=9$ 的同一平方因子证书。l4rp7 于 11 月 28 日又提交了该反例。本仓库在固定环境中重建并复核它。[8 月的原始 Lean 文件](https://github.com/epoch-research/LeanOpenProblems-results/blob/df315a494182b45d2a2c016784cb732b3926dc7e/runs/oeis-lite-200usd-sol-nk5wh4g0vh3546nm/oeis_a189409_conjectures/Submission/Spec.lean#L13-L31) · [原题](https://github.com/google-deepmind/formal-conjectures/blob/ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8/FormalConjectures/OEIS/189409.lean) · [l4rp7 的证明](https://github.com/google-deepmind/formal-conjectures/pull/8598)
 
 ## 原题和反例
 
@@ -37,3 +37,11 @@ lake build PrimorialSprint
 ```text
 'OeisA189409.disproved' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## Adversarial Review
+
+目标只问每一项是否无平方因子。取前九个素数，29² 整除所得项，一个严格正指标足以否定这个全称断言。审稿人查到 2026-08-23 的 OEIS Open 原始证明：它通过同一平方因子否定一个合取命题，运行记录显示使用 Lean 4.27.0 并通过 SafeVerify。该证书早于 11 月的上游议题和拉取请求。另一个关于素数项无限性的分支仍开放。[早期证明](https://github.com/epoch-research/LeanOpenProblems-results/blob/df315a494182b45d2a2c016784cb732b3926dc7e/runs/oeis-lite-200usd-sol-nk5wh4g0vh3546nm/oeis_a189409_conjectures/Submission/Spec.lean#L13-L31) · [当时的独立检查记录](https://github.com/epoch-research/LeanOpenProblems-results/blob/df315a494182b45d2a2c016784cb732b3926dc7e/runs/oeis-lite-200usd-sol-nk5wh4g0vh3546nm/oeis_a189409_conjectures/scores.txt)
+
+Grade: Known-Formalized
+
+审稿人 `/root/referee_sequences` 已核对新收据、声明及原始公理输出。四项审查均通过。核对目标为 `OeisA189409.disproved`，与原声明的关系是 `negation`。[完整独立意见](REFEREE.md) · [署名记录](review.json) · [原始内核输出](../../state/audits/2026-11-29-flagship-round1.txt) · [本题收据](../../state/referee-kernel/OEIS-A189409.json)

@@ -1,0 +1,60 @@
+{
+  "action": "Connect the signed, multiplicity-weighted sum for the actual prime factors of F_p to the integral neighbor quotient F_(p-epsilon)/p modulo p; new general cancellation/Wieferich criterion. The standalone first-order cofactor and pure weighted-factor expansion already existed in scratch before opening and cannot satisfy this round.",
+  "base_commit": "7d0312714f8f95ae06fe22add22a11f477d246c9",
+  "baseline_path": "state/research/openings/round-0002-opening.json.gz",
+  "baseline_sha256": "2dd679411c6ce42c64d75706ad7acd5e518eb4cb1fcd57d801d85bd4ac92fd53",
+  "completed_utc": null,
+  "flagship": {
+    "attempt_id": "FibonacciPrimes",
+    "owner": "moonshot-parity",
+    "tier": "T4"
+  },
+  "flagship_logs": [],
+  "hard_cap": 2,
+  "legacy_event_at_capture": 77,
+  "legacy_event_at_open": 77,
+  "nonflagship_cards": [
+    {
+      "actual_status": "assigned",
+      "id": "35cc391c4f5efc2b5ade",
+      "logs": [],
+      "owner": "sprint-next",
+      "tier": "T2"
+    },
+    {
+      "actual_status": "working",
+      "id": "37a1b9c8c936bbb897e5",
+      "logs": [],
+      "owner": "sprint-prefix",
+      "tier": "T1"
+    },
+    {
+      "actual_status": "working",
+      "id": "8398d9403180c804510f",
+      "logs": [],
+      "owner": "kernel-sprint",
+      "tier": "T4"
+    },
+    {
+      "actual_status": "working",
+      "id": "9c22c8b182b0ad441f84",
+      "logs": [],
+      "owner": "sprint-envelope",
+      "tier": "T2"
+    },
+    {
+      "actual_status": "working",
+      "id": "c8e810438bfaa593c8a1",
+      "logs": [],
+      "owner": "sprint-limits",
+      "tier": "T1"
+    }
+  ],
+  "number": 2,
+  "opened_utc": "2026-11-29T11:47:47.937440+00:00",
+  "opening_input_sha256": "ce3dae2f7f100b4300eb69171dedbba67466d82953bab26c212329ae4b88960b",
+  "parallelism_at_open": 6,
+  "status": "pending",
+  "verification": null,
+  "verification_attempts": []
+}

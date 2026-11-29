@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 import random
@@ -503,6 +504,14 @@ def _portfolio_identities(portfolio_path: Path | None) -> tuple[set[str], set[st
         portfolio = json.loads(portfolio_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise ValueError(f"Cannot read coordinator portfolio {portfolio_path}: {exc}") from exc
+    if isinstance(portfolio, dict) and "_state_shards" in portfolio:
+        adapter_path = Path(__file__).with_name("state_shards.py")
+        spec = importlib.util.spec_from_file_location("scout_state_shards", adapter_path)
+        if spec is None or spec.loader is None:
+            raise ValueError(f"Cannot load portfolio history adapter: {adapter_path}")
+        adapter = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(adapter)
+        portfolio = adapter.hydrate_portfolio(portfolio, portfolio_path)
     attempts = portfolio.get("attempts", {}) if isinstance(portfolio, dict) else {}
     if isinstance(attempts, list):
         rows = attempts

@@ -36,14 +36,15 @@ import sys
 import tempfile
 import tomllib
 from dataclasses import dataclass
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
 
 REVISION_RE = re.compile(r"^[0-9a-fA-F]{40,64}$")
 LEAN_NAME_RE = re.compile(r"^(?:_root\.)?[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*$")
-IDENTIFIER = re.compile(r"^(?:«[^»]+»|[A-Za-z_][A-Za-z0-9_']*|_[A-Za-z0-9_']*)$")
-TOKEN_RE = re.compile(r"«[^»\n]*»|[A-Za-z_][A-Za-z0-9_']*|_[A-Za-z0-9_']*|\d+|[^\s]")
+IDENTIFIER = re.compile(r"^(?:«[^»]+»|[A-Za-z_][A-Za-z0-9_'!?]*|_[A-Za-z0-9_'!?]*)$")
+TOKEN_RE = re.compile(r"«[^»\n]*»|[A-Za-z_][A-Za-z0-9_'!?]*|_[A-Za-z0-9_'!?]*|\d+|[^\s]")
 DECL_KINDS = {"theorem", "lemma", "def", "abbrev", "opaque", "inductive", "structure", "class"}
 GENERATIVE_COMMANDS = {"syntax", "macro", "macro_rules", "elab", "elab_rules", "declare_syntax_cat"}
 CONTEXT_COMMANDS = {"section", "variable", "variables", "notation", "infix", "infixl", "infixr",
@@ -583,7 +584,8 @@ def _module_for_file(path: Path, root: Path, module_roots: list[Path]) -> str:
     return max(candidates)[1]
 
 
-def _make_probe(imports: list[str], checks: list[dict[str, Any]], theorem_names: list[str]) -> str:
+def _make_probe(imports: list[str], checks: list[dict[str, Any]], theorem_names: list[str],
+                owned_modules: list[str]) -> str:
     replay_imports = {check["replay"]["import"] for check in checks if check.get("replay")}
     lines = [f"import {name}" for name in sorted(set(imports) | replay_imports)]
     lines.append("")
@@ -640,9 +642,132 @@ def _make_probe(imports: list[str], checks: list[dict[str, Any]], theorem_names:
         if namespace:
             lines.append(f"end {namespace}")
     lines.append("")
-    lines.extend(f"#print axioms {name}" for name in theorem_names)
+    # Enumerate theorem constants in exact owned modules. The target list is
+    # printed only for constants not already covered as module-owned theorems.
+    lines.extend(["open Lean Elab Command", "", "run_cmd do", "  let env ← getEnv"])
+    lines.append("  let ownedModules : Array Name := #[" + ", ".join(f"`{m}" for m in owned_modules) + "]")
+    lines.append("  let targetNames : Array Name := #[" + ", ".join(f"`{n}" for n in theorem_names) + "]")
+    lines.extend([
+        "  let mut seenTheoremNames : Std.HashSet Name := {}",
+        "  for targetModule in ownedModules do",
+        "    let some moduleIdx := env.header.moduleNames.findIdx? (· == targetModule)",
+        "      | throwError m!\"audit module not present in environment: {targetModule}\"",
+        "    let moduleData := env.header.moduleData[moduleIdx]!",
+        "    let mut theoremCount : Nat := 0",
+        "    for info in moduleData.constants do",
+        "      if let ConstantInfo.thmInfo _ := info then",
+        "        theoremCount := theoremCount + 1",
+        "        let isPrivate := isPrivateName info.name",
+        "        let privateAlias := if isPrivate then Json.str (privateToUserName info.name).toString else Json.null",
+        "        let theoremMarker := Json.mkObj [(\"module\", toJson targetModule.toString), (\"module_index\", toJson moduleIdx), (\"kernel_name\", toJson info.name.toString), (\"is_private\", toJson isPrivate), (\"private_alias\", privateAlias)]",
+        "        logInfo m!\"AUDIT_OWN_THM_JSON::{theoremMarker.compress}\"",
+        "        if !seenTheoremNames.contains info.name then",
+        "          seenTheoremNames := seenTheoremNames.insert info.name",
+        "          elabCommand (← `(#print axioms $(mkCIdent info.name)))",
+        "    logInfo m!\"AUDIT_MODULE::{targetModule}::{moduleIdx}::{theoremCount}\"",
+        "  for targetName in targetNames do",
+        "    if !seenTheoremNames.contains targetName then",
+        "      elabCommand (← `(#print axioms $(mkCIdent targetName)))",
+        "",
+    ])
     return "\n".join(lines) + "\n"
 
+
+
+_AUDIT_MODULE_MARKER = re.compile(r"AUDIT_MODULE::([^\s:]+)::(\d+)::(\d+)")
+_AUDIT_THM_MARKER = re.compile(r"AUDIT_OWN_THM_JSON::(\{[^\r\n]*\})")
+
+
+def _parse_owned_theorem_inventory(
+    output: str,
+    expected_modules: list[str],
+    lexical_public: set[tuple[str, str]] | None = None,
+    lexical_private: Counter[tuple[str, str]] | None = None,
+) -> tuple[list[str], dict[str, Any], str, list[str]]:
+    module_rows: dict[str, tuple[int, int]] = {}
+    theorem_rows: list[dict[str, Any]] = []
+    axiom_lines: list[str] = []
+    problems: list[str] = []
+    for line in output.splitlines():
+        module_match = _AUDIT_MODULE_MARKER.fullmatch(line)
+        theorem_match = _AUDIT_THM_MARKER.fullmatch(line)
+        if module_match:
+            module, index, count = module_match.group(1), int(module_match.group(2)), int(module_match.group(3))
+            if module in module_rows:
+                problems.append(f"duplicate module inventory marker: {module}")
+            else:
+                module_rows[module] = (index, count)
+            continue
+        if theorem_match:
+            try:
+                row = json.loads(theorem_match.group(1))
+            except json.JSONDecodeError as exc:
+                problems.append(f"invalid theorem inventory JSON: {exc}")
+                continue
+            if (not isinstance(row, dict) or not isinstance(row.get("module"), str)
+                    or type(row.get("module_index")) is not int
+                    or not isinstance(row.get("kernel_name"), str)
+                    or type(row.get("is_private")) is not bool):
+                problems.append("theorem inventory record has malformed module/name/classification fields")
+                continue
+            alias = row.get("private_alias")
+            if row["is_private"] and not isinstance(alias, str):
+                problems.append(f"private theorem lacks its user-name alias: {row['kernel_name']}")
+            if not row["is_private"] and alias is not None:
+                problems.append(f"public theorem has an unexpected private alias: {row['kernel_name']}")
+            theorem_rows.append(row)
+            continue
+        axiom_lines.append(line)
+    expected = sorted(set(expected_modules))
+    if sorted(module_rows) != expected:
+        problems.append(f"exact module set mismatch: expected={expected}, found={sorted(module_rows)}")
+    indices: dict[int, str] = {}
+    for module, (index, count) in module_rows.items():
+        if index in indices and indices[index] != module:
+            problems.append(f"environment module index {index} reused by {indices[index]} and {module}")
+        indices[index] = module
+        observed = [row for row in theorem_rows if row["module"] == module]
+        if len(observed) != count:
+            problems.append(f"thmInfo count mismatch for {module}: marker={count}, names={len(observed)}")
+        if any(row["module_index"] != index for row in observed):
+            problems.append(f"module index mismatch among theorem markers for {module}")
+    if any(row["module"] not in module_rows for row in theorem_rows):
+        problems.append("theorem inventory contains a module without an exact module marker")
+    names = [row["kernel_name"] for row in theorem_rows]
+    occurrence_keys = [(row["module"], row["module_index"], row["kernel_name"]) for row in theorem_rows]
+    if len(occurrence_keys) != len(set(occurrence_keys)):
+        problems.append("duplicate module-owned theorem occurrence marker")
+    unique_names = sorted(set(names))
+    if not unique_names:
+        problems.append("no module-owned theorem constants were enumerated")
+    public_owned = {(row["module"], row["kernel_name"])
+                    for row in theorem_rows if not row["is_private"]}
+    private_owned = Counter((row["module"], row["private_alias"])
+                            for row in theorem_rows if row["is_private"])
+    for pair in sorted((lexical_public or set()) - public_owned):
+        problems.append(f"lexical public theorem is absent or misattributed in thmInfo inventory: {pair}")
+    for pair, needed in (lexical_private or Counter()).items():
+        if private_owned[pair] < needed:
+            problems.append(
+                f"lexical private theorem alias is absent or misattributed in thmInfo inventory: {pair}"
+            )
+    occurrence_records = [{"module": row["module"], "module_index": row["module_index"],
+                           "kernel_name": row["kernel_name"], "is_private": row["is_private"],
+                           "private_alias": row["private_alias"]}
+                          for row in theorem_rows]
+    occurrence_records.sort(key=lambda row: (row["module"], row["module_index"], row["kernel_name"]))
+    inventory = {
+        "modules": [{"module": module, "module_index": module_rows[module][0],
+                     "theorem_count": module_rows[module][1]}
+                    for module in expected if module in module_rows],
+        "occurrence_count": len(theorem_rows),
+        "theorem_count": len(unique_names),
+        "kernel_names": unique_names,
+        "occurrences": occurrence_records,
+    }
+    inventory_payload = json.dumps(inventory, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    inventory["sha256"] = hashlib.sha256(inventory_payload.encode("utf-8")).hexdigest()
+    return unique_names, inventory, "\n".join(axiom_lines) + "\n", problems
 
 def audit_inputs_digest(root: Path, manifest_path: Path, audit_files: tuple[str, ...] | list[str] = (),
                         generated_probe: str | None = None,
@@ -691,7 +816,8 @@ def _manifest_digest(path: Path) -> str:
 
 
 def _write_receipt(path: Path, root: Path, manifest_path: Path, manifest: dict[str, Any],
-                   check: dict[str, Any], all_names: list[str], tree: str, probe_text: str) -> None:
+                   check: dict[str, Any], all_names: list[str], inventory: dict[str, Any], tree: str,
+                   probe_text: str) -> None:
     try:
         manifest_rel = manifest_path.relative_to(root).as_posix()
     except ValueError as exc:
@@ -730,7 +856,7 @@ def _write_receipt(path: Path, root: Path, manifest_path: Path, manifest: dict[s
         replay_entry["replay_hash"] = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
         replays.append(replay_entry)
     receipt = {
-        "receipt_version": 1,
+        "receipt_version": 2,
         "status": "audit_passed",
         "claim_id": check["id"],
         "classification": check["classification"],
@@ -757,6 +883,7 @@ def _write_receipt(path: Path, root: Path, manifest_path: Path, manifest: dict[s
         "generated_probe_sha256": hashlib.sha256(probe_text.encode("utf-8")).hexdigest(),
         "kernel_replays": replays,
         "lake_build_exit": 0,
+        "declaration_inventory": inventory,
         "axiom_audit": {
             "status": "passed",
             "report_count": len(all_names),
@@ -797,7 +924,6 @@ def main(argv: list[str] | None = None) -> int:
     problems.extend(core.scan_placeholders(lean, root))
 
     public_declarations = [item for item in declarations if not item["private"]]
-    private_count = sum(1 for item in declarations if item["private"])
     decl_by_name = {item["name"]: item for item in public_declarations}
     target_names: list[str] = []
     manifest_imports = manifest.get("imports", [])
@@ -805,8 +931,15 @@ def main(argv: list[str] | None = None) -> int:
         problems.append("manifest.imports must be an array of Lean module names")
         manifest_imports = []
     imports = set()
+    owned_modules: set[str] = set()
+    lexical_public: set[tuple[str, str]] = set()
+    lexical_private: Counter[tuple[str, str]] = Counter()
     try:
         module_roots = _module_roots(root)
+        for attempt_file in core.lean_files(attempts):
+            attempt_module = _module_for_file(attempt_file, root, module_roots)
+            owned_modules.add(attempt_module)
+            imports.add(attempt_module)
         for check in checks:
             target = check["target"]
             target_file = root / target["file"]
@@ -819,6 +952,7 @@ def main(argv: list[str] | None = None) -> int:
                     f"claim {check['id']}: target.module {target['module']} does not match file module {computed_module}"
                 )
             imports.add(computed_module)
+            owned_modules.add(computed_module)
             target_names.append(target["name"])
             target_names.extend(check["dependency_targets"])
             if check["relation"] in {"same", "negation"} and target["name"] not in decl_by_name:
@@ -826,7 +960,12 @@ def main(argv: list[str] | None = None) -> int:
             if check["relation"] == "lock" and target["name"] in decl_by_name:
                 problems.append(f"claim {check['id']}: relation=lock expects a proposition definition, not theorem/lemma")
         for item in declarations:
-            imports.add(_module_for_file(item["file"], root, module_roots))
+            item_module = _module_for_file(item["file"], root, module_roots)
+            imports.add(item_module)
+            if item["private"]:
+                lexical_private[(item_module, item["name"])] += 1
+            else:
+                lexical_public.add((item_module, item["name"]))
     except (ValueError, OSError) as exc:
         problems.append(str(exc))
     for value in manifest_imports:
@@ -834,7 +973,9 @@ def main(argv: list[str] | None = None) -> int:
             problems.append(f"invalid manifest import module: {value!r}")
         else:
             imports.add(value)
-    all_names = sorted(set(item["name"] for item in public_declarations) | set(target_names))
+    # The elaborated module inventory supersedes lexical declaration discovery for
+    # theorem coverage. Keep target_names separately because locked targets can be defs.
+    all_names: list[str] = []
     if args.receipt:
         if args.claim_id is None and len(checks) != 1:
             problems.append("--claim-id is required with --receipt for a multi-claim manifest")
@@ -859,7 +1000,7 @@ def main(argv: list[str] | None = None) -> int:
     if not isinstance(audit_files, list) or any(not isinstance(p, str) for p in audit_files):
         print("ERROR: manifest.audit_files must be an array of repository-relative paths", file=sys.stderr)
         return 1
-    probe_text = _make_probe(sorted(imports), checks, all_names)
+    probe_text = _make_probe(sorted(imports), checks, sorted(set(target_names)), sorted(owned_modules))
     manifest["_checks"] = checks
     tree_before = audit_inputs_digest(root, manifest_path, audit_files, probe_text)
 
@@ -880,7 +1021,10 @@ def main(argv: list[str] | None = None) -> int:
         print(result.stdout, file=sys.stderr)
         print("ERROR: proposition identity or Lean axiom probe failed", file=sys.stderr)
         return result.returncode
-    problems = core.parse_axiom_output(result.stdout, all_names)
+    inventory_names, inventory, axiom_output, inventory_problems = _parse_owned_theorem_inventory(
+        result.stdout, sorted(owned_modules), lexical_public, lexical_private)
+    all_names = sorted(set(inventory_names) | set(target_names))
+    problems = inventory_problems + core.parse_axiom_output(axiom_output, all_names)
     if problems:
         print("ERROR: axiom audit failed", file=sys.stderr)
         print("\n".join(f"- {problem}" for problem in problems), file=sys.stderr)
@@ -892,16 +1036,17 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     print("Raw #print axioms output:")
-    print(result.stdout, end="" if result.stdout.endswith("\n") else "\n")
+    print(axiom_output, end="" if axiom_output.endswith("\n") else "\n")
     for check in checks:
         print(f"Source lock: {check['source_revision']}:{check['source_path']} "
               f"sha256={check['source_hash']} -> {check['target']['name']} ({check['relation']})")
     print(f"Audit passed: lake build; {len(checks)} source claims; {len(all_names)} axiom reports; "
-          f"{len(lean)} Lean files scanned; {private_count} private helpers checked through public dependencies.")
+          f"{len(lean)} Lean files scanned; {inventory['theorem_count']} module-owned theorem constants inventoried.")
     for claim_id, destination in requests:
         check = next(check for check in checks if check["id"] == claim_id)
         try:
-            _write_receipt(destination, root, manifest_path, manifest, check, all_names, tree_after, probe_text)
+            _write_receipt(destination, root, manifest_path, manifest, check, all_names, inventory,
+                           tree_after, probe_text)
         except (OSError, ValueError) as exc:
             print(f"ERROR: could not write audit receipt: {exc}", file=sys.stderr)
             return 1

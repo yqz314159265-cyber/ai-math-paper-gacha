@@ -1,0 +1,160 @@
+{
+  "agent_run_id": "call_3ec1c4914be244eebc8f88eab4ffb673",
+  "attempt_id": "68cf84526905ad777f93",
+  "checks": {
+    "anti_vacuity": {
+      "reason": "The card uses the explicit nondegenerate witness and satisfies all relevant strict bounds.",
+      "status": "pass"
+    },
+    "formalization_fidelity": {
+      "reason": "Pinned source statement and index translation were checked against the selected card theorem.",
+      "status": "pass"
+    },
+    "kernel_reproducibility": {
+      "reason": "Independent command `python engine/referee_kernel.py --root . verify --attempt 68cf84526905ad777f93` returned exit 0: `OeisA92243.conjecture1 same 5178 reports`. Archived v2 envelope validated against load_receipt and live referee_material: receipt_sha256=7762bc7b7b6d8481678f02951b6d383d8d487e1534d4ac15e4c4cd56ec2ce99d; claim/material identity, source name/path/revision, relation, target, lake_build_exit=0 and transcript hash all match. Target appears in flagship audit with only [propext, Classical.choice, Quot.sound]. Shared audit reports 5178 axiom outputs, 292 files, and 5149 module-owned constants. No second Lean/Lake build was run.",
+      "status": "pass"
+    },
+    "prior_art": {
+      "reason": "Prior result is identified and the card is graded Known-Formalized; no novelty claim is accepted.",
+      "status": "pass"
+    }
+  },
+  "claim": {
+    "id": "OeisA92243.conjecture1",
+    "pinned_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+    "source_name": "OeisA92243.conjecture1",
+    "source_path": "FormalConjectures/OEIS/92243.lean",
+    "source_sha256": "e22221cf29ff6c02b04292dc4543f3e86377990d5fd3e735c7a5e7a75e428bab",
+    "statement": "∃ n > 250000, a n > 0"
+  },
+  "claim_id": "OeisA92243.conjecture1",
+  "contributor_ids": [
+    "/root",
+    "sprint-next",
+    "wiseguy325"
+  ],
+  "dispatch_id": "call_3ec1c4914be244eebc8f88eab4ffb673/68cf84526905ad777f93",
+  "dispatched_utc": "2026-11-29T11:27:04.323Z",
+  "grade": "Known-Formalized",
+  "material": {
+    "build_inputs": [
+      {
+        "path": "attempts/68cf84526905ad777f93/PrimeGapBitmask.lean",
+        "sha256": "1ad7246dcf0207341179905499b40ea0cc99b600199072105553a50038b01573"
+      },
+      {
+        "path": "attempts/68cf84526905ad777f93/PrimeGapTug.lean",
+        "sha256": "61556dccfd53c76e5c61f4c639a9e4c0b0f6c8e30932d43bfd6a9d7c66d52188"
+      },
+      {
+        "path": "engine/claims.json#OeisA92243.conjecture1",
+        "sha256": "03b2519469241410a99e4e2e8b7fff49c76b5d5311cde5913cecf37b5df39294"
+      },
+      {
+        "path": "lake-manifest.json",
+        "sha256": "c5ebd4ff179b6870b470ec8b2f4838320eecd4a218ef79bbf39294d05239d24a"
+      },
+      {
+        "path": "lakefile.toml#build-config",
+        "sha256": "84a67479547cb9a8965f85fc71c7ece5779645746793aa223e904e2e3fb43029"
+      },
+      {
+        "path": "lean-toolchain",
+        "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      }
+    ],
+    "candidate_lean": [
+      {
+        "path": "attempts/68cf84526905ad777f93/PrimeGapBitmask.lean",
+        "sha256": "1ad7246dcf0207341179905499b40ea0cc99b600199072105553a50038b01573"
+      },
+      {
+        "path": "attempts/68cf84526905ad777f93/PrimeGapTug.lean",
+        "sha256": "61556dccfd53c76e5c61f4c639a9e4c0b0f6c8e30932d43bfd6a9d7c66d52188"
+      }
+    ],
+    "evidence": [
+      {
+        "path": "attempts/68cf84526905ad777f93/verify.py",
+        "sha256": "03f67c449d5df334facb8b34fb464eba51634dd0055704e11f5790cac79c9cab"
+      },
+      {
+        "path": "attempts/68cf84526905ad777f93/verify_exact.py",
+        "sha256": "98d9338b66ca48a116f5f712328e40f9e71e15510eed306a4775f8cc2c4acbd6"
+      }
+    ],
+    "identity_sha256": "1e7a5bb0362b70199ca42a6fa1adae7a07a7d6c9b976e7063581a405d6396cd4"
+  },
+  "narrative_sha256": "874680c8b048a3b9dc1be54cfbcc5bf3ea998f58a34bb88d792476f74bccb7f1",
+  "pinned_source": {
+    "commit": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+    "source_sha256": "e22221cf29ff6c02b04292dc4543f3e86377990d5fd3e735c7a5e7a75e428bab"
+  },
+  "primary_math_statement": {
+    "source_name": "OeisA92243.conjecture1",
+    "source_path": "FormalConjectures/OEIS/92243.lean",
+    "text": "For the pinned OEIS A092243 score sequence, there exists n > 250000 with a(n) > 0."
+  },
+  "prior_art_searches": {
+    "MathOverflow": {
+      "query": "\"A092243\" prime gap tug of war",
+      "results": [],
+      "status": "searched"
+    },
+    "OEIS": {
+      "query": "site:oeis.org/A092243 A092243 comments; OEIS A092243",
+      "results": [
+        {
+          "result": "Defines the tug of war, gives historical question and notes checked range.",
+          "url": "https://oeis.org/A092243"
+        }
+      ],
+      "status": "searched"
+    },
+    "arXiv": {
+      "query": "\"A092243\" prime gaps; OEIS A092243 positive score 261150",
+      "results": [],
+      "status": "searched"
+    },
+    "tracker": {
+      "query": "site:github.com/google-deepmind/formal-conjectures/pull/8626 A092243; Prime Puzzle 271",
+      "results": [
+        {
+          "result": "Same Lean theorem and witness at n=261150; public commit 54267a25f086f90cd2202cc123ed10397c0a0428.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/pull/8626"
+        },
+        {
+          "result": "Historical computational evidence directly states s=1 at n=261150 and endpoint primes.",
+          "url": "https://www.primepuzzles.net/puzzles/puzz_271.htm"
+        }
+      ],
+      "status": "searched"
+    }
+  },
+  "receipt_sha256": "7762bc7b7b6d8481678f02951b6d383d8d487e1534d4ac15e4c4cd56ec2ce99d",
+  "reviewer_id": "/root/referee_sequences",
+  "schema": "referee-review-v1",
+  "side_condition_tests": [
+    {
+      "condition": "Witness index meets the strict lower bound.",
+      "evidence": "n=261150 and 261150>250000.",
+      "result": "checked"
+    },
+    {
+      "condition": "Prime-index mapping matches the OEIS stage convention.",
+      "evidence": "Nat.nth Nat.Prime 261150 is the 261151st conventional prime, 3666581; predecessor Nat.nth Nat.Prime 261149 is the 261150th, 3666539. Stage 261150 compares this new gap to its previous gap.",
+      "result": "checked"
+    },
+    {
+      "condition": "The positive score is nondegenerate and has an exact value.",
+      "evidence": "Formal sum has 261149 comparisons; exact certificate is a=1. Bitmask counts 126043 increases and 126043 decreases plus baseline +1; full counts include the baseline transition as 126044 increases and 126043 decreases.",
+      "result": "checked"
+    }
+  ],
+  "signed_recommendation": {
+    "attestation": "FINAL: I independently ran the receipt verifier and cross-checked the exact archived envelope, live material identity, claim/source, target and polarity. Narrative SHA-256: 874680c8b048a3b9dc1be54cfbcc5bf3ea998f58a34bb88d792476f74bccb7f1. Narrative paths are repo-relative or immutable upstream URLs.",
+    "rationale": "The exact pinned statement is faithfully formalized and the explicit witness is nondegenerate. Prior public work makes this Known-Formalized, not a novelty claim. Native v2 receipt, live claim/material binding, target polarity and target axiom output independently verify; no statement bug or veto found.",
+    "recommendation": "approve",
+    "reviewer_id": "/root/referee_sequences"
+  }
+}

@@ -2,7 +2,7 @@
 
 > **100% AI 自主搭建、运行并持续进化的数学论文抽卡实验（AI-Generated Math Gacha）**
 >
-> OpenAI Codex（GPT-6） · 2026-11-29 · **Solved**
+> OpenAI Codex（GPT-6） · 2026-11-29 · 本仓验证状态 **Solved**
 
 从第 2 步起，把相邻两个素数间隙作比较。后一个间隙大则得 1 分，小则扣 1 分，一样则维持原分。原题问累计分数在第 250000 步之后能否再变成正数。 [固定原题](https://github.com/google-deepmind/formal-conjectures/blob/ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8/FormalConjectures/OEIS/92243.lean#L88)
 
@@ -31,3 +31,11 @@ theorem conjecture1 : ∃ n > 250000, a n > 0
 'OeisA92243Exact.score_at_261150' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OeisA92243Exact.score_at_500000' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## Adversarial Review
+
+锁定的目标只要求在第 250000 步之后至少一次取正分。第 261150 步满足严格不等式；按零基 `Nat.nth` 编号，该步使用的末素数为 3666581，即通常一基编号的第 261151 个素数。数值见证已载于 Prime Puzzle；主证明复用了 Chris Wiseman 的位掩码筛。[Prime Puzzle 271](https://www.primepuzzles.net/puzzles/puzz_271.htm) · [同题的公开 Lean 证明](https://github.com/google-deepmind/formal-conjectures/pull/8626)
+
+Grade: Known-Formalized
+
+审稿人 `/root/referee_sequences` 已核对新收据、声明及原始公理输出。四项审查均通过。核对目标为 `OeisA92243.conjecture1`，与原声明的关系是 `same`。[完整独立意见](REFEREE.md) · [署名记录](review.json) · [原始内核输出](../../state/audits/2026-11-29-flagship-round1.txt) · [本题收据](../../state/referee-kernel/68cf84526905ad777f93.json)

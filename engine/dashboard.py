@@ -3,12 +3,23 @@
 import argparse
 import json
 from pathlib import Path
+import importlib.util
 import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
 START = "<!-- portfolio:begin -->"
 END = "<!-- portfolio:end -->"
+
+
+def _load_state(path):
+    coordinator_path = Path(__file__).with_name("coordinator.py")
+    spec = importlib.util.spec_from_file_location("dashboard_coordinator", coordinator_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Cannot load coordinator: {coordinator_path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.load_state(path)
 
 
 def cell(value):
@@ -68,12 +79,13 @@ def dashboard(portfolio, root):
     shortlist_used = any(card.get("draw", {}).get("draw_protocol") == "gacha-draw-v1.1-three-candidates"
                          for card in portfolio["attempts"].values())
     version = "1.1" if shortlist_used else str(portfolio["version"])
+    heading = f"框架 V1.2 · 抽签规则 V{version}" if portfolio.get("referee_policy") else f"V{version}"
     rows = [
-        f"V{version} · 调度记录 {portfolio['round']} · 研究并发上限 {portfolio['parallelism']} · "
-        f"难题席位上限 {min(2, portfolio['parallelism'] // 3)}。",
+        f"{heading} · 调度记录 {portfolio['round']} · 研究并发上限 {portfolio['parallelism']} · "
+        f"难题席位上限 {min(2, portfolio['parallelism'] // 3)}，其中一个是 FibonacciPrimes 常驻席。",
         "",
-        "| 题目 | 方向 | 已证结论与证据范围 | Lean 文件 | 分档 | 状态 | 负责人 | 下一动作 |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+        "| 题目 | 方向 | 已证结论与证据范围 | Lean 文件 | 分档 | 状态 | 原创性分级 | 负责人 | 下一动作 |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for attempt in sorted(portfolio["attempts"].values(), key=lambda x: (x["tier"], x["name"])):
         dossier = Path("attempts") / attempt["id"] / "REPORT.md"
@@ -89,6 +101,7 @@ def dashboard(portfolio, root):
         rows.append("| " + " | ".join([
             label, cell(direction), cell(conclusion), _file_cell(lean_files),
             cell(attempt["tier"]), cell(attempt["validation_status"]),
+            cell(attempt.get("originality_grade") or ("待独立复审" if attempt.get("status") == "pending_review" else "—")),
             cell(attempt.get("owner") or ("已归档" if attempt.get("audit_status") == "accepted" else "待分配")), cell(attempt.get("next_action", "")),
         ]) + " |")
     return "\n".join(rows)
@@ -100,7 +113,7 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     root = args.root.resolve()
-    state = json.loads((root / "state/PORTFOLIO.json").read_text(encoding="utf-8"))
+    state = _load_state(root / "state/PORTFOLIO.json")
     readme = root / "README.md"
     before = readme.read_text(encoding="utf-8")
     if before.count(START) != 1 or before.count(END) != 1:

@@ -1,0 +1,168 @@
+{
+  "agent_run_id": "call_8f3f6c1a6013457089f73061129ba228",
+  "attempt_id": "OeisA86766_conjecture2",
+  "checks": {
+    "anti_vacuity": {
+      "reason": "104040 meets the hypotheses; an unbounded difference-of-squares argument excludes every positive repeat count.",
+      "status": "pass"
+    },
+    "formalization_fidelity": {
+      "reason": "Locked OEIS definition and conjecture2 binders match the decimal-repeat sequence and Farideh Firoozbakht’s exact positive non-power statement; no length restriction or extra quantifier found.",
+      "status": "pass"
+    },
+    "kernel_reproducibility": {
+      "reason": "Production referee_kernel.py verify accepted the archived v2 receipt and raw transcript: exit-0 whole-project build, exact claim/source/negation polarity, candidate material identity match, target axiom list [propext, Classical.choice, Quot.sound], and no sorryAx or custom axiom. The transcript records 15 source locks, 5,178 axiom reports, 292 Lean files, and 5,149 module-owned theorem constants. No Lean runner was invoked by this referee.",
+      "status": "pass"
+    },
+    "prior_art": {
+      "reason": "OEIS records the conjecture false; sweety439’s 2022 post gives a non-power counterexample family; merged PR #8408 and its linked Palomar record already publish both 104040 and 750760 with the same identities.",
+      "status": "pass"
+    }
+  },
+  "claim": {
+    "id": "OeisA86766.conjecture2",
+    "pinned_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+    "source_name": "OeisA86766.conjecture2",
+    "source_path": "FormalConjectures/OEIS/86766.lean",
+    "source_sha256": "6d83877171fc32c8250da639615d6ae91deaf3bb25505c73530edcb3db7b5199",
+    "statement": "a n ≠ 0"
+  },
+  "claim_id": "OeisA86766.conjecture2",
+  "contributor_ids": [
+    "/root",
+    "sprint-prefix"
+  ],
+  "dispatch_id": "call_8f3f6c1a6013457089f73061129ba228/OeisA86766_conjecture2",
+  "dispatched_utc": "2026-11-29T11:27:11.953Z",
+  "grade": "Known-Formalized",
+  "material": {
+    "build_inputs": [
+      {
+        "path": "attempts/OeisA86766_conjecture2/OEISA086766Counterexample.lean",
+        "sha256": "dea6b241f7bdaea1ccfadfe8defcde6b1f7cda26868bf9ef6369dd700ef3e58a"
+      },
+      {
+        "path": "engine/claims.json#OeisA86766.conjecture2",
+        "sha256": "d74542ba6950783dae9684478cf65c57cac9c283656eb73801e899c24e831ca5"
+      },
+      {
+        "path": "lake-manifest.json",
+        "sha256": "c5ebd4ff179b6870b470ec8b2f4838320eecd4a218ef79bbf39294d05239d24a"
+      },
+      {
+        "path": "lakefile.toml#build-config",
+        "sha256": "4a1103781dc10377f17bacd453e3f318e615611f42600b4a8f5b0aa8aa96644f"
+      },
+      {
+        "path": "lean-toolchain",
+        "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      }
+    ],
+    "candidate_lean": [
+      {
+        "path": "attempts/OeisA86766_conjecture2/OEISA086766Counterexample.lean",
+        "sha256": "dea6b241f7bdaea1ccfadfe8defcde6b1f7cda26868bf9ef6369dd700ef3e58a"
+      }
+    ],
+    "evidence": [
+      {
+        "path": "attempts/OeisA86766_conjecture2/verify.py",
+        "sha256": "62d312e61ff8c3da43cd2044762c114425b1f0241a060b23c014653d3e138773"
+      },
+      {
+        "path": "attempts/OeisA86766_conjecture2/verify_family.py",
+        "sha256": "ec5a0738734f49ff726b75e5b555f9aff594b0af205c14a11c04e3031f7b4bff"
+      }
+    ],
+    "identity_sha256": "0a1cba37a919942fe12a9b8f621b8dcbda7d9d460ff554713f4e72bbfffb2c92"
+  },
+  "narrative_sha256": "e57789a965faa0dd90f1758ff2748fc5fff7af176b617434b669fa08d1b22eff",
+  "pinned_source": {
+    "commit": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+    "source_sha256": "6d83877171fc32c8250da639615d6ae91deaf3bb25505c73530edcb3db7b5199"
+  },
+  "primary_math_statement": {
+    "source_name": "OeisA86766.conjecture2",
+    "source_path": "FormalConjectures/OEIS/86766.lean",
+    "text": "For every n : ℕ, if 0 < n and (∀ m : ℕ, n ≠ 10^m), then a n ≠ 0. The source defines a(n) as the least positive repeat count yielding a prime from the decimal block formed by repeating n and appending 1, or 0 if no such repeat count exists."
+  },
+  "prior_art_searches": {
+    "MathOverflow": {
+      "query": "site:mathoverflow.net A086766",
+      "results": [],
+      "status": "searched"
+    },
+    "OEIS": {
+      "query": "site:oeis.org/A086766 A086766 conjecture 2 repeated concatenating n prime; opened https://oeis.org/A086766 and /internal",
+      "results": [
+        {
+          "date": "Firoozbakht comment 2015-01-07; Hasler warning 2015-01-08",
+          "scope": "Exact non-power-of-ten conjecture appears; entry says it is false and warns the older no-zero conjecture is false.",
+          "title": "OEIS A086766 entry and comments",
+          "url": "https://oeis.org/A086766"
+        },
+        {
+          "date": "2022-07-10",
+          "scope": "sweety439 gives repeat-block closure from a(100)=0 to non-powers including 100100 and 100100100; archive direct-open was rate-limited, indexed text was readable.",
+          "title": "Mersenneforum archive: The conjecture in OEIS A086766 is false",
+          "url": "https://archive.ph/zao2Y"
+        }
+      ],
+      "status": "searched"
+    },
+    "arXiv": {
+      "query": "site:arxiv.org A086766 prime concatenation",
+      "results": [],
+      "status": "searched"
+    },
+    "tracker": {
+      "query": "site:github.com/google-deepmind/formal-conjectures/pull/8408 A086766 104040; opened PR #8408 and attempted its Palomar link",
+      "results": [
+        {
+          "date": "opened 2026-11-27, merged 2026-11-28",
+          "scope": "States both 104040 and 750760, repeats the same difference-of-squares certificates, links PALOMAR-2026-11-27-000028 and reports Lean kernel plus NanoDa checks.",
+          "title": "Formal Conjectures PR #8408: mark conjecture2 disproved and link Palomar proof",
+          "url": "https://github.com/google-deepmind/formal-conjectures/pull/8408"
+        },
+        {
+          "date": "attempted 2026-11-29",
+          "scope": "Direct read returned cache miss; exact-ID/domain searches had no indexed hit. Entry contents are attributed to PR #8408, not claimed as directly inspected.",
+          "title": "Palomar registry entry access attempt",
+          "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000028"
+        }
+      ],
+      "status": "searched"
+    }
+  },
+  "receipt_sha256": "eb647bfb11748d7cdebcf937b2cb383286af702dad2e0e92686f00359a706138",
+  "reviewer_id": "/root/referee_fidelity",
+  "schema": "referee-review-v1",
+  "side_condition_tests": [
+    {
+      "condition": "n is positive",
+      "evidence": "The literal source binder has hn : 0 < n; witness n=104040 is positive.",
+      "result": "checked"
+    },
+    {
+      "condition": "n is not 10^m for every natural m",
+      "evidence": "104040 is divisible by 3 while 10^m is never divisible by 3.",
+      "result": "checked"
+    },
+    {
+      "condition": "repeat count ranges over all positive natural r without a finite cutoff",
+      "evidence": "The source takes sInf over all r with 0 < r; the inspected proof derives its factorization for arbitrary r>0.",
+      "result": "checked"
+    },
+    {
+      "condition": "candidate set may be empty and then a(n)=0",
+      "evidence": "The source defines zero for no prime candidate; the local proof shows the set empty for 104040.",
+      "result": "checked"
+    }
+  ],
+  "signed_recommendation": {
+    "attestation": "I, /root/referee_fidelity, attest that this recommendation reflects my independent review of the pinned statement, primary-source comparison, prior-art searches, nonvacuity evidence, exact candidate material, and verified native receipt. I did not run Lean or edit production files.",
+    "rationale": "The exact OEIS conjecture is faithfully represented, its prior refutation and formalization are documented, the witness is nonvacuous, and the v2 receipt verifies the matching negation theorem with standard axioms only.",
+    "recommendation": "approve",
+    "reviewer_id": "/root/referee_fidelity"
+  }
+}

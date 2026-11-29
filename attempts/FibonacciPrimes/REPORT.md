@@ -6,6 +6,22 @@
 
 设 $F_0=0, F_1=1, F_{n+2}=F_n+F_{n+1}$。记 $P^-(F_p)$ 为最小素因子，$\log$ 为自然对数。对所有充分大的 $X$，素数 $p\le X$ 中超过 90% 满足 $P^-(F_p)>2^{-30}p\log p$，超过 20% 满足 $P^-(F_p)>2^{-27}p\log p$。对每个自然数值函数 $K(p)=o(\log p)$，满足 $P^-(F_p)>pK(p)$ 的素数下标在全体素数中的相对自然密度为 1。证明给出显式的素数对计数上界。此前用不同的构造还证明了对任意 $A>1/2$ 的下界 $p\log\log(p)/A$。排除小因子之后，整项仍有可能是合数。实例如下：$F_{101}=743519377\times770857978613$，其最小非平凡因子大于 10,000。原猜想的无限性和它的否定均未证出。
 
+## 旗舰研究轮 1 · 用 Cassini 恒等式提升到模 p²
+
+取素数 p>5，记 ε=(5/p)∈{−1,1}、m=F_{p−ε}。Lean 已独立编译以下同余
+
+$$2ε(F_p−ε)≡m\pmod{p^2}.$$
+
+它把 Fₚ 模 p 的已知符号提升到模 p²：相邻项 m 的余数决定 Fₚ 的第一项修正。令 x=Fₚ，由 Cassini 恒等式有 x²=1+εxm+m²。代入 x=ε+pa、m=pb，比较等式模 p² 的一次项即得，两个符号分支都适用。Python 用快速倍增独立核对 7≤p≤100000 的 9,589 个素数，其中 4,777 个符号为正，4,812 个为负。[Lean 定理](Gacha/PrimeIndexCassiniQuotient.lean) · [复算脚本](cassini_quotient_probe.py) · [输出](cassini-quotient-results.json)
+
+同一轮另把素因子 q=kp±1 的必要条件整理成模 20 分类。以 p=89 为例，真实因子 1069=12·89+1 满足正号分支；89 自己并不整除 F₈₉。[乘子分类与实例](Gacha/MultiplierMod20.lean)
+
+相邻项除以 p 是经典 Fibonacci 商。Sun 与 Sun 研究了该商及 Wall 问题，本次工作在现有代码库中给出了两种符号统一的内核证明，尚未导出无穷多个斐波那契素数。[Sun 与 Sun 的论文](https://matwbn.icm.edu.pl/ksiazki/aa/aa60/aa6046.pdf)
+
+## 公差 8 的因子与四次剩余
+
+设 p>5、q=8p+1 都是素数，且 φ 是 X²−X−1 在模 q 域中的根。Lean 证明 q 整除 F_p 当且仅当 φ 是平方而非四次幂；两根给出相同判定。只要存在根，还必须有 p≡11 (mod 30)、q≡89 (mod 240)。证明先把整除写成 φ^(2p)=−1，再两次使用有限域平方判据。它缩小了这一支的因子候选。旗舰席随后研究已知因子与剩余余因子在模 p² 下的联系。[Lean 定理](Gacha/EighthBoundaryQuartic.lean) · [逐项内核公理输出](../../state/audits/2026-11-29-native-inventory.txt)
+
 ## 固定筛选范围在素数下标上的表现
 
 给定有限个素数，把整除当前项的那些筛选素数各自的局部权重相乘。对每个固定的筛选集合，所有充分大的素数下标 $p$ 都满足这个乘积在 $F_p$ 处严格等于 1。证明对每个被筛的素数排除其成为 $F_p$ 因子的下标，再对有限集合取共同上界。相同权重在完整剩余类上的均值会随截断增大而趋于零。要把筛法用于原题，仍须控制筛选范围随下标共同增大的情形。[Lean 定理](Gacha/ActivePrimeIndexEscape.lean)
@@ -1971,3 +1987,5 @@ Audit passed: lake build; 1379 theorem/lemma axiom reports; 230 Lean files scann
 ```text
 'MathGacha.eighthBoundaryDvdIffPowerTest' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+本次公开版本的全库核验结果为 `Audit passed: lake build; 15 source claims; 5178 axiom reports; 292 Lean files scanned; 5149 module-owned theorem constants inventoried.`。[完整公理输出](../../state/audits/2026-11-29-flagship-round1.txt)

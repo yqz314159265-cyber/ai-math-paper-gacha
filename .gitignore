@@ -3,3 +3,5 @@
 *.pyc
 /state/*.lock
 /state/.*.tmp
+/state/referee-dispatch/*.lock
+/state/research/*.lock

@@ -7,32 +7,32 @@
     ]
   },
   "FibonacciPrimes": {
-    "direction": "用素数指标的因子同余与加权筛研究斐波那契素数",
-    "conclusion": "对素数下标 p>5，Lean 证明在 10p−1 以下只须考虑四个素因子候选。有限范围内还核验了 23 个斐波那契素数；无限性待证。",
+    "direction": "旗舰常驻席 · 斐波那契素数",
+    "conclusion": "常驻旗舰研究轮得到模 p² 的首项修正：2ε(Fₚ−ε)≡F_(p−ε)，其中 ε=(5/p)，p>5 为素数。无限性仍开放。",
     "lean_files": [
-      "attempts/FibonacciPrimes/Gacha/Reduction.lean",
-      "attempts/FibonacciPrimes/Gacha/ActivePrimeIndexEscape.lean",
-      "attempts/FibonacciPrimes/Gacha/FourBoundaryCutoff.lean",
-      "attempts/FibonacciPrimes/Gacha/EighthBoundaryPowerTest.lean"
+      "attempts/FibonacciPrimes/Gacha/PrimeIndexCassiniQuotient.lean",
+      "attempts/FibonacciPrimes/Gacha/MultiplierMod20.lean",
+      "attempts/FibonacciPrimes/Gacha/EighthBoundaryQuartic.lean",
+      "attempts/FibonacciPrimes/Gacha/FourBoundaryCutoff.lean"
     ]
   },
   "OEIS-A189409": {
     "direction": "复核前九个素数乘积平方加一的平方因子反例",
-    "conclusion": "Lean 全库审计通过：238 个 Lean 文件、1,445 项公理报告；核验完整原题的否定及 n=9 时 29² 整除该项。反例由公开来源先行提出，本项目重建并复核证书。",
+    "conclusion": "n=9 时有平方因子 29²。2026 年 8 月 OEIS Open 已有同一反例及通过 SafeVerify 的形式化；本仓库核验同一数学事实。",
     "lean_files": [
       "attempts/OEIS-A189409/PrimorialSprint.lean"
     ]
   },
   "VCDimConvex_two_two_R3": {
     "direction": "三维凸集的加法 VC₂ 维数上界",
-    "conclusion": "Lean 全库审计通过：238 个 Lean 文件、1,445 项公理报告；重放了乘法定义经 to_additive 生成的加法定义，并核验原题完整类型与 (2,2) 上界。数学证明归于公开的 n1ghtr1der365 仓库；上游题库目标仍标 sorry。",
+    "conclusion": "移植 n1ghtr1der365 的公开 Lean 证明，覆盖三维中所有凸集并处理退化网格，得到加法 VC₂ 维数至多 2。",
     "lean_files": [
       "attempts/VCDimConvex_two_two_R3/VCDimConvexR3.lean"
     ]
   },
   "OeisA86766_conjecture2": {
     "direction": "OEIS A086766 · 十进制连写后的素性",
-    "conclusion": "复核公开的 104040 反例，并从平方差恒等式构造出显式无穷反例族。最大公因数给出每个正参数、每个重复次数的真因子。",
+    "conclusion": "OEIS 已记录猜想为假。本仓库以 104040 为见证，对每个正连写次数给出合数证书，并形式化一个反例族。",
     "lean_files": [
       "attempts/OeisA86766_conjecture2/OEISA086766Counterexample.lean",
       "attempts/OeisA86766_conjecture2/OEISA086766Family.lean",
@@ -98,7 +98,7 @@
   },
   "68cf84526905ad777f93": {
     "direction": "OEIS A092243 · 相邻素数间隙的累计得分",
-    "conclusion": "已证第 261150 步得分恰为 1、第 500000 步得分恰为 517。前一结果复核公开见证并解决固定存在命题。",
+    "conclusion": "复核已知见证 n=261150，得分恰为 1。主证明复用 Chris Wiseman 的位掩码证书，另有 n=500000 得分恰为 517 的证书。",
     "lean_files": [
       "attempts/68cf84526905ad777f93/PrimeGapFirstScore.lean",
       "attempts/68cf84526905ad777f93/PrimeGapSecondScore.lean",
@@ -123,19 +123,22 @@
   },
   "37a1b9c8c936bbb897e5": {
     "direction": "OEIS A005258 · Apéry 多项式不可约性",
-    "conclusion": "已证明 n=p−1（p 为素数）或 n=2ʳ 时，原有理多项式不可约；一般指标仍开放。",
+    "conclusion": "任意素数 p 与 r≥0，指标 n=(p−1)pʳ 时原有理多项式不可约。n=20、54、110 等超出原先两类。一般指标仍待证。",
     "lean_files": [
+      "attempts/37a1b9c8c936bbb897e5/AperyScaledFamily.lean",
       "attempts/37a1b9c8c936bbb897e5/AperyFamilies.lean",
       "attempts/37a1b9c8c936bbb897e5/AperyUnbounded.lean",
       "attempts/37a1b9c8c936bbb897e5/AperyCoeff.lean",
-      "attempts/37a1b9c8c936bbb897e5/PrimePowerCentralBinom.lean"
+      "attempts/37a1b9c8c936bbb897e5/PrimePowerCentralBinom.lean",
+      "attempts/37a1b9c8c936bbb897e5/RabinSufficiency.lean"
     ]
   },
   "39209ab27a2020066ae2": {
     "direction": "Rudin 平方项问题 · 公差唯一性",
-    "conclusion": "固定卡池的全称唯一性在 N=6 时失败，公差 120 和首项 49 给出反证。",
+    "conclusion": "题干扩大了论文的唯一性范围。N=6、7 时公差 120 的构造推翻卡池字面断言，Rudin 原猜想仍开放。",
     "lean_files": [
-      "attempts/39209ab27a2020066ae2/RudinLiteralRefutation.lean"
+      "attempts/39209ab27a2020066ae2/RudinLiteralRefutation.lean",
+      "attempts/39209ab27a2020066ae2/RudinSevenPointwise.lean"
     ]
   },
   "57029e2bc24b1e0b40db": {
@@ -145,7 +148,16 @@
   },
   "c8e810438bfaa593c8a1": {
     "direction": "OEIS A242174 · Franel 数的新素因子",
-    "conclusion": "精确计算覆盖 7,000 对参数；唯一没有新素因子的项是 f₅(4)=2·17³。一般的最终存在性开放。",
+    "conclusion": "Lean 核准 3≤r≤5、1≤n≤15 的完整分类，只有 (5,4) 没有新素因子。更大范围的 7,000 对为 Python 精确枚举；最终存在性待证。",
+    "lean_files": [
+      "attempts/c8e810438bfaa593c8a1/FranelSource.lean",
+      "attempts/c8e810438bfaa593c8a1/FranelBoundary.lean",
+      "attempts/c8e810438bfaa593c8a1/FranelFiniteClassification.lean"
+    ]
+  },
+  "35cc391c4f5efc2b5ade": {
+    "direction": "Erdős 1174(i) · 可数边着色与单色三角形",
+    "conclusion": "首个不同位着色通过 388,620 个有限三角形的枚举。正在形式化二进制序列空间给出的基数障碍。",
     "lean_files": []
   }
 }

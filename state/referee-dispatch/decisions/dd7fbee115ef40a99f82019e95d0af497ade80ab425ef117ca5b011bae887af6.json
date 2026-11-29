@@ -1,0 +1,250 @@
+{
+  "agent_run_id": "call_3489fb38506c420f89cc7c08be7d0678",
+  "attempt_id": "494e9b866bc6c96a405c",
+  "checks": {
+    "anti_vacuity": {
+      "reason": "Seed is required positive in MissingBefore and LeastMissingBefore. StopsAt requires positive exponent and excludes every earlier positive exponent; block includes all powers from exponent zero through the stopping exponent. Nat.digits stores digits least-significant first. Reversing both lists preserves infix iff, so the same digit string occurs forward in the ordinary decimal representations. The index-zero Lean witness corresponds to OEIS offset one; permutation is unaffected by this reindexing. Termination is proved uniformly: log(3)/log(10) irrational gives a power with seed digits as a suffix; suffix implies infix. Nat.find selects the least exponent. The generic greedy block theorem proves injectivity and coverage for every positive-valued stopping function; coverage argument uses strictly increasing seeds and the least-missing invariant.",
+      "status": "pass"
+    },
+    "formalization_fidelity": {
+      "reason": "The theorem name and statement match. Saved audit source_anchor_sha256 4c02da1c7db3d5f61447eca73d74cfe3059dad960f7c26404faf431c3155d57b hashes the exact declaration anchor (source begin text plus statement); the ready material source_sha256 1a8b340384ab1fad30b86ad03aaa42f208f7b0ddb34a808a6c09ebf92248e5c5 hashes the whole upstream Git blob. They authenticate different documented objects, not a digest mismatch; the stated rule also matches OEIS A331631.",
+      "status": "pass"
+    },
+    "kernel_reproducibility": {
+      "reason": "Verified archived native v2 receipt f28017e96fb473a594026e09f897f2f5348e288d3c189d81411ae4a84738a7ed: status audit_passed, lake build exit 0, relation same, classification solved, exact claim and pinned revision. Receipt verifier reports 5,178 axioms; transcript audited 292 files and 5,149 owned declarations. Target axioms: propext, Classical.choice, Quot.sound. This referee verified the receipt/transcript and did not run Lean.",
+      "status": "pass"
+    },
+    "prior_art": {
+      "reason": "Known-Formalized. Card report identifies a port/replay of Chris Wiseman (wiseguy325) modules from commit 1be242fff54d176a1b0d586233e0fbd4469179c1; Left to Solve also records an earlier exact formalization. No independent re-proof. Prior art is not a veto; claimed published-literature priority is uncited.",
+      "status": "pass"
+    }
+  },
+  "claim": {
+    "id": "OeisA331631.conjecture",
+    "pinned_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+    "source_name": "OeisA331631.conjecture",
+    "source_path": "FormalConjectures/OEIS/331631.lean",
+    "source_sha256": "1a8b340384ab1fad30b86ad03aaa42f208f7b0ddb34a808a6c09ebf92248e5c5",
+    "statement": "∃ a : ℕ → ℕ, FollowsRule a ∧ Function.Injective a ∧\n      ∀ k > 0, ∃ n, a n = k"
+  },
+  "claim_id": "OeisA331631.conjecture",
+  "contributor_ids": [
+    "/root",
+    "sprint-powers",
+    "wiseguy325"
+  ],
+  "dispatch_id": "call_3489fb38506c420f89cc7c08be7d0678/494e9b866bc6c96a405c",
+  "dispatched_utc": "2026-11-29T11:26:57.107Z",
+  "grade": "Known-Formalized",
+  "material": {
+    "build_inputs": [
+      {
+        "path": "attempts/494e9b866bc6c96a405c/A331631DigitsPowers.lean",
+        "sha256": "67b32f480182147b24304f8cae864cb0167b83e529cfe0bad554af246938f209"
+      },
+      {
+        "path": "attempts/494e9b866bc6c96a405c/A331631GreedyBlock.lean",
+        "sha256": "9f19e70d56fc959b24ee931317d85e773264ec52c737077c7ed3d1f971b4cb86"
+      },
+      {
+        "path": "attempts/494e9b866bc6c96a405c/A331631Permutation.lean",
+        "sha256": "423a63293ac2772b7878405532456205af9399e19f8253eed3ed9dd740788ce6"
+      },
+      {
+        "path": "engine/claims.json#OeisA331631.conjecture",
+        "sha256": "8c0394ea9334f7a0935d77729fae7a65cc9482478d0de5c7ebfc58425017f221"
+      },
+      {
+        "path": "lake-manifest.json",
+        "sha256": "c5ebd4ff179b6870b470ec8b2f4838320eecd4a218ef79bbf39294d05239d24a"
+      },
+      {
+        "path": "lakefile.toml#build-config",
+        "sha256": "10b187553bbec76753bd269652fc1477a610612d74515a4838c75acdaa8f95c7"
+      },
+      {
+        "path": "lean-toolchain",
+        "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+      }
+    ],
+    "candidate_lean": [
+      {
+        "path": "attempts/494e9b866bc6c96a405c/A331631DigitsPowers.lean",
+        "sha256": "67b32f480182147b24304f8cae864cb0167b83e529cfe0bad554af246938f209"
+      },
+      {
+        "path": "attempts/494e9b866bc6c96a405c/A331631GreedyBlock.lean",
+        "sha256": "9f19e70d56fc959b24ee931317d85e773264ec52c737077c7ed3d1f971b4cb86"
+      },
+      {
+        "path": "attempts/494e9b866bc6c96a405c/A331631Permutation.lean",
+        "sha256": "423a63293ac2772b7878405532456205af9399e19f8253eed3ed9dd740788ce6"
+      }
+    ],
+    "evidence": [
+      {
+        "path": "attempts/494e9b866bc6c96a405c/verify.py",
+        "sha256": "151bdfe5972ff75b4c6d5ac9316105a14a0754deec32c1129b936357ad7680b0"
+      }
+    ],
+    "identity_sha256": "0873950d579f5848f09016f723f7d2cfcab8198b7abe49f476679d9865ae8365"
+  },
+  "narrative_sha256": "4e7463c552c66506c032e6e349deb5da7584e77ca93a7fb6cd519b36e4fd4751",
+  "native_receipt": {
+    "claim_id": "OeisA331631.conjecture",
+    "classification": "solved",
+    "lake_build_exit": 0,
+    "lean_files": 292,
+    "material_identity_sha256": "0873950d579f5848f09016f723f7d2cfcab8198b7abe49f476679d9865ae8365",
+    "owned_theorems": 5149,
+    "receipt_sha256": "f28017e96fb473a594026e09f897f2f5348e288d3c189d81411ae4a84738a7ed",
+    "receipt_version": 2,
+    "relation": "same",
+    "reports": 5178,
+    "source_anchor_sha256": "4c02da1c7db3d5f61447eca73d74cfe3059dad960f7c26404faf431c3155d57b",
+    "source_name": "OeisA331631.conjecture",
+    "source_path": "FormalConjectures/OEIS/331631.lean",
+    "source_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+    "status": "audit_passed",
+    "target_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "target_file": "attempts/494e9b866bc6c96a405c/A331631Permutation.lean",
+    "target_name": "OeisA331631.conjecture",
+    "transcript": "state/audits/2026-11-29-flagship-round1.txt",
+    "transcript_sha256": "14e9764b0d099d0ae17438cbd040b8f81f90e4aa3c48c4320445ff7760d81aec"
+  },
+  "pinned_source": {
+    "commit": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+    "source_sha256": "1a8b340384ab1fad30b86ad03aaa42f208f7b0ddb34a808a6c09ebf92248e5c5"
+  },
+  "primary_math_statement": {
+    "exact_target_url": "https://github.com/google-deepmind/formal-conjectures/blob/ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8/FormalConjectures/OEIS/331631.lean",
+    "proof_signatures": [
+      "Nat.irrational_log_div_log_of_pow_ne",
+      "Nat.exists_digits_isSuffix_mul_pow",
+      "Nat.exists_greedyGeometricBlock_perm",
+      "OeisA331631.conjecture"
+    ],
+    "public_sources": [
+      {
+        "authors": "Eric Angelini and Carole Dubois",
+        "date": "2020-01-23",
+        "evidence": "Entry defines the rule, provides examples and current comments; both statement and comments say the permutation property is conjectured.",
+        "scope_limit": "No paper citation or established proof is given in the returned OEIS entry.",
+        "title": "OEIS A331631",
+        "url": "https://oeis.org/A331631"
+      }
+    ],
+    "source_name": "OeisA331631.conjecture",
+    "source_path": "FormalConjectures/OEIS/331631.lean",
+    "text": "The OEIS A331631 greedy sequence is a permutation of the positive integers: take the least unused positive s, append s, 3s, 3^2s, ... through the first later term whose decimal representation contains the decimal digits of s contiguously, then repeat."
+  },
+  "prior_art_searches": {
+    "MathOverflow": {
+      "query": "site:mathoverflow.net \"A331631\" | \"Tripling until the seed's digits reappear\" proof",
+      "results": [
+        {
+          "finding": "No matching discussion found.",
+          "negative_scope": "Exact identifier/title search only; not an exhaustive absence claim.",
+          "url": "https://mathoverflow.net/search?q=%22A331631%22"
+        }
+      ],
+      "status": "searched"
+    },
+    "OEIS": {
+      "query": "site:oeis.org/A331631 \"COMMENTS\" permutation | A331631 OEIS",
+      "results": [
+        {
+          "finding": "Primary entry and comments both say the permutation assertion is conjectured. Author/date, rule, sequence and examples are present; no paper references supplied there.",
+          "url": "https://oeis.org/A331631"
+        }
+      ],
+      "status": "searched"
+    },
+    "arXiv": {
+      "query": "site:arxiv.org \"A331631\" | \"A331631\" \"permutation\" proof | \"A331631\" \"irrational\"",
+      "results": [
+        {
+          "finding": "No matching publication found.",
+          "negative_scope": "Searches used the OEIS identifier and a few exact phrases; papers omitting A331631 or discussing an equivalent result under different terminology may be missed.",
+          "url": "https://export.arxiv.org/api/query?search_query=all%3AA331631"
+        }
+      ],
+      "status": "searched"
+    },
+    "tracker": {
+      "query": "OeisA331631.conjecture, earlier formalizations, and result status",
+      "results": [
+        {
+          "finding": "Same exact theorem had a Lean proof checked 2026-11-27; PR #851. Page labels it a known result and states prior literature without a bibliography. Multiple proof submissions shown. Strong evidence for Known-Formalized, insufficient to verify published mathematical priority.",
+          "url": "https://lefttosolve.com/p/OeisA331631.conjecture"
+        },
+        {
+          "finding": "Prior exact formalization, separate from this card.",
+          "url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/851"
+        },
+        {
+          "finding": "Captured index still displays the problem with no claims. Tracker snapshot is stale relative to LTS and the pinned proof source.",
+          "url": "https://cairn-commons.com/fields/number-theory/page/7"
+        },
+        {
+          "finding": "Lists upstream item open/without proof; this is a statement mirror, not a proof registry.",
+          "url": "https://trough.jackmccarthy.org/roadmap/formal-conjectures/oeis/part-17/index.html"
+        }
+      ],
+      "status": "searched"
+    }
+  },
+  "receipt_sha256": "f28017e96fb473a594026e09f897f2f5348e288d3c189d81411ae4a84738a7ed",
+  "referee_metadata": {
+    "material_review": "Static hostile review of the ready material identity; no Lean process run.",
+    "proof_involvement": "No solving, proof preparation, proof repair, or Lean process involvement.",
+    "review_date": "2026-11-29",
+    "reviewer": "Codex desktop subagent, GPT-6; independent hostile referee"
+  },
+  "review_status": "final",
+  "reviewer_id": "/root/referee_evidence",
+  "schema": "referee-review-v1",
+  "side_condition_tests": [
+    {
+      "condition": "Seed is required positive in MissingBefore and LeastMissingBefore.",
+      "evidence": "Static hostile inspection of the candidate Lean declarations; no Lean process was run by this referee.",
+      "result": "checked"
+    },
+    {
+      "condition": "StopsAt requires positive exponent and excludes every earlier positive exponent; block includes all powers from exponent zero through the stopping exponent.",
+      "evidence": "Static hostile inspection of the candidate Lean declarations; no Lean process was run by this referee.",
+      "result": "checked"
+    },
+    {
+      "condition": "Nat.digits stores digits least-significant first. Reversing both lists preserves infix iff, so the same digit string occurs forward in the ordinary decimal representations.",
+      "evidence": "Static hostile inspection of the candidate Lean declarations; no Lean process was run by this referee.",
+      "result": "checked"
+    },
+    {
+      "condition": "The index-zero Lean witness corresponds to OEIS offset one; permutation is unaffected by this reindexing.",
+      "evidence": "Static hostile inspection of the candidate Lean declarations; no Lean process was run by this referee.",
+      "result": "checked"
+    },
+    {
+      "condition": "Termination is proved uniformly: log(3)/log(10) irrational gives a power with seed digits as a suffix; suffix implies infix. Nat.find selects the least exponent.",
+      "evidence": "Static hostile inspection of the candidate Lean declarations; no Lean process was run by this referee.",
+      "result": "checked"
+    },
+    {
+      "condition": "The generic greedy block theorem proves injectivity and coverage for every positive-valued stopping function; coverage argument uses strictly increasing seeds and the least-missing invariant.",
+      "evidence": "Static hostile inspection of the candidate Lean declarations; no Lean process was run by this referee.",
+      "result": "checked"
+    }
+  ],
+  "signed_recommendation": {
+    "attestation": "I, Codex desktop subagent GPT-6, independently reviewed the exact bound material and verified the canonical native v2 receipt. I did not solve, prepare, repair, or run Lean on this proof. Verdict: approve as Known-Formalized, with no statement-bug veto.",
+    "rationale": "Approve as Known-Formalized: exact statement and side conditions pass, no statement bug found, prior third-party formalization limits novelty but is not a veto, and the archived native v2 receipt verifies the exact pinned claim and material.",
+    "recommendation": "approve",
+    "reviewer_id": "/root/referee_evidence",
+    "signed_at_utc": "2026-11-29T11:55:11Z"
+  }
+}
