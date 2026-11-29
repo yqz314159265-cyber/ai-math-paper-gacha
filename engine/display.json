@@ -79,8 +79,9 @@
   },
   "8398d9403180c804510f": {
     "direction": "Green 68 · 射影平面阻塞集",
-    "conclusion": "素数 p<1000 时整平面满足交数条件，因此原猜想的任何阈值均大于 997。",
+    "conclusion": "已证 p<1000 的整平面构造，以及逐线排除两种坏染色、得到阻塞集的计数条件。",
     "lean_files": [
+      "attempts/8398d9403180c804510f/BadLineCount.lean",
       "attempts/8398d9403180c804510f/ProjectiveBlocking.lean",
       "attempts/8398d9403180c804510f/LineCount.lean",
       "attempts/8398d9403180c804510f/FiniteColoring.lean"
@@ -97,8 +98,10 @@
   },
   "68cf84526905ad777f93": {
     "direction": "OEIS A092243 · 相邻素数间隙的累计得分",
-    "conclusion": "已为固定原题给出第 261150 步的正分见证，来源为 Prime Puzzle 271 与 wiseguy325 的公开证明。",
+    "conclusion": "已证第 261150 步得分恰为 1、第 500000 步得分恰为 517。前一结果复核公开见证并解决固定存在命题。",
     "lean_files": [
+      "attempts/68cf84526905ad777f93/PrimeGapFirstScore.lean",
+      "attempts/68cf84526905ad777f93/PrimeGapSecondScore.lean",
       "attempts/68cf84526905ad777f93/PrimeGapTug.lean",
       "attempts/68cf84526905ad777f93/PrimeGapBitmask.lean",
       "attempts/68cf84526905ad777f93/PrimeGapExact.lean"
@@ -120,15 +123,29 @@
   },
   "37a1b9c8c936bbb897e5": {
     "direction": "OEIS A005258 · Apéry 多项式不可约性",
-    "conclusion": "Lean 核验 C(2m,m) 在 m=pʳ 时模 p² 等于 2，以及原多项式整数模型的系数、次数和有理数域映射。",
+    "conclusion": "已证明 n=p−1（p 为素数）或 n=2ʳ 时，原有理多项式不可约；一般指标仍开放。",
     "lean_files": [
+      "attempts/37a1b9c8c936bbb897e5/AperyFamilies.lean",
+      "attempts/37a1b9c8c936bbb897e5/AperyUnbounded.lean",
       "attempts/37a1b9c8c936bbb897e5/AperyCoeff.lean",
       "attempts/37a1b9c8c936bbb897e5/PrimePowerCentralBinom.lean"
     ]
   },
   "39209ab27a2020066ae2": {
     "direction": "Rudin 平方项问题 · 公差唯一性",
-    "conclusion": "正在复核 N=6 的公开反例，并与原论文的唯一性条件核对。",
+    "conclusion": "固定卡池的全称唯一性在 N=6 时失败，公差 120 和首项 49 给出反证。",
+    "lean_files": [
+      "attempts/39209ab27a2020066ae2/RudinLiteralRefutation.lean"
+    ]
+  },
+  "57029e2bc24b1e0b40db": {
+    "direction": "Erdős 739 · GCH 与无限图的子图色数",
+    "conclusion": "固定原题要求 GCH 及所有无限基数对。已核对 Komjáth 反模型的基数算术；正例从包含指定基数团的图入手。",
+    "lean_files": []
+  },
+  "c8e810438bfaa593c8a1": {
+    "direction": "OEIS A242174 · Franel 数的新素因子",
+    "conclusion": "精确计算覆盖 7,000 对参数；唯一没有新素因子的项是 f₅(4)=2·17³。一般的最终存在性开放。",
     "lean_files": []
   }
 }

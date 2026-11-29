@@ -27,6 +27,15 @@
       "question_value": false,
       "source_name": "OeisA331631.conjecture"
     },
+    "57029e2bc24b1e0b40db": {
+      "answer_placeholder": false,
+      "declaration_header": "theorem erdos_739.variants.gch :\n    (∀ c : Cardinal.{u}, ℵ₀ ≤ c → 2 ^ c = Order.succ c) →\n    ∀ (V : Type u) (G : SimpleGraph V) (n : Cardinal.{u}),\n      ℵ₀ ≤ n → n < G.chromaticCardinal →\n        ∃ H : G.Subgraph, H.coe.chromaticCardinal = n",
+      "git_blob": "a75153c81888ce1c64e3eb1536b824b8b40a2459",
+      "line": 98,
+      "path": "FormalConjectures/ErdosProblems/739.lean",
+      "question_value": false,
+      "source_name": "Erdos739.erdos_739.variants.gch"
+    },
     "68cf84526905ad777f93": {
       "answer_placeholder": false,
       "declaration_header": "theorem conjecture1 : ∃ n > 250000, a n > 0",
@@ -143,6 +152,15 @@
       "path": "FormalConjectures/Wikipedia/PierpontPrime.lean",
       "question_value": false,
       "source_name": "PierpontPrime.infinitely_many_pierpont_primes"
+    },
+    "c8e810438bfaa593c8a1": {
+      "answer_placeholder": false,
+      "declaration_header": "theorem conjecture_2 (r : ℕ) (hr : 2 < r) :\n    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → primitivePrimeDivisorFranel r n ≠ 1",
+      "git_blob": "0e0001b74c85cdb303d84c94d16fde6700bed22e",
+      "line": 85,
+      "path": "FormalConjectures/OEIS/242174.lean",
+      "question_value": false,
+      "source_name": "OeisA242174.conjecture_2"
     },
     "dafc703f727a0e3db5de": {
       "answer_placeholder": false,

@@ -445,12 +445,12 @@
       "validation_status": "Partial"
     },
     {
-      "actual_status": "assigned",
+      "actual_status": "working",
       "discovered_round": 33,
       "id": "9c22c8b182b0ad441f84",
       "mainline": "",
       "name": "Erdos670.erdos_670",
-      "next_action": "把证明包中真正依赖的模块在本项目锁定的 Lean 4.33.1、Mathlib 上移植，核查所有局部假设、公理与原题的逐字对应。",
+      "next_action": "分段重编译几何分离引理后，检查最终否定命题及授权来源。",
       "owner": "sprint-envelope",
       "path": "FormalConjectures/ErdosProblems/670.lean",
       "rationale": "针对性复核 John Tripodo 的 29 维公开构造。Issue 7913、PR 7919 和 MIT 许可固定证明包提供可核查的否定目标。",
@@ -477,9 +477,25 @@
           "event_id": "9c22c8b182b0ad441f84:54:2",
           "owner": null,
           "round": 54
+        },
+        {
+          "action": "移植到固定版本，已编译 Gram 和 Schur 引理；完整尝试定位实数导入及旧版本 tactic 警告。",
+          "actual_status": "working",
+          "decision_status": "open",
+          "details": {
+            "actual_status": "working",
+            "evidence_ref": null,
+            "proposed_outcome": null
+          },
+          "event_id": "9c22c8b182b0ad441f84:69:3",
+          "owner": "sprint-envelope",
+          "round": 69,
+          "route": "固定维数 29 的构造及矩阵有限证书"
         }
       ],
-      "routes": [],
+      "routes": [
+        "固定维数 29 的构造及矩阵有限证书"
+      ],
       "score": 69.0,
       "source": {
         "scan_root": "upstream"
@@ -494,39 +510,294 @@
     {
       "actual_status": "working",
       "discovered_round": 33,
-      "id": "39209ab27a2020066ae2",
+      "draw": {
+        "candidate_shortlist_sha256": "9f2862c2db081f80f1c9ca8bc124855efb1f8518e0e52a8c5d506b898f307bce",
+        "candidates": [
+          {
+            "id": "3ddcd84aae2ef4e2c632",
+            "name": "OeisA130911.conjecture",
+            "path": "FormalConjectures/OEIS/130911.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "statement",
+                  "term": "≥",
+                  "topic": "inequalities"
+                },
+                {
+                  "field": "declaration_header",
+                  "term": "≥",
+                  "topic": "inequalities"
+                }
+              ],
+              "reason": "inequalities matched statement:≥, declaration_header:≥",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "inequalities"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 95.0,
+            "source_ids": [
+              "3ddcd84aae2ef4e2c632"
+            ],
+            "tier": "T1"
+          },
+          {
+            "id": "355310c01cd24e2848df",
+            "name": "Erdos70.erdos_70",
+            "path": "FormalConjectures/ErdosProblems/70.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "statement",
+                  "term": "Ramsey",
+                  "topic": "combinatorics"
+                },
+                {
+                  "field": "declaration_header",
+                  "term": "Ramsey",
+                  "topic": "combinatorics"
+                },
+                {
+                  "field": "statement",
+                  "term": "≤",
+                  "topic": "inequalities"
+                },
+                {
+                  "field": "declaration_header",
+                  "term": "≤",
+                  "topic": "inequalities"
+                }
+              ],
+              "reason": "combinatorics matched statement:Ramsey, declaration_header:Ramsey; inequalities matched statement:≤, declaration_header:≤",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "combinatorics",
+                "inequalities"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 94.0,
+            "source_ids": [
+              "355310c01cd24e2848df"
+            ],
+            "tier": "T1"
+          },
+          {
+            "id": "c8e810438bfaa593c8a1",
+            "name": "OeisA242174.conjecture_2",
+            "path": "FormalConjectures/OEIS/242174.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "statement",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                },
+                {
+                  "field": "declaration_header",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                },
+                {
+                  "field": "statement",
+                  "term": "≤",
+                  "topic": "inequalities"
+                },
+                {
+                  "field": "declaration_header",
+                  "term": "≤",
+                  "topic": "inequalities"
+                }
+              ],
+              "reason": "number_theory matched statement:Prime, declaration_header:Prime; inequalities matched statement:≤, declaration_header:≤",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "number_theory",
+                "inequalities"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 84.0,
+            "source_ids": [
+              "c8e810438bfaa593c8a1"
+            ],
+            "tier": "T1"
+          }
+        ],
+        "draw_protocol": "gacha-draw-v1.1-three-candidates",
+        "eligible_pool_sha256": "00cf5e6b1b2a57df27dcf3b074f2f51653014748ce05a8c1b3108354bdb3c1cc",
+        "pool_size": 1649,
+        "preference_reason": "883 of 1649 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+        "preference_rule_version": "math-topics-keywords-v1",
+        "preferred_pool_sha256": "23604e029bfe51c03fda8b88d88a7483db4dd27da28d65c41427a1c5fbc044e5",
+        "preferred_pool_size": 883,
+        "round": 65,
+        "seed_material": "'c93e7da29af3e1c8'\u000065",
+        "seed_sha256": "6ee4bd8f73fa354e584368b6fecb24eec4f9a77c9b0b14ed61b9c4faf96b0618",
+        "selected_id": "c8e810438bfaa593c8a1",
+        "selected_index": 2,
+        "shortlist_sha256": "2f162c91b7ec3d3f65f907cb3dc31640124133943ca0ce13e7f0a44c57df54c6",
+        "snapshot_round": 33
+      },
+      "id": "c8e810438bfaa593c8a1",
       "mainline": "",
-      "name": "RudinsConjecture.rudins_conjecture_unique",
-      "next_action": "核验独立实现和三个固定定义，再对原题唯一性作整体否定。",
-      "owner": "sprint-next",
-      "path": "FormalConjectures/Wikipedia/RudinsConjecture.lean",
-      "rationale": "定向复核 Terry-cyx 对固定原题唯一性形式提出的边界反例，与原论文的量词限制分开记录。",
+      "name": "OeisA242174.conjecture_2",
+      "next_action": "在 Lean 中证明五阶的阈值至少为 5，并核验首次素因子大于其出现指标。",
+      "owner": "sprint-limits",
+      "path": "FormalConjectures/OEIS/242174.lean",
+      "rationale": "Selected by uniform choice from 3 displayed candidates. 883 of 1649 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
       "rounds": [
         {
-          "action": "Bound to actual owner sprint-next",
+          "action": "Bound to actual owner sprint-limits",
           "actual_status": "assigned",
           "decision_status": "open",
-          "event_id": "39209ab27a2020066ae2:60:1",
-          "owner": "sprint-next",
-          "round": 60
+          "event_id": "c8e810438bfaa593c8a1:65:1",
+          "owner": "sprint-limits",
+          "round": 65
         },
         {
-          "action": "Candidate claimed into portfolio",
+          "action": "Uniformly drawn and bound from scout snapshot",
           "actual_status": "assigned",
           "decision_status": "open",
           "details": {
-            "owner": "sprint-next",
-            "rationale": "定向复核 Terry-cyx 对固定原题唯一性形式提出的边界反例，与原论文的量词限制分开记录。",
-            "source": {
-              "scan_root": "upstream"
-            }
+            "candidate_shortlist_sha256": "9f2862c2db081f80f1c9ca8bc124855efb1f8518e0e52a8c5d506b898f307bce",
+            "candidates": [
+              {
+                "id": "3ddcd84aae2ef4e2c632",
+                "name": "OeisA130911.conjecture",
+                "path": "FormalConjectures/OEIS/130911.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "statement",
+                      "term": "≥",
+                      "topic": "inequalities"
+                    },
+                    {
+                      "field": "declaration_header",
+                      "term": "≥",
+                      "topic": "inequalities"
+                    }
+                  ],
+                  "reason": "inequalities matched statement:≥, declaration_header:≥",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "inequalities"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 95.0,
+                "source_ids": [
+                  "3ddcd84aae2ef4e2c632"
+                ],
+                "tier": "T1"
+              },
+              {
+                "id": "355310c01cd24e2848df",
+                "name": "Erdos70.erdos_70",
+                "path": "FormalConjectures/ErdosProblems/70.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "statement",
+                      "term": "Ramsey",
+                      "topic": "combinatorics"
+                    },
+                    {
+                      "field": "declaration_header",
+                      "term": "Ramsey",
+                      "topic": "combinatorics"
+                    },
+                    {
+                      "field": "statement",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    },
+                    {
+                      "field": "declaration_header",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    }
+                  ],
+                  "reason": "combinatorics matched statement:Ramsey, declaration_header:Ramsey; inequalities matched statement:≤, declaration_header:≤",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "combinatorics",
+                    "inequalities"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 94.0,
+                "source_ids": [
+                  "355310c01cd24e2848df"
+                ],
+                "tier": "T1"
+              },
+              {
+                "id": "c8e810438bfaa593c8a1",
+                "name": "OeisA242174.conjecture_2",
+                "path": "FormalConjectures/OEIS/242174.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "statement",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    },
+                    {
+                      "field": "declaration_header",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    },
+                    {
+                      "field": "statement",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    },
+                    {
+                      "field": "declaration_header",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    }
+                  ],
+                  "reason": "number_theory matched statement:Prime, declaration_header:Prime; inequalities matched statement:≤, declaration_header:≤",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "number_theory",
+                    "inequalities"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 84.0,
+                "source_ids": [
+                  "c8e810438bfaa593c8a1"
+                ],
+                "tier": "T1"
+              }
+            ],
+            "draw_protocol": "gacha-draw-v1.1-three-candidates",
+            "eligible_pool_sha256": "00cf5e6b1b2a57df27dcf3b074f2f51653014748ce05a8c1b3108354bdb3c1cc",
+            "pool_size": 1649,
+            "preference_reason": "883 of 1649 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+            "preference_rule_version": "math-topics-keywords-v1",
+            "preferred_pool_sha256": "23604e029bfe51c03fda8b88d88a7483db4dd27da28d65c41427a1c5fbc044e5",
+            "preferred_pool_size": 883,
+            "round": 65,
+            "seed_material": "'c93e7da29af3e1c8'\u000065",
+            "seed_sha256": "6ee4bd8f73fa354e584368b6fecb24eec4f9a77c9b0b14ed61b9c4faf96b0618",
+            "selected_id": "c8e810438bfaa593c8a1",
+            "selected_index": 2,
+            "shortlist_sha256": "2f162c91b7ec3d3f65f907cb3dc31640124133943ca0ce13e7f0a44c57df54c6",
+            "snapshot_round": 33
           },
-          "event_id": "39209ab27a2020066ae2:60:2",
-          "owner": null,
-          "round": 60
+          "event_id": "c8e810438bfaa593c8a1:65:2",
+          "owner": "sprint-limits",
+          "round": 65
         },
         {
-          "action": "核对作者：Terry-cyx 给出见证，Kuberwastaken 在议题中发布证明，Deicyde 的 PR 修订陈述；本仓从数学论证独立实现。",
+          "action": "对 14 个阶数与 500 个指标计算去旧素因子后的剩余量，唯一例外为 (5,4)。",
           "actual_status": "working",
           "decision_status": "open",
           "details": {
@@ -534,28 +805,28 @@
             "evidence_ref": null,
             "proposed_outcome": null
           },
-          "event_id": "39209ab27a2020066ae2:62:3",
-          "owner": "sprint-next",
-          "round": 62,
-          "route": "按平方差 24 无相邻平方以及有限枚举证明所有公差 24 数列的六项上界。"
+          "event_id": "c8e810438bfaa593c8a1:68:3",
+          "owner": "sprint-limits",
+          "round": 68,
+          "route": "最大公因数剥离、Lucas 数位递归与 Fermat 同余"
         }
       ],
       "routes": [
-        "按平方差 24 无相邻平方以及有限枚举证明所有公差 24 数列的六项上界。"
+        "最大公因数剥离、Lucas 数位递归与 Fermat 同余"
       ],
-      "score": 89.0,
+      "score": 84.0,
       "source": {
         "scan_root": "upstream"
       },
       "source_ids": [
-        "39209ab27a2020066ae2"
+        "c8e810438bfaa593c8a1"
       ],
       "status": "open",
       "tier": "T1",
       "validation_status": "Partial"
     },
     {
-      "actual_status": "assigned",
+      "actual_status": "working",
       "discovered_round": 33,
       "draw": {
         "candidate_shortlist_sha256": "47287a314e829101901e248e9c1e4e8e5eb1124d998467f5d7a2abd3febe0e85",
@@ -654,7 +925,7 @@
       "id": "37a1b9c8c936bbb897e5",
       "mainline": "",
       "name": "OeisA5258.conjecture",
-      "next_action": "Inspect the selected declaration and record a concrete proof route",
+      "next_action": "对奇素数幂的倒数多项式平移，接通模平方的常数项和非 Wieferich 条件。",
       "owner": "sprint-prefix",
       "path": "FormalConjectures/OEIS/5258.lean",
       "rationale": "Selected by uniform choice from 3 displayed candidates. 886 of 1652 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
@@ -768,9 +1039,25 @@
           "event_id": "37a1b9c8c936bbb897e5:57:2",
           "owner": "sprint-prefix",
           "round": 57
+        },
+        {
+          "action": "已在固定工具链证明 n=p−1 和 n=2ʳ 两个不可约指标族，以及已证指标集合无限。",
+          "actual_status": "working",
+          "decision_status": "open",
+          "details": {
+            "actual_status": "working",
+            "evidence_ref": null,
+            "proposed_outcome": null
+          },
+          "event_id": "37a1b9c8c936bbb897e5:66:3",
+          "owner": "sprint-prefix",
+          "round": 66,
+          "route": "倒数多项式、二项式赋值、艾森斯坦与高斯引理"
         }
       ],
-      "routes": [],
+      "routes": [
+        "倒数多项式、二项式赋值、艾森斯坦与高斯引理"
+      ],
       "score": 96.0,
       "source": {
         "scan_root": "upstream"
@@ -36031,55 +36318,6 @@
     },
     {
       "base_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-      "id": "c8e810438bfaa593c8a1",
-      "mainline": "",
-      "name": "OeisA242174.conjecture_2",
-      "next_action": "Review scout finding and choose a concrete next action",
-      "path": "FormalConjectures/OEIS/242174.lean",
-      "rationale": "",
-      "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-      "score": 84.0,
-      "snapshot_round": 33,
-      "source": {
-        "scan_root": "upstream"
-      },
-      "source_ids": [
-        "c8e810438bfaa593c8a1"
-      ],
-      "tier": "T1",
-      "topic_preference": {
-        "matches": [
-          {
-            "field": "statement",
-            "term": "Prime",
-            "topic": "number_theory"
-          },
-          {
-            "field": "declaration_header",
-            "term": "Prime",
-            "topic": "number_theory"
-          },
-          {
-            "field": "statement",
-            "term": "≤",
-            "topic": "inequalities"
-          },
-          {
-            "field": "declaration_header",
-            "term": "≤",
-            "topic": "inequalities"
-          }
-        ],
-        "reason": "number_theory matched statement:Prime, declaration_header:Prime; inequalities matched statement:≤, declaration_header:≤",
-        "rule_version": "math-topics-keywords-v1",
-        "topics": [
-          "number_theory",
-          "inequalities"
-        ]
-      }
-    },
-    {
-      "base_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
       "id": "ccc63bcaec91e174b9af",
       "mainline": "",
       "name": "LamLitt.lam_litt.variants.integrality_implies_algebraicity",
@@ -50719,60 +50957,6 @@
         "rule_version": "math-topics-keywords-v1",
         "topics": [
           "number_theory",
-          "inequalities"
-        ]
-      }
-    },
-    {
-      "base_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-      "id": "57029e2bc24b1e0b40db",
-      "mainline": "",
-      "name": "Erdos739.erdos_739.variants.gch",
-      "next_action": "Review scout finding and choose a concrete next action",
-      "path": "FormalConjectures/ErdosProblems/739.lean",
-      "rationale": "",
-      "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-      "score": 72.0,
-      "snapshot_round": 33,
-      "source": {
-        "scan_root": "upstream"
-      },
-      "source_ids": [
-        "57029e2bc24b1e0b40db"
-      ],
-      "tier": "T2",
-      "topic_preference": {
-        "matches": [
-          {
-            "field": "statement",
-            "term": "Graph",
-            "topic": "graph_theory"
-          },
-          {
-            "field": "statement",
-            "term": "chromatic",
-            "topic": "graph_theory"
-          },
-          {
-            "field": "declaration_header",
-            "term": "Graph",
-            "topic": "graph_theory"
-          },
-          {
-            "field": "statement",
-            "term": "≤",
-            "topic": "inequalities"
-          },
-          {
-            "field": "declaration_header",
-            "term": "≤",
-            "topic": "inequalities"
-          }
-        ],
-        "reason": "graph_theory matched statement:Graph, statement:chromatic, declaration_header:Graph; inequalities matched statement:≤, declaration_header:≤",
-        "rule_version": "math-topics-keywords-v1",
-        "topics": [
-          "graph_theory",
           "inequalities"
         ]
       }
@@ -66278,7 +66462,7 @@
   ],
   "claimed_queue": [
     {
-      "actual_status": "assigned",
+      "actual_status": "working",
       "discovered_round": 33,
       "draw": {
         "candidate_shortlist_sha256": "47287a314e829101901e248e9c1e4e8e5eb1124d998467f5d7a2abd3febe0e85",
@@ -66377,7 +66561,7 @@
       "id": "37a1b9c8c936bbb897e5",
       "mainline": "",
       "name": "OeisA5258.conjecture",
-      "next_action": "Inspect the selected declaration and record a concrete proof route",
+      "next_action": "对奇素数幂的倒数多项式平移，接通模平方的常数项和非 Wieferich 条件。",
       "owner": "sprint-prefix",
       "path": "FormalConjectures/OEIS/5258.lean",
       "rationale": "Selected by uniform choice from 3 displayed candidates. 886 of 1652 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
@@ -66491,9 +66675,25 @@
           "event_id": "37a1b9c8c936bbb897e5:57:2",
           "owner": "sprint-prefix",
           "round": 57
+        },
+        {
+          "action": "已在固定工具链证明 n=p−1 和 n=2ʳ 两个不可约指标族，以及已证指标集合无限。",
+          "actual_status": "working",
+          "decision_status": "open",
+          "details": {
+            "actual_status": "working",
+            "evidence_ref": null,
+            "proposed_outcome": null
+          },
+          "event_id": "37a1b9c8c936bbb897e5:66:3",
+          "owner": "sprint-prefix",
+          "round": 66,
+          "route": "倒数多项式、二项式赋值、艾森斯坦与高斯引理"
         }
       ],
-      "routes": [],
+      "routes": [
+        "倒数多项式、二项式赋值、艾森斯坦与高斯引理"
+      ],
       "score": 96.0,
       "source": {
         "scan_root": "upstream"
@@ -66508,39 +66708,294 @@
     {
       "actual_status": "working",
       "discovered_round": 33,
-      "id": "39209ab27a2020066ae2",
+      "draw": {
+        "candidate_shortlist_sha256": "9f2862c2db081f80f1c9ca8bc124855efb1f8518e0e52a8c5d506b898f307bce",
+        "candidates": [
+          {
+            "id": "3ddcd84aae2ef4e2c632",
+            "name": "OeisA130911.conjecture",
+            "path": "FormalConjectures/OEIS/130911.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "statement",
+                  "term": "≥",
+                  "topic": "inequalities"
+                },
+                {
+                  "field": "declaration_header",
+                  "term": "≥",
+                  "topic": "inequalities"
+                }
+              ],
+              "reason": "inequalities matched statement:≥, declaration_header:≥",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "inequalities"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 95.0,
+            "source_ids": [
+              "3ddcd84aae2ef4e2c632"
+            ],
+            "tier": "T1"
+          },
+          {
+            "id": "355310c01cd24e2848df",
+            "name": "Erdos70.erdos_70",
+            "path": "FormalConjectures/ErdosProblems/70.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "statement",
+                  "term": "Ramsey",
+                  "topic": "combinatorics"
+                },
+                {
+                  "field": "declaration_header",
+                  "term": "Ramsey",
+                  "topic": "combinatorics"
+                },
+                {
+                  "field": "statement",
+                  "term": "≤",
+                  "topic": "inequalities"
+                },
+                {
+                  "field": "declaration_header",
+                  "term": "≤",
+                  "topic": "inequalities"
+                }
+              ],
+              "reason": "combinatorics matched statement:Ramsey, declaration_header:Ramsey; inequalities matched statement:≤, declaration_header:≤",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "combinatorics",
+                "inequalities"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 94.0,
+            "source_ids": [
+              "355310c01cd24e2848df"
+            ],
+            "tier": "T1"
+          },
+          {
+            "id": "c8e810438bfaa593c8a1",
+            "name": "OeisA242174.conjecture_2",
+            "path": "FormalConjectures/OEIS/242174.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "statement",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                },
+                {
+                  "field": "declaration_header",
+                  "term": "Prime",
+                  "topic": "number_theory"
+                },
+                {
+                  "field": "statement",
+                  "term": "≤",
+                  "topic": "inequalities"
+                },
+                {
+                  "field": "declaration_header",
+                  "term": "≤",
+                  "topic": "inequalities"
+                }
+              ],
+              "reason": "number_theory matched statement:Prime, declaration_header:Prime; inequalities matched statement:≤, declaration_header:≤",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "number_theory",
+                "inequalities"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 84.0,
+            "source_ids": [
+              "c8e810438bfaa593c8a1"
+            ],
+            "tier": "T1"
+          }
+        ],
+        "draw_protocol": "gacha-draw-v1.1-three-candidates",
+        "eligible_pool_sha256": "00cf5e6b1b2a57df27dcf3b074f2f51653014748ce05a8c1b3108354bdb3c1cc",
+        "pool_size": 1649,
+        "preference_reason": "883 of 1649 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+        "preference_rule_version": "math-topics-keywords-v1",
+        "preferred_pool_sha256": "23604e029bfe51c03fda8b88d88a7483db4dd27da28d65c41427a1c5fbc044e5",
+        "preferred_pool_size": 883,
+        "round": 65,
+        "seed_material": "'c93e7da29af3e1c8'\u000065",
+        "seed_sha256": "6ee4bd8f73fa354e584368b6fecb24eec4f9a77c9b0b14ed61b9c4faf96b0618",
+        "selected_id": "c8e810438bfaa593c8a1",
+        "selected_index": 2,
+        "shortlist_sha256": "2f162c91b7ec3d3f65f907cb3dc31640124133943ca0ce13e7f0a44c57df54c6",
+        "snapshot_round": 33
+      },
+      "id": "c8e810438bfaa593c8a1",
       "mainline": "",
-      "name": "RudinsConjecture.rudins_conjecture_unique",
-      "next_action": "核验独立实现和三个固定定义，再对原题唯一性作整体否定。",
-      "owner": "sprint-next",
-      "path": "FormalConjectures/Wikipedia/RudinsConjecture.lean",
-      "rationale": "定向复核 Terry-cyx 对固定原题唯一性形式提出的边界反例，与原论文的量词限制分开记录。",
+      "name": "OeisA242174.conjecture_2",
+      "next_action": "在 Lean 中证明五阶的阈值至少为 5，并核验首次素因子大于其出现指标。",
+      "owner": "sprint-limits",
+      "path": "FormalConjectures/OEIS/242174.lean",
+      "rationale": "Selected by uniform choice from 3 displayed candidates. 883 of 1649 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
       "rounds": [
         {
-          "action": "Bound to actual owner sprint-next",
+          "action": "Bound to actual owner sprint-limits",
           "actual_status": "assigned",
           "decision_status": "open",
-          "event_id": "39209ab27a2020066ae2:60:1",
-          "owner": "sprint-next",
-          "round": 60
+          "event_id": "c8e810438bfaa593c8a1:65:1",
+          "owner": "sprint-limits",
+          "round": 65
         },
         {
-          "action": "Candidate claimed into portfolio",
+          "action": "Uniformly drawn and bound from scout snapshot",
           "actual_status": "assigned",
           "decision_status": "open",
           "details": {
-            "owner": "sprint-next",
-            "rationale": "定向复核 Terry-cyx 对固定原题唯一性形式提出的边界反例，与原论文的量词限制分开记录。",
-            "source": {
-              "scan_root": "upstream"
-            }
+            "candidate_shortlist_sha256": "9f2862c2db081f80f1c9ca8bc124855efb1f8518e0e52a8c5d506b898f307bce",
+            "candidates": [
+              {
+                "id": "3ddcd84aae2ef4e2c632",
+                "name": "OeisA130911.conjecture",
+                "path": "FormalConjectures/OEIS/130911.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "statement",
+                      "term": "≥",
+                      "topic": "inequalities"
+                    },
+                    {
+                      "field": "declaration_header",
+                      "term": "≥",
+                      "topic": "inequalities"
+                    }
+                  ],
+                  "reason": "inequalities matched statement:≥, declaration_header:≥",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "inequalities"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 95.0,
+                "source_ids": [
+                  "3ddcd84aae2ef4e2c632"
+                ],
+                "tier": "T1"
+              },
+              {
+                "id": "355310c01cd24e2848df",
+                "name": "Erdos70.erdos_70",
+                "path": "FormalConjectures/ErdosProblems/70.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "statement",
+                      "term": "Ramsey",
+                      "topic": "combinatorics"
+                    },
+                    {
+                      "field": "declaration_header",
+                      "term": "Ramsey",
+                      "topic": "combinatorics"
+                    },
+                    {
+                      "field": "statement",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    },
+                    {
+                      "field": "declaration_header",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    }
+                  ],
+                  "reason": "combinatorics matched statement:Ramsey, declaration_header:Ramsey; inequalities matched statement:≤, declaration_header:≤",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "combinatorics",
+                    "inequalities"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 94.0,
+                "source_ids": [
+                  "355310c01cd24e2848df"
+                ],
+                "tier": "T1"
+              },
+              {
+                "id": "c8e810438bfaa593c8a1",
+                "name": "OeisA242174.conjecture_2",
+                "path": "FormalConjectures/OEIS/242174.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "statement",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    },
+                    {
+                      "field": "declaration_header",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    },
+                    {
+                      "field": "statement",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    },
+                    {
+                      "field": "declaration_header",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    }
+                  ],
+                  "reason": "number_theory matched statement:Prime, declaration_header:Prime; inequalities matched statement:≤, declaration_header:≤",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "number_theory",
+                    "inequalities"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 84.0,
+                "source_ids": [
+                  "c8e810438bfaa593c8a1"
+                ],
+                "tier": "T1"
+              }
+            ],
+            "draw_protocol": "gacha-draw-v1.1-three-candidates",
+            "eligible_pool_sha256": "00cf5e6b1b2a57df27dcf3b074f2f51653014748ce05a8c1b3108354bdb3c1cc",
+            "pool_size": 1649,
+            "preference_reason": "883 of 1649 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+            "preference_rule_version": "math-topics-keywords-v1",
+            "preferred_pool_sha256": "23604e029bfe51c03fda8b88d88a7483db4dd27da28d65c41427a1c5fbc044e5",
+            "preferred_pool_size": 883,
+            "round": 65,
+            "seed_material": "'c93e7da29af3e1c8'\u000065",
+            "seed_sha256": "6ee4bd8f73fa354e584368b6fecb24eec4f9a77c9b0b14ed61b9c4faf96b0618",
+            "selected_id": "c8e810438bfaa593c8a1",
+            "selected_index": 2,
+            "shortlist_sha256": "2f162c91b7ec3d3f65f907cb3dc31640124133943ca0ce13e7f0a44c57df54c6",
+            "snapshot_round": 33
           },
-          "event_id": "39209ab27a2020066ae2:60:2",
-          "owner": null,
-          "round": 60
+          "event_id": "c8e810438bfaa593c8a1:65:2",
+          "owner": "sprint-limits",
+          "round": 65
         },
         {
-          "action": "核对作者：Terry-cyx 给出见证，Kuberwastaken 在议题中发布证明，Deicyde 的 PR 修订陈述；本仓从数学论证独立实现。",
+          "action": "对 14 个阶数与 500 个指标计算去旧素因子后的剩余量，唯一例外为 (5,4)。",
           "actual_status": "working",
           "decision_status": "open",
           "details": {
@@ -66548,33 +67003,33 @@
             "evidence_ref": null,
             "proposed_outcome": null
           },
-          "event_id": "39209ab27a2020066ae2:62:3",
-          "owner": "sprint-next",
-          "round": 62,
-          "route": "按平方差 24 无相邻平方以及有限枚举证明所有公差 24 数列的六项上界。"
+          "event_id": "c8e810438bfaa593c8a1:68:3",
+          "owner": "sprint-limits",
+          "round": 68,
+          "route": "最大公因数剥离、Lucas 数位递归与 Fermat 同余"
         }
       ],
       "routes": [
-        "按平方差 24 无相邻平方以及有限枚举证明所有公差 24 数列的六项上界。"
+        "最大公因数剥离、Lucas 数位递归与 Fermat 同余"
       ],
-      "score": 89.0,
+      "score": 84.0,
       "source": {
         "scan_root": "upstream"
       },
       "source_ids": [
-        "39209ab27a2020066ae2"
+        "c8e810438bfaa593c8a1"
       ],
       "status": "open",
       "tier": "T1",
       "validation_status": "Partial"
     },
     {
-      "actual_status": "assigned",
+      "actual_status": "working",
       "discovered_round": 33,
       "id": "9c22c8b182b0ad441f84",
       "mainline": "",
       "name": "Erdos670.erdos_670",
-      "next_action": "把证明包中真正依赖的模块在本项目锁定的 Lean 4.33.1、Mathlib 上移植，核查所有局部假设、公理与原题的逐字对应。",
+      "next_action": "分段重编译几何分离引理后，检查最终否定命题及授权来源。",
       "owner": "sprint-envelope",
       "path": "FormalConjectures/ErdosProblems/670.lean",
       "rationale": "针对性复核 John Tripodo 的 29 维公开构造。Issue 7913、PR 7919 和 MIT 许可固定证明包提供可核查的否定目标。",
@@ -66601,9 +67056,25 @@
           "event_id": "9c22c8b182b0ad441f84:54:2",
           "owner": null,
           "round": 54
+        },
+        {
+          "action": "移植到固定版本，已编译 Gram 和 Schur 引理；完整尝试定位实数导入及旧版本 tactic 警告。",
+          "actual_status": "working",
+          "decision_status": "open",
+          "details": {
+            "actual_status": "working",
+            "evidence_ref": null,
+            "proposed_outcome": null
+          },
+          "event_id": "9c22c8b182b0ad441f84:69:3",
+          "owner": "sprint-envelope",
+          "round": 69,
+          "route": "固定维数 29 的构造及矩阵有限证书"
         }
       ],
-      "routes": [],
+      "routes": [
+        "固定维数 29 的构造及矩阵有限证书"
+      ],
       "score": 69.0,
       "source": {
         "scan_root": "upstream"
@@ -67877,6 +68348,370 @@
       "validation_status": "Partial"
     },
     {
+      "actual_status": "paused",
+      "discovered_round": 33,
+      "draw": {
+        "candidate_shortlist_sha256": "94bb300cfb8363fcd32a20c79941bf4dd9b6260d560c809ac623df4198122628",
+        "candidates": [
+          {
+            "id": "47decabf28b12999cc1c",
+            "name": "SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture",
+            "path": "FormalConjectures/Wikipedia/SidorenkoConjecture.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "name",
+                  "term": "tree",
+                  "topic": "graph_theory"
+                },
+                {
+                  "field": "statement",
+                  "term": "Graph",
+                  "topic": "graph_theory"
+                },
+                {
+                  "field": "statement",
+                  "term": "edge",
+                  "topic": "graph_theory"
+                },
+                {
+                  "field": "statement",
+                  "term": "≤",
+                  "topic": "inequalities"
+                },
+                {
+                  "field": "declaration_header",
+                  "term": "≤",
+                  "topic": "inequalities"
+                }
+              ],
+              "reason": "graph_theory matched name:tree, statement:Graph, statement:edge; inequalities matched statement:≤, declaration_header:≤",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "graph_theory",
+                "inequalities"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 73.0,
+            "source_ids": [
+              "47decabf28b12999cc1c"
+            ],
+            "tier": "T2"
+          },
+          {
+            "id": "27491282e8cd15f8e725",
+            "name": "OeisA108129.conjecture",
+            "path": "FormalConjectures/OEIS/108129.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "statement",
+                  "term": "≤",
+                  "topic": "inequalities"
+                },
+                {
+                  "field": "declaration_header",
+                  "term": "≤",
+                  "topic": "inequalities"
+                }
+              ],
+              "reason": "inequalities matched statement:≤, declaration_header:≤",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "inequalities"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 84.0,
+            "source_ids": [
+              "27491282e8cd15f8e725"
+            ],
+            "tier": "T1"
+          },
+          {
+            "id": "57029e2bc24b1e0b40db",
+            "name": "Erdos739.erdos_739.variants.gch",
+            "path": "FormalConjectures/ErdosProblems/739.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "statement",
+                  "term": "Graph",
+                  "topic": "graph_theory"
+                },
+                {
+                  "field": "statement",
+                  "term": "chromatic",
+                  "topic": "graph_theory"
+                },
+                {
+                  "field": "declaration_header",
+                  "term": "Graph",
+                  "topic": "graph_theory"
+                },
+                {
+                  "field": "statement",
+                  "term": "≤",
+                  "topic": "inequalities"
+                },
+                {
+                  "field": "declaration_header",
+                  "term": "≤",
+                  "topic": "inequalities"
+                }
+              ],
+              "reason": "graph_theory matched statement:Graph, statement:chromatic, declaration_header:Graph; inequalities matched statement:≤, declaration_header:≤",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "graph_theory",
+                "inequalities"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 72.0,
+            "source_ids": [
+              "57029e2bc24b1e0b40db"
+            ],
+            "tier": "T2"
+          }
+        ],
+        "draw_protocol": "gacha-draw-v1.1-three-candidates",
+        "eligible_pool_sha256": "b11172ccf15bf2bd39144032d7ae6c1d278e23aafaf3b4ec14e72eaad2d4f7d5",
+        "pool_size": 1650,
+        "preference_reason": "884 of 1650 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+        "preference_rule_version": "math-topics-keywords-v1",
+        "preferred_pool_sha256": "04d77aeb889d7ec553d200dee38ff9e8f30ed08f11b6e3d41ac34b5db8f26018",
+        "preferred_pool_size": 884,
+        "round": 64,
+        "seed_material": "'c93e7da29af3e1c8'\u000064",
+        "seed_sha256": "37e3c61fff0b4f5e521704e347d5a48b93ab0cc22829214489de90bbd0aa66f1",
+        "selected_id": "57029e2bc24b1e0b40db",
+        "selected_index": 2,
+        "shortlist_sha256": "88cf1b54771aec75ab5acdda79b5d1c168853041c0690ef7caa17678d49687ac",
+        "snapshot_round": 33
+      },
+      "id": "57029e2bc24b1e0b40db",
+      "mainline": "",
+      "name": "Erdos739.erdos_739.variants.gch",
+      "next_action": "在共享内核队列复核可数目标子图定理，完整 GCH 命题保留在难题池。",
+      "owner": null,
+      "path": "FormalConjectures/ErdosProblems/739.lean",
+      "rationale": "Selected by uniform choice from 3 displayed candidates. 884 of 1650 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+      "rounds": [
+        {
+          "action": "Bound to actual owner sprint-next",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "event_id": "57029e2bc24b1e0b40db:64:1",
+          "owner": "sprint-next",
+          "round": 64
+        },
+        {
+          "action": "Uniformly drawn and bound from scout snapshot",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "details": {
+            "candidate_shortlist_sha256": "94bb300cfb8363fcd32a20c79941bf4dd9b6260d560c809ac623df4198122628",
+            "candidates": [
+              {
+                "id": "47decabf28b12999cc1c",
+                "name": "SidorenkoConjecture.tournament_anti_sidorenko_trees_conjecture",
+                "path": "FormalConjectures/Wikipedia/SidorenkoConjecture.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "name",
+                      "term": "tree",
+                      "topic": "graph_theory"
+                    },
+                    {
+                      "field": "statement",
+                      "term": "Graph",
+                      "topic": "graph_theory"
+                    },
+                    {
+                      "field": "statement",
+                      "term": "edge",
+                      "topic": "graph_theory"
+                    },
+                    {
+                      "field": "statement",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    },
+                    {
+                      "field": "declaration_header",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    }
+                  ],
+                  "reason": "graph_theory matched name:tree, statement:Graph, statement:edge; inequalities matched statement:≤, declaration_header:≤",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "graph_theory",
+                    "inequalities"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 73.0,
+                "source_ids": [
+                  "47decabf28b12999cc1c"
+                ],
+                "tier": "T2"
+              },
+              {
+                "id": "27491282e8cd15f8e725",
+                "name": "OeisA108129.conjecture",
+                "path": "FormalConjectures/OEIS/108129.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "statement",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    },
+                    {
+                      "field": "declaration_header",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    }
+                  ],
+                  "reason": "inequalities matched statement:≤, declaration_header:≤",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "inequalities"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 84.0,
+                "source_ids": [
+                  "27491282e8cd15f8e725"
+                ],
+                "tier": "T1"
+              },
+              {
+                "id": "57029e2bc24b1e0b40db",
+                "name": "Erdos739.erdos_739.variants.gch",
+                "path": "FormalConjectures/ErdosProblems/739.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "statement",
+                      "term": "Graph",
+                      "topic": "graph_theory"
+                    },
+                    {
+                      "field": "statement",
+                      "term": "chromatic",
+                      "topic": "graph_theory"
+                    },
+                    {
+                      "field": "declaration_header",
+                      "term": "Graph",
+                      "topic": "graph_theory"
+                    },
+                    {
+                      "field": "statement",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    },
+                    {
+                      "field": "declaration_header",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    }
+                  ],
+                  "reason": "graph_theory matched statement:Graph, statement:chromatic, declaration_header:Graph; inequalities matched statement:≤, declaration_header:≤",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "graph_theory",
+                    "inequalities"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 72.0,
+                "source_ids": [
+                  "57029e2bc24b1e0b40db"
+                ],
+                "tier": "T2"
+              }
+            ],
+            "draw_protocol": "gacha-draw-v1.1-three-candidates",
+            "eligible_pool_sha256": "b11172ccf15bf2bd39144032d7ae6c1d278e23aafaf3b4ec14e72eaad2d4f7d5",
+            "pool_size": 1650,
+            "preference_reason": "884 of 1650 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+            "preference_rule_version": "math-topics-keywords-v1",
+            "preferred_pool_sha256": "04d77aeb889d7ec553d200dee38ff9e8f30ed08f11b6e3d41ac34b5db8f26018",
+            "preferred_pool_size": 884,
+            "round": 64,
+            "seed_material": "'c93e7da29af3e1c8'\u000064",
+            "seed_sha256": "37e3c61fff0b4f5e521704e347d5a48b93ab0cc22829214489de90bbd0aa66f1",
+            "selected_id": "57029e2bc24b1e0b40db",
+            "selected_index": 2,
+            "shortlist_sha256": "88cf1b54771aec75ab5acdda79b5d1c168853041c0690ef7caa17678d49687ac",
+            "snapshot_round": 33
+          },
+          "event_id": "57029e2bc24b1e0b40db:64:2",
+          "owner": "sprint-next",
+          "round": 64
+        },
+        {
+          "action": "核对模型中三个幂集基数的取值；已准备含指定基数团的子图构造。",
+          "actual_status": "working",
+          "decision_status": "open",
+          "details": {
+            "actual_status": "working",
+            "evidence_ref": null,
+            "proposed_outcome": null
+          },
+          "event_id": "57029e2bc24b1e0b40db:67:3",
+          "owner": "sprint-next",
+          "round": 67,
+          "route": "原始集合论文献与团上的着色数"
+        },
+        {
+          "action": "完整 GCH 命题涉及集合论模型，已单列团与可数目标的可编译子问题。",
+          "actual_status": "paused",
+          "decision_status": "open",
+          "details": {
+            "actual_status": "paused",
+            "evidence_ref": null,
+            "proposed_outcome": null
+          },
+          "event_id": "57029e2bc24b1e0b40db:71:4",
+          "owner": "sprint-next",
+          "round": 71,
+          "route": "已知的 de Bruijn–Erdős 有限着色紧致性"
+        },
+        {
+          "action": "Promoted T2 → T4",
+          "actual_status": "paused",
+          "decision_status": "open",
+          "details": {
+            "reason": "改变无限图着色基数要求集合论紧致性或独立性工具；固定来源和 Komjáth 的模型表明一般命题不能靠有限验证判断。"
+          },
+          "event_id": "57029e2bc24b1e0b40db:72:5",
+          "owner": null,
+          "round": 72
+        }
+      ],
+      "routes": [
+        "原始集合论文献与团上的着色数",
+        "已知的 de Bruijn–Erdős 有限着色紧致性"
+      ],
+      "score": 72.0,
+      "source": {
+        "scan_root": "upstream"
+      },
+      "source_ids": [
+        "57029e2bc24b1e0b40db"
+      ],
+      "status": "open",
+      "tier": "T4",
+      "validation_status": "Partial"
+    },
+    {
       "actual_status": "working",
       "discovered_round": 33,
       "draw": {
@@ -68329,7 +69164,7 @@
   ],
   "parallelism_cap": 6,
   "pending_audit": [],
-  "round": 62,
+  "round": 72,
   "seed": "c93e7da29af3e1c8",
   "upstream_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
   "version": 1

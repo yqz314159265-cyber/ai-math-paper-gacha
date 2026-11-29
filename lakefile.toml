@@ -1,5 +1,5 @@
 name = "math_gacha"
-defaultTargets = ["Gacha", "CarmichaelSprint", "Erdos1056Sprint", "PrimorialSprint", "WOW133Sprint", "VCDimConvexR3", "N12Check", "OEISA086766Counterexample", "WOW133Paths", "OEISA086766Family", "BeurlingCollision", "LehmerEquivalence", "ProjectiveBlocking", "OEISA086766RepeatClosure", "LineCount", "FiniteColoring", "PierpontExponentObstruction", "PierpontLucasCertificate", "PrimeGapTug", "A331631Permutation", "PierpontFiniteClassification", "PrimeGapExact", "AperyCoeff", "PrimePowerCentralBinom"]
+defaultTargets = ["Gacha", "CarmichaelSprint", "Erdos1056Sprint", "PrimorialSprint", "WOW133Sprint", "VCDimConvexR3", "N12Check", "OEISA086766Counterexample", "WOW133Paths", "OEISA086766Family", "BeurlingCollision", "LehmerEquivalence", "ProjectiveBlocking", "OEISA086766RepeatClosure", "LineCount", "FiniteColoring", "PierpontExponentObstruction", "PierpontLucasCertificate", "PrimeGapTug", "A331631Permutation", "PierpontFiniteClassification", "PrimeGapExact", "AperyCoeff", "PrimePowerCentralBinom", "PrimeGapFirstScore", "PrimeGapSecondScore", "BadLineCount", "RudinLiteralRefutation", "PrimeSquareExponentPeriod", "AperyUnbounded"]
 
 [leanOptions]
 autoImplicit = false
@@ -124,4 +124,48 @@ srcDir = "attempts/37a1b9c8c936bbb897e5"
 
 [[lean_lib]]
 name = "PrimePowerCentralBinom"
+srcDir = "attempts/37a1b9c8c936bbb897e5"
+
+[[lean_lib]]
+name = "PrimeGapFirstScore"
+srcDir = "attempts/68cf84526905ad777f93"
+
+[[lean_lib]]
+name = "PrimeGapSecondScore"
+srcDir = "attempts/68cf84526905ad777f93"
+
+[[lean_lib]]
+name = "BadLineCount"
+srcDir = "attempts/8398d9403180c804510f"
+
+[[lean_lib]]
+name = "RudinLiteralRefutation"
+srcDir = "attempts/39209ab27a2020066ae2"
+
+[[lean_lib]]
+name = "AperyMirrorBridge"
+srcDir = "attempts/37a1b9c8c936bbb897e5"
+
+[[lean_lib]]
+name = "AperyEisensteinCriterion"
+srcDir = "attempts/37a1b9c8c936bbb897e5"
+
+[[lean_lib]]
+name = "A005258PrimeMinusOne"
+srcDir = "attempts/37a1b9c8c936bbb897e5"
+
+[[lean_lib]]
+name = "AperyPowerTwoCoefficients"
+srcDir = "attempts/37a1b9c8c936bbb897e5"
+
+[[lean_lib]]
+name = "AperyFamilies"
+srcDir = "attempts/37a1b9c8c936bbb897e5"
+
+[[lean_lib]]
+name = "PrimeSquareExponentPeriod"
+srcDir = "attempts/37a1b9c8c936bbb897e5"
+
+[[lean_lib]]
+name = "AperyUnbounded"
 srcDir = "attempts/37a1b9c8c936bbb897e5"

@@ -38,3 +38,14 @@ theorem green_68.variants.blocking_set :
 ```text
 'Green68FiniteColoring.card_colorings_zeroOn_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+对一条含 $m$ 个点的直线，设平面共有 $v$ 个点，把每个点染成 $q$ 种颜色之一。线上没有零色点的染色数恰为 $(q-1)^m q^{v-m}$。线上至少有 1001 个零色点的染色数至多为 $C(m,1001)q^{v-1001}$。Lean 已证明这两个界，并推出当所有直线的坏染色数之和小于 $q^v$ 时，存在每条线恰有 1 至 1000 个零色点的染色。[有限计数证明](BadLineCount.lean)
+
+整库构建及公理检查通过。本轮核对 14 份原题锁、274 个 Lean 文件，取得 1,728 项公理输出。[完整验证记录](../../state/audits/2026-11-29-rudin-apery.txt)
+
+```text
+'Green68FiniteColoring.card_badLineColorings_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green68FiniteColoring.exists_coloring_with_line_intersections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+```

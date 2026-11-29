@@ -362,6 +362,48 @@
         "relation": "lock",
         "classification": "pending"
       }
+    },
+    {
+      "id": "RudinsConjecture.rudins_conjecture_unique",
+      "classification": "disproved",
+      "source": {
+        "name": "RudinsConjecture.rudins_conjecture_unique",
+        "path": "FormalConjectures/Wikipedia/RudinsConjecture.lean",
+        "begin": "theorem rudins_conjecture_unique (N : ℕ) (hN : 6 ≤ N) (q a : ℕ)\n    (hqa : IsNontrivial q a) (hmax : Q N q a = Qmax N) : ",
+        "statement": "q = 24",
+        "context": "open Filter Asymptotics Real\n",
+        "probe_binders": "(N : ℕ) (hN : 6 ≤ N) (q a : ℕ) (hqa : IsNontrivial q a) (hmax : Q N q a = Qmax N)",
+        "dependencies": [
+          {
+            "name": "RudinsConjecture.Q",
+            "path": "FormalConjectures/Wikipedia/RudinsConjecture.lean",
+            "text": "noncomputable abbrev Q (N q a : ℕ) : ℕ := {n : ℕ | n < N ∧ IsSquare (q * n + a)}.ncard",
+            "target_file": "attempts/39209ab27a2020066ae2/RudinLiteralRefutation.lean",
+            "target_name": "RudinLiteralRefutation.Q"
+          },
+          {
+            "name": "RudinsConjecture.IsNontrivial",
+            "path": "FormalConjectures/Wikipedia/RudinsConjecture.lean",
+            "text": "def IsNontrivial (q a : ℕ) : Prop :=\n  1 ≤ q ∧ 1 ≤ a ∧ Nat.Coprime q a ∧ (q, a) ≠ (1, 1)",
+            "target_file": "attempts/39209ab27a2020066ae2/RudinLiteralRefutation.lean",
+            "target_name": "RudinLiteralRefutation.IsNontrivial"
+          },
+          {
+            "name": "RudinsConjecture.Qmax",
+            "path": "FormalConjectures/Wikipedia/RudinsConjecture.lean",
+            "text": "noncomputable def Qmax (N : ℕ) : ℕ :=\n  sSup {m : ℕ | ∃ q a : ℕ, IsNontrivial q a ∧ Q N q a = m}",
+            "target_file": "attempts/39209ab27a2020066ae2/RudinLiteralRefutation.lean",
+            "target_name": "RudinLiteralRefutation.Qmax"
+          }
+        ]
+      },
+      "target": {
+        "file": "attempts/39209ab27a2020066ae2/RudinLiteralRefutation.lean",
+        "module": "RudinLiteralRefutation",
+        "name": "RudinLiteralRefutation.disproved",
+        "relation": "negation",
+        "classification": "disproved"
+      }
     }
   ],
   "audit_files": []
