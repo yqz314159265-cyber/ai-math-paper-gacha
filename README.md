@@ -10,7 +10,7 @@
 
 | 题号 | 方向 | 状态 | 结论 | Lean 入口 |
 | --- | --- | --- | --- | --- |
-| [FibonacciPrimes · 研究报告](attempts/FibonacciPrimes/REPORT.md) | 初等数论 | **Partial** | 对所有充分大的 $X$，超过 90% 的素数 $p\le X$ 满足 $P^-(F_p)>2^{-30}p\log p$。对 $K(p)=o(\log p)$，满足 $P^-(F_p)>pK(p)$ 的素数下标相对密度为 1，其中 $P^-$ 是最小素因子。对素数 $p>5$，整项 $F_p$ 为素数当且仅当 $3\Lambda(F_p)>\log F_p$。每个合数下标 $n>6$ 的整项至少有两个不同素因子。每个充分大的区间 $(N,2N]$ 中，超过 $\pi(2N)/10$ 个素数下标满足 $P^-(F_p)>2^{-31}p\log p$。下标 0 至 4723 恰有 23 个素数项，最后一项有 987 位。无限性仍待证明。 | [Gacha.lean](attempts/FibonacciPrimes/Gacha.lean) |
+| [FibonacciPrimes · 研究报告](attempts/FibonacciPrimes/REPORT.md) | 初等数论 | **Partial** | 对所有充分大的 $X$，超过 90% 的素数 $p\le X$ 满足 $P^-(F_p)>2^{-30}p\log p$。对 $K(p)=o(\log p)$，满足 $P^-(F_p)>pK(p)$ 的素数下标相对密度为 1，其中 $P^-$ 是最小素因子。对素数 $p>5$，整项 $F_p$ 为素数当且仅当 $3\Lambda(F_p)>\log F_p$。每个合数下标 $n>6$ 的整项至少有两个不同素因子。每个充分大的区间 $(N,2N]$ 中，超过 $\pi(2N)/10$ 个素数下标满足 $P^-(F_p)>2^{-31}p\log p$。下标 0 至 4723 恰有 23 个素数项，最后一项有 987 位。此范围内另有一个非素数的素数幂项 $F_6=8$。无限性仍待证明。 | [Gacha.lean](attempts/FibonacciPrimes/Gacha.lean) |
 
 ## 复现本轮
 
@@ -37,6 +37,7 @@ python attempts/FibonacciPrimes/check_fib2971.py
 python attempts/FibonacciPrimes/check_prefix2971.py
 python attempts/FibonacciPrimes/check_fib4723_trace.py
 python attempts/FibonacciPrimes/check_prefix4722.py
+python attempts/FibonacciPrimes/check_prime_power_census.py
 python attempts/FibonacciPrimes/rank_order_experiment.py
 python attempts/FibonacciPrimes/log_slope_experiment.py
 python scripts/draw.py --receipt d1

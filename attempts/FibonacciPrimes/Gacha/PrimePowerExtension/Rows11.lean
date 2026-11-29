@@ -1,0 +1,39 @@
+import Gacha.PrimePowerExtension.RowsBase
+import Gacha.Negative4722.Group11
+
+namespace MathGacha
+
+set_option maxRecDepth 50000
+set_option maxHeartbeats 60000000
+
+def primePowerExtensionRows11 : List PrimePowerPrefixRow :=
+  fib4722NegativeBlock11.map primePowerExtensionRowOfPair
+
+theorem primePowerExtensionRows11Check :
+    primePowerExtensionRows11.all primePowerPrefixRowCheck = true := by
+  decide +kernel
+
+theorem primePowerExtensionCoverage11 :
+    ∀ j : Fin 112, (4159 + j.val).Coprime (Nat.factorial 68) →
+      4159 + j.val ∈ primePowerExtensionRows11.map primePowerPrefixIndex := by
+  decide +kernel
+
+theorem noPrimePowerExtensionBlock11 {p : ℕ}
+    (hlo : 4159 ≤ p) (hhi : p ≤ 4270)
+    (hcop : p.Coprime (Nat.factorial 68)) :
+    ¬ IsPrimePow (Nat.fib p) := by
+  let j : Fin 112 := ⟨p - 4159, by omega⟩
+  have heq : 4159 + j.val = p := by dsimp [j]; omega
+  have hcop' : (4159 + j.val).Coprime (Nat.factorial 68) := by
+    rw [heq]
+    exact hcop
+  have hmem : p ∈ primePowerExtensionRows11.map primePowerPrefixIndex := by
+    have h := primePowerExtensionCoverage11 j hcop'
+    rw [heq] at h
+    exact h
+  obtain ⟨row, hrow, hidx⟩ := List.mem_map.mp hmem
+  have hcheck := (List.all_eq_true.mp primePowerExtensionRows11Check) row hrow
+  have hbad := primePowerPrefixRow_noPrimePow hcheck
+  simpa [hidx] using hbad
+
+end MathGacha
