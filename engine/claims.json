@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "upstream_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+  "imports": [],
+  "claims": [
+    {
+      "id": "FibonacciPrimes.statement",
+      "classification": "pending",
+      "source": {
+        "name": "FibonacciPrimes.fib_primes_infinite",
+        "path": "FormalConjectures/Wikipedia/FibonacciPrimes.lean",
+        "begin": "theorem fib_primes_infinite : ",
+        "statement": "{n : ℕ | (∃ m : ℕ, m.fib = n) ∧ n.Prime}.Infinite",
+        "dependencies": []
+      },
+      "target": {
+        "file": "attempts/FibonacciPrimes/Gacha/Statement.lean",
+        "module": "Gacha.Statement",
+        "name": "MathGacha.Original",
+        "relation": "lock",
+        "classification": "pending"
+      }
+    },
+    {
+      "id": "OEIS-A189409.conjecture_1",
+      "classification": "disproved",
+      "source": {
+        "name": "OeisA189409.conjecture_1",
+        "path": "FormalConjectures/OEIS/189409.lean",
+        "begin": "theorem conjecture_1 : ",
+        "statement": "∀ n : ℕ, Squarefree (a n)",
+        "dependencies": [
+          {
+            "name": "OeisA189409.a",
+            "path": "FormalConjectures/OEIS/189409.lean",
+            "text": "noncomputable def a (n : ℕ) : ℕ :=\n  (Nat.kthPrimorial n) ^ 2 + 1",
+            "target_file": "attempts/OEIS-A189409/PrimorialSprint.lean"
+          },
+          {
+            "name": "Nat.kthPrimorial",
+            "path": "FormalConjecturesForMathlib/Data/Nat/Prime/Nth.lean",
+            "text": "noncomputable def kthPrimorial (k : ℕ) : ℕ :=\n  ∏ i ∈ Finset.range k, Nat.nth Nat.Prime i",
+            "target_file": "attempts/OEIS-A189409/PrimorialSprint.lean"
+          }
+        ]
+      },
+      "target": {
+        "file": "attempts/OEIS-A189409/PrimorialSprint.lean",
+        "module": "PrimorialSprint",
+        "name": "OeisA189409.disproved",
+        "relation": "negation",
+        "classification": "disproved"
+      }
+    },
+    {
+      "id": "CarmichaelTotient.charmichaelTotient",
+      "source": {
+        "name": "CarmichaelTotient.charmichaelTotient",
+        "path": "FormalConjectures/Wikipedia/CarmichaelTotient.lean",
+        "begin": "theorem charmichaelTotient :\n    ",
+        "statement": "∀ ⦃n : ℕ⦄, 0 < n → CarmichaelTotientFor n",
+        "context": "open Nat\n",
+        "dependencies": [
+          {
+            "name": "CarmichaelTotient.CarmichaelTotientFor",
+            "path": "FormalConjectures/Wikipedia/CarmichaelTotient.lean",
+            "text": "def CarmichaelTotientFor (n : ℕ) : Prop := ∃ m : ℕ, m ≠ n ∧ φ m = φ n",
+            "target_file": "attempts/Wikipedia_CarmichaelTotient/CarmichaelSprint.lean",
+            "target_name": "CarmichaelSprint.CarmichaelTotientFor"
+          }
+        ]
+      },
+      "target": {
+        "file": "attempts/Wikipedia_CarmichaelTotient/CarmichaelSprint.lean",
+        "module": "CarmichaelSprint",
+        "name": "CarmichaelSprint.Original",
+        "relation": "lock",
+        "classification": "pending"
+      }
+    },
+    {
+      "id": "Erdos1056.erdos_1056",
+      "source": {
+        "name": "Erdos1056.erdos_1056",
+        "path": "FormalConjectures/ErdosProblems/1056.lean",
+        "begin": "theorem erdos_1056 :\n    ",
+        "statement": "∀ k ≥ 2, ∃ (p : ℕ) (_ : p.Prime) (boundaries : Fin (k + 1) → ℕ) (_ : StrictMono boundaries),\n    AllModProdEqualsOne p boundaries",
+        "context": "open Nat\n",
+        "dependencies": [
+          {
+            "name": "Erdos1056.AllModProdEqualsOne",
+            "path": "FormalConjectures/ErdosProblems/1056.lean",
+            "text": "def AllModProdEqualsOne (p : ℕ) {k : ℕ} (boundaries : Fin (k + 1) → ℕ) : Prop :=\n  ∀ i : Fin k,\n    (∏ n ∈ Finset.Ico (boundaries i.castSucc) (boundaries (i.castSucc + 1)), n) ≡ 1 [MOD p]",
+            "target_file": "attempts/Erdos1056/Erdos1056Sprint.lean",
+            "target_name": "Erdos1056Sprint.AllModProdEqualsOne"
+          }
+        ]
+      },
+      "target": {
+        "file": "attempts/Erdos1056/Erdos1056Sprint.lean",
+        "module": "Erdos1056Sprint",
+        "name": "Erdos1056Sprint.originalProblem1056",
+        "relation": "lock",
+        "classification": "pending"
+      }
+    },
+    {
+      "id": "VCDimConvex.hasAddVCNDimAtMost_two_two_of_convex_r3",
+      "source": {
+        "name": "VCDimConvex.hasAddVCNDimAtMost_two_two_of_convex_r3",
+        "path": "FormalConjectures/Other/VCDimConvex.lean",
+        "begin": "lemma hasAddVCNDimAtMost_two_two_of_convex_r3 {C : Set ℝ³} (hC : Convex ℝ C) :\n    ",
+        "statement": "HasAddVCNDimAtMost C 2 2",
+        "context": "open scoped EuclideanGeometry Pointwise\n",
+        "probe_prelude": [
+          "open scoped EuclideanGeometry Pointwise"
+        ],
+        "probe_binders": "{C : Set ℝ³} (hC : Convex ℝ C)"
+      },
+      "target": {
+        "file": "attempts/VCDimConvex_two_two_R3/VCDimConvexR3.lean",
+        "module": "VCDimConvexR3",
+        "name": "VCDimConvex.hasAddVCNDimAtMost_two_two_of_convex_r3",
+        "relation": "same",
+        "classification": "solved"
+      },
+      "replay": {
+        "path": "FormalConjecturesForMathlib/Combinatorics/Additive/VCDim.lean",
+        "context": "open scoped Pointwise\n\nvariable {G : Type*} [CommGroup G] {A B : Set G} {n d d' : ℕ}\n\n",
+        "text": "variable (A d n) in\n/-- A set `A` in an abelian group has VCₙ dimension at most `d` iff one cannot find two sequences\n`x` and `y` of elements indexed by `[n] × [d + 1]` and `2 ^ [d + 1]ⁿ` respectively such that\n`y s * ∏ k, x (k, i k) ∈ A ↔ i ∈ s` for all `i ∈ [d + 1]ⁿ`, `s ⊆ [d + 1]ⁿ`. -/\n@[to_additive\n/-- A set `A` in an abelian group has VCₙ dimension at most `d` iff one cannot find two sequences\n`x` and `y` of elements indexed by `[n] × [d + 1]` and `2 ^ [d + 1]ⁿ` respectively such that\n`y s + ∑ k, x (k, i k) ∈ A ↔ i ∈ s` for all `i ∈ [d + 1]ⁿ`, `s ⊆ [d + 1]ⁿ`. -/]\ndef HasMulVCNDimAtMost : Prop :=\n  ∀ (x : Fin n → Fin (d + 1) → G) (y : Set (Fin n → Fin (d + 1)) → G),\n    ¬ ∀ i s, y s * ∏ k, x k (i k) ∈ A ↔ i ∈ s",
+        "import": "Mathlib.Tactic",
+        "target_name": "VCDimConvex.HasAddVCNDimAtMost",
+        "kind": "to_additive_rfl_v1",
+        "support": [
+          {
+            "path": "FormalConjecturesForMathlib/Geometry/3d.lean",
+            "text": "scoped[EuclideanGeometry] notation \"ℝ³\" => EuclideanSpace ℝ (Fin 3)"
+          }
+        ]
+      }
+    }
+  ],
+  "audit_files": []
+}

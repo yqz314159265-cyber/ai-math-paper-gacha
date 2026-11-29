@@ -75,3 +75,5 @@ import Gacha.DyadicRelativeDensity
 import Gacha.LeastFactorLogMass
 import Gacha.ActiveWeightMeanLimit
 import Gacha.LeastFactorWindow64
+import Gacha.ActivePrimeIndexEscape
+import Gacha.DynamicActiveCutoff

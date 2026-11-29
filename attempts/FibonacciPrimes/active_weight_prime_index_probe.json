@@ -1,0 +1,108 @@
+{
+  "purpose": "Compare complete-period active-weight averages with prime-index Fibonacci weights at fixed cutoff.",
+  "warning": "Finite numerical output only; it does not estimate growing-cutoff distribution or prove Fibonacci-prime infinitude.",
+  "method": "Exact rational weights and modular Fibonacci residues; no factorization of F_p.",
+  "cutoffs": [
+    10,
+    30,
+    100,
+    300,
+    1000
+  ],
+  "prime_index_range": [
+    101,
+    10000
+  ],
+  "rows": [
+    {
+      "cutoff_Y": 10,
+      "odd_prime_count": 3,
+      "largest_rank_among_q_le_Y": 8,
+      "prime_index_sample": [
+        101,
+        10000
+      ],
+      "sample_prime_index_count": 1204,
+      "rank_identity_checks": 3612,
+      "indices_with_weight_below_one": 0,
+      "sample_mean_weight_exact": "1/1",
+      "sample_mean_weight_decimal": "1.000000000000",
+      "complete_period_mean_exact": "43/75",
+      "complete_period_mean_decimal": "0.573333333333",
+      "prime_indices_in_sample_above_max_rank": 1204,
+      "all_sampled_tail_weights_equal_one": true
+    },
+    {
+      "cutoff_Y": 30,
+      "odd_prime_count": 9,
+      "largest_rank_among_q_le_Y": 24,
+      "prime_index_sample": [
+        101,
+        10000
+      ],
+      "sample_prime_index_count": 1204,
+      "rank_identity_checks": 10836,
+      "indices_with_weight_below_one": 0,
+      "sample_mean_weight_exact": "1/1",
+      "sample_mean_weight_decimal": "1.000000000000",
+      "complete_period_mean_exact": "57047734134027/140404844055025",
+      "complete_period_mean_decimal": "0.406308874298",
+      "prime_indices_in_sample_above_max_rank": 1204,
+      "all_sampled_tail_weights_equal_one": true
+    },
+    {
+      "cutoff_Y": 100,
+      "odd_prime_count": 24,
+      "largest_rank_among_q_le_Y": 84,
+      "prime_index_sample": [
+        101,
+        10000
+      ],
+      "sample_prime_index_count": 1204,
+      "rank_identity_checks": 28896,
+      "indices_with_weight_below_one": 0,
+      "sample_mean_weight_exact": "1/1",
+      "sample_mean_weight_decimal": "1.000000000000",
+      "complete_period_mean_exact": "2055514154241308136913832430758404661392087671349472691381/6604528822244529037353643809461369728069652036617270332475",
+      "complete_period_mean_decimal": "0.311227978492",
+      "prime_indices_in_sample_above_max_rank": 1204,
+      "all_sampled_tail_weights_equal_one": true
+    },
+    {
+      "cutoff_Y": 300,
+      "odd_prime_count": 61,
+      "largest_rank_among_q_le_Y": 284,
+      "prime_index_sample": [
+        101,
+        10000
+      ],
+      "sample_prime_index_count": 1204,
+      "rank_identity_checks": 73444,
+      "indices_with_weight_below_one": 1,
+      "sample_mean_weight_exact": "83308/83377",
+      "sample_mean_weight_decimal": "0.999172433645",
+      "complete_period_mean_exact": "27713320462226529568528465344493381770942535278456167343156199333077323984388555426003440641022279869055236209033367518056128592069568349584645671442115062269339405005693152101073/109783571996103993829846610798514258352737642289086846722481249208524652802958437540186135304413476520452967150862392202678738878733050752626097292586778285050348068755214825222725",
+      "complete_period_mean_decimal": "0.252435951558",
+      "prime_indices_in_sample_above_max_rank": 1168,
+      "all_sampled_tail_weights_equal_one": true
+    },
+    {
+      "cutoff_Y": 1000,
+      "odd_prime_count": 167,
+      "largest_rank_among_q_le_Y": 984,
+      "prime_index_sample": [
+        101,
+        10000
+      ],
+      "sample_prime_index_count": 1204,
+      "rank_identity_checks": 201068,
+      "indices_with_weight_below_one": 12,
+      "sample_mean_weight_exact": "88656465832511314265286563142467553/89547330991846942940624400250845043",
+      "sample_mean_weight_decimal": "0.990051460502",
+      "complete_period_mean_exact": "206263558108325678247291860293672561270383444731309248320644942924301572113931090918298516425040520442847119025557543675299153431655102190076410207378244532335796364710691576271460409821472164938448531700686463788923696366604037854366573487749398657408489260570551948322612360592184980940125339307727883323357865126601454457965686788437848124378308651805953591588821675288333729851776751152215192911295512378802458318529695835070241366143079084526661008777005379077754788663660581381379307841534985571554248102325586692110588052495115663584605183998557218157432516251152173411622371890496749003554147108932713870420677820848653742239717061/983182457296239880864527591912078713399606179652639301330901497262393076298459170652431689509264389517700112825907081080024808446498668929360651276284784436769148860352688876194532204680058139864181396780691963353149829590955983628278893010843004252669564712424350527742145829117340242320092307312017960696101683749892442255020102422611926981760792925458750685547754633554929132064677116590757851460538358264633048522626567432923819182877267494954819795738470331228353857569710981141047801608907159080689456630195802805375112358651704607685917175653289563228596668006907820807268128856438173098119710497761607103700189040209022124085762475",
+      "complete_period_mean_decimal": "0.209791739649",
+      "prime_indices_in_sample_above_max_rank": 1063,
+      "all_sampled_tail_weights_equal_one": true
+    }
+  ]
+}

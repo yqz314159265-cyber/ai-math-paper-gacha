@@ -1,0 +1,22 @@
+{
+  "limit_inclusive": 100000,
+  "witness_counts": {
+    "odd": 50000,
+    "twice_odd": 25000,
+    "replace_two": 16667,
+    "replace_three": 5556
+  },
+  "covered_inputs_total": 97223,
+  "uncovered_multiples_of_36": 2777,
+  "first_uncovered_examples": [
+    36,
+    72,
+    108,
+    144,
+    180,
+    216,
+    252,
+    288
+  ],
+  "method": "exact Euler-totient sieve and direct witness equality checks"
+}

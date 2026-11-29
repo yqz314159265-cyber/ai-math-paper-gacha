@@ -1,5 +1,5 @@
 name = "math_gacha"
-defaultTargets = ["Gacha"]
+defaultTargets = ["Gacha", "CarmichaelSprint", "Erdos1056Sprint", "PrimorialSprint", "WOW133Sprint", "VCDimConvexR3", "N12Check"]
 
 [leanOptions]
 autoImplicit = false
@@ -13,3 +13,27 @@ rev = "v4.33.1"
 [[lean_lib]]
 name = "Gacha"
 srcDir = "attempts/FibonacciPrimes"
+
+[[lean_lib]]
+name = "CarmichaelSprint"
+srcDir = "attempts/Wikipedia_CarmichaelTotient"
+
+[[lean_lib]]
+name = "Erdos1056Sprint"
+srcDir = "attempts/Erdos1056"
+
+[[lean_lib]]
+name = "PrimorialSprint"
+srcDir = "attempts/OEIS-A189409"
+
+[[lean_lib]]
+name = "WOW133Sprint"
+srcDir = "attempts/WOWII-133"
+
+[[lean_lib]]
+name = "VCDimConvexR3"
+srcDir = "attempts/VCDimConvex_two_two_R3"
+
+[[lean_lib]]
+name = "N12Check"
+srcDir = "attempts/a1f54bc5df4216b404b3"

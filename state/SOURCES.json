@@ -1,0 +1,77 @@
+{
+  "attempts": {
+    "Erdos1056": {
+      "answer_placeholder": false,
+      "declaration_header": "theorem erdos_1056 :\n    ∀ k ≥ 2, ∃ (p : ℕ) (_ : p.Prime) (boundaries : Fin (k + 1) → ℕ) (_ : StrictMono boundaries),\n    AllModProdEqualsOne p boundaries",
+      "git_blob": "4b1dd7c8375cddd86bbe7bb11745b5297d48838c",
+      "line": 44,
+      "path": "FormalConjectures/ErdosProblems/1056.lean",
+      "question_value": false,
+      "source_name": "Erdos1056.erdos_1056"
+    },
+    "FibonacciPrimes": {
+      "answer_placeholder": false,
+      "declaration_header": "theorem fib_primes_infinite : {n : ℕ | (∃ m : ℕ, m.fib = n) ∧ n.Prime}.Infinite",
+      "git_blob": "fb92c2ae08815d26b9cb990cefa7319483296110",
+      "line": 37,
+      "path": "FormalConjectures/Wikipedia/FibonacciPrimes.lean",
+      "question_value": false,
+      "source_name": "FibonacciPrimes.fib_primes_infinite"
+    },
+    "OEIS-A189409": {
+      "answer_placeholder": false,
+      "declaration_header": "theorem conjecture_1 : ∀ n : ℕ, Squarefree (a n)",
+      "git_blob": "b2c28e5f603029c056678a89cd459e9b505f14ee",
+      "line": 58,
+      "path": "FormalConjectures/OEIS/189409.lean",
+      "question_value": false,
+      "source_name": "OeisA189409.conjecture_1"
+    },
+    "OeisA86766_conjecture2": {
+      "answer_placeholder": false,
+      "declaration_header": "theorem conjecture2 (n : ℕ) (hn : 0 < n) (h : ∀ m : ℕ, n ≠ 10 ^ m) : a n ≠ 0",
+      "git_blob": "33fcfc5183a380f0137a343d5a19ccd6b0404651",
+      "line": 163,
+      "path": "FormalConjectures/OEIS/86766.lean",
+      "question_value": false,
+      "source_name": "OeisA86766.conjecture2"
+    },
+    "VCDimConvex_two_two_R3": {
+      "answer_placeholder": false,
+      "declaration_header": "lemma hasAddVCNDimAtMost_two_two_of_convex_r3 {C : Set ℝ³} (hC : Convex ℝ C) :\n    HasAddVCNDimAtMost C 2 2",
+      "git_blob": "89a37b109cc36c499a3c4a9abe2e3205669d58b0",
+      "line": 71,
+      "path": "FormalConjectures/Other/VCDimConvex.lean",
+      "question_value": false,
+      "source_name": "VCDimConvex.hasAddVCNDimAtMost_two_two_of_convex_r3"
+    },
+    "WOWII-133": {
+      "answer_placeholder": false,
+      "declaration_header": "theorem conjecture133 (G : SimpleGraph α) [DecidableRel G.Adj] (h : G.Connected) :\n    let rad := G.radius.toNat\n    let hasC4 := ∃ a b c d : α, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧\n      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a\n    let cC4 : ℕ := if hasC4 then 0 else 1\n    (rad : ℝ) + l G ^ cC4 ≤ (path G : ℝ)",
+      "git_blob": "b3a764b53275b1131e4959ecaa0c877185f9779e",
+      "line": 48,
+      "path": "FormalConjectures/WrittenOnTheWallII/GraphConjecture133.lean",
+      "question_value": false,
+      "source_name": "WrittenOnTheWallII.GraphConjecture133.conjecture133"
+    },
+    "Wikipedia_CarmichaelTotient": {
+      "answer_placeholder": false,
+      "declaration_header": "theorem charmichaelTotient :\n    ∀ ⦃n : ℕ⦄, 0 < n → CarmichaelTotientFor n",
+      "git_blob": "54512ecae7572cad5cc5a42014a86e65657090b4",
+      "line": 59,
+      "path": "FormalConjectures/Wikipedia/CarmichaelTotient.lean",
+      "question_value": false,
+      "source_name": "CarmichaelTotient.charmichaelTotient"
+    },
+    "a1f54bc5df4216b404b3": {
+      "answer_placeholder": true,
+      "declaration_header": "theorem erdos_1189.parts.iii :\n    maxReciprocalSum =Θ[atTop] erdos_1189.parts.iii.answer",
+      "git_blob": "b55fe42ae5e8b8d6f4a3ab8dfa8160198658ee67",
+      "line": 133,
+      "path": "FormalConjectures/ErdosProblems/1189.lean",
+      "question_value": true,
+      "source_name": "Erdos1189.erdos_1189.parts.iii"
+    }
+  },
+  "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8"
+}

@@ -1,0 +1,88 @@
+{
+  "scope": "prime indices 11 <= p <= 3000; all tests exact modular arithmetic",
+  "factorization_free": true,
+  "directly_checked_prime_moduli": 430460,
+  "cutoff_scales_tenths": [
+    19,
+    20,
+    21,
+    39,
+    40,
+    41,
+    59
+  ],
+  "first_observed_drop": {
+    "index_p": 19,
+    "cutoff": 37,
+    "factor_q": 37,
+    "weight_at_threshold": "1/37",
+    "p_mod_5": 4
+  },
+  "dynamic_scale_summaries": [
+    {
+      "cutoff_scale_tenths": 19,
+      "prime_indices_reaching_2p_minus_1": 0,
+      "indices_where_2p_minus_1_is_active": 0,
+      "reciprocal_mass_from_2p_minus_1": "0",
+      "prime_indices_reaching_4p_plus_1": 0,
+      "indices_where_4p_plus_1_is_active": 0,
+      "reciprocal_mass_from_4p_plus_1": "0"
+    },
+    {
+      "cutoff_scale_tenths": 20,
+      "prime_indices_reaching_2p_minus_1": 426,
+      "indices_where_2p_minus_1_is_active": 47,
+      "reciprocal_mass_from_2p_minus_1": "0.0853363964193",
+      "prime_indices_reaching_4p_plus_1": 0,
+      "indices_where_4p_plus_1_is_active": 0,
+      "reciprocal_mass_from_4p_plus_1": "0"
+    },
+    {
+      "cutoff_scale_tenths": 21,
+      "prime_indices_reaching_2p_minus_1": 426,
+      "indices_where_2p_minus_1_is_active": 47,
+      "reciprocal_mass_from_2p_minus_1": "0.0853363964193",
+      "prime_indices_reaching_4p_plus_1": 0,
+      "indices_where_4p_plus_1_is_active": 0,
+      "reciprocal_mass_from_4p_plus_1": "0"
+    },
+    {
+      "cutoff_scale_tenths": 39,
+      "prime_indices_reaching_2p_minus_1": 426,
+      "indices_where_2p_minus_1_is_active": 47,
+      "reciprocal_mass_from_2p_minus_1": "0.0853363964193",
+      "prime_indices_reaching_4p_plus_1": 0,
+      "indices_where_4p_plus_1_is_active": 0,
+      "reciprocal_mass_from_4p_plus_1": "0"
+    },
+    {
+      "cutoff_scale_tenths": 40,
+      "prime_indices_reaching_2p_minus_1": 426,
+      "indices_where_2p_minus_1_is_active": 47,
+      "reciprocal_mass_from_2p_minus_1": "0.0853363964193",
+      "prime_indices_reaching_4p_plus_1": 0,
+      "indices_where_4p_plus_1_is_active": 0,
+      "reciprocal_mass_from_4p_plus_1": "0"
+    },
+    {
+      "cutoff_scale_tenths": 41,
+      "prime_indices_reaching_2p_minus_1": 426,
+      "indices_where_2p_minus_1_is_active": 47,
+      "reciprocal_mass_from_2p_minus_1": "0.0853363964193",
+      "prime_indices_reaching_4p_plus_1": 426,
+      "indices_where_4p_plus_1_is_active": 13,
+      "reciprocal_mass_from_4p_plus_1": "0.0153806693787"
+    },
+    {
+      "cutoff_scale_tenths": 59,
+      "prime_indices_reaching_2p_minus_1": 426,
+      "indices_where_2p_minus_1_is_active": 47,
+      "reciprocal_mass_from_2p_minus_1": "0.0853363964193",
+      "prime_indices_reaching_4p_plus_1": 426,
+      "indices_where_4p_plus_1_is_active": 13,
+      "reciprocal_mass_from_4p_plus_1": "0.0153806693787"
+    }
+  ],
+  "mathematical_input": "Existing theorem: for p>5 every prime q|F_p satisfies q>=2p-1; if 2p-1 does not divide F_p, then the next possible prime factor is >=4p+1, and below 6p-1 the only candidates are 2p-1 and 4p+1.",
+  "limitation": "A bounded check of the cutoff transition only; it supplies no density result for prime pairs or Fibonacci-prime infinitude."
+}
