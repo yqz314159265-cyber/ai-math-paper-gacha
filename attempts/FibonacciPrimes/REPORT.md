@@ -1961,3 +1961,13 @@ Raw #print axioms output:
 'MathGacha.originalIffNotSummableFibPrimeMass' depends on axioms: [propext, Classical.choice, Quot.sound]
 Audit passed: lake build; 1379 theorem/lemma axiom reports; 230 Lean files scanned.
 ```
+
+## 在素数域中检验一个斐波那契因子
+
+设 p 为奇数，q>5 为素数，且模 q 有根 u 满足 u²=u+1。此时 q 整除 Fₚ 当且仅当 u²ᵖ=−1。另一根为 1−u，两根乘积为 −1，且根差非零，因此可把斐波那契的两根公式化为一次模幂比较。取 q=8p+1 时，p=11 的候选 89 通过，p=71 的候选 569 被排除（F₇₁ 模 569 为 84）。寻找无穷多个斐波那契素数仍然开放。[Lean 判据和两个例子](Gacha/EighthBoundaryPowerTest.lean)
+
+本节随 1,621 项公理报告通过全库检查。[全库原始记录](../../state/audits/2026-11-29-prime-gap.txt)
+
+```text
+'MathGacha.eighthBoundaryDvdIffPowerTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

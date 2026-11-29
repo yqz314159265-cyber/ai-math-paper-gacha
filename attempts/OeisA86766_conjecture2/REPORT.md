@@ -38,3 +38,13 @@ $$(T^2-1)C=(AT^r-B)(AT^r+B).$$
 'OEISA086766Family.infinitely_many_counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OEISA086766Family.familyCandidate_gcd_familyLeft_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## 任意零值输入的拼接闭包
+
+已形式化 sweety439 在 2022 年提出的一般闭包：若正整数 n 的函数值为零，重复拼接 n 的十进制表示任意正数 k 次，所得整数的函数值仍为零。设 n 有 d 位；拼接后长度正好是 dk。再重复 r 次所测试的数，恰等于从原数直接重复 kr 次所测试的数，因此素数候选仍为空。[Lean 证明](OEISA086766RepeatClosure.lean) · [2022 年讨论](https://archive.ph/zao2Y)
+
+本节随 1,621 项公理报告通过全库检查。[全库原始记录](../../state/audits/2026-11-29-prime-gap.txt)
+
+```text
+'OEISA086766RepeatClosure.repeatBlock_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

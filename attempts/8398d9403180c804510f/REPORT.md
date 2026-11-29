@@ -28,3 +28,13 @@ theorem green_68.variants.blocking_set :
 'Green68Boundary.points_on_line_card' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Green68Boundary.threshold_gt_997' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## 随机选点论证的有限计数
+
+已形式化射影平面中点与直线的对偶计数，以及带固定坐标约束的染色函数数目。这些结果给出对所有直线作并集估计时需要的直线总数，以及固定若干坐标后仍可选的染色数。把它们接入完整的随机选点构造仍在进行。[点与直线](LineCount.lean) · [有限染色](FiniteColoring.lean)
+
+本节随 1,621 项公理报告通过全库检查。[全库原始记录](../../state/audits/2026-11-29-prime-gap.txt)
+
+```text
+'Green68FiniteColoring.card_colorings_zeroOn_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

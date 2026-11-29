@@ -443,6 +443,328 @@
       "status": "open",
       "tier": "T4",
       "validation_status": "Partial"
+    },
+    {
+      "actual_status": "assigned",
+      "discovered_round": 33,
+      "id": "9c22c8b182b0ad441f84",
+      "mainline": "",
+      "name": "Erdos670.erdos_670",
+      "next_action": "把证明包中真正依赖的模块在本项目锁定的 Lean 4.33.1、Mathlib 上移植，核查所有局部假设、公理与原题的逐字对应。",
+      "owner": "sprint-envelope",
+      "path": "FormalConjectures/ErdosProblems/670.lean",
+      "rationale": "针对性复核 John Tripodo 的 29 维公开构造。Issue 7913、PR 7919 和 MIT 许可固定证明包提供可核查的否定目标。",
+      "rounds": [
+        {
+          "action": "Bound to actual owner sprint-envelope",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "event_id": "9c22c8b182b0ad441f84:54:1",
+          "owner": "sprint-envelope",
+          "round": 54
+        },
+        {
+          "action": "Candidate claimed into portfolio",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "details": {
+            "owner": "sprint-envelope",
+            "rationale": "针对性复核 John Tripodo 的 29 维公开构造。Issue 7913、PR 7919 和 MIT 许可固定证明包提供可核查的否定目标。",
+            "source": {
+              "scan_root": "upstream"
+            }
+          },
+          "event_id": "9c22c8b182b0ad441f84:54:2",
+          "owner": null,
+          "round": 54
+        }
+      ],
+      "routes": [],
+      "score": 69.0,
+      "source": {
+        "scan_root": "upstream"
+      },
+      "source_ids": [
+        "9c22c8b182b0ad441f84"
+      ],
+      "status": "open",
+      "tier": "T2",
+      "validation_status": "Partial"
+    },
+    {
+      "actual_status": "assigned",
+      "discovered_round": 33,
+      "id": "494e9b866bc6c96a405c",
+      "mainline": "",
+      "name": "OeisA331631.conjecture",
+      "next_action": "核定数字包含、每块最早停止、贪心种子和 FollowsRule 的完整定义，使用固定上游重放置换证书。",
+      "owner": "sprint-powers",
+      "path": "FormalConjectures/OEIS/331631.lean",
+      "rationale": "定向复核固定卡池中的全称问题。公开分块置换构造依赖有限前缀生成及 log₁₀3 的无理性，与 A092243 的数值证书不同。",
+      "rounds": [
+        {
+          "action": "Bound to actual owner sprint-powers",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "event_id": "494e9b866bc6c96a405c:55:1",
+          "owner": "sprint-powers",
+          "round": 55
+        },
+        {
+          "action": "Candidate claimed into portfolio",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "details": {
+            "owner": "sprint-powers",
+            "rationale": "定向复核固定卡池中的全称问题。公开分块置换构造依赖有限前缀生成及 log₁₀3 的无理性，与 A092243 的数值证书不同。",
+            "source": {
+              "scan_root": "upstream"
+            }
+          },
+          "event_id": "494e9b866bc6c96a405c:55:2",
+          "owner": null,
+          "round": 55
+        }
+      ],
+      "routes": [],
+      "score": 80.0,
+      "source": {
+        "scan_root": "upstream"
+      },
+      "source_ids": [
+        "494e9b866bc6c96a405c"
+      ],
+      "status": "open",
+      "tier": "T1",
+      "validation_status": "Partial"
+    },
+    {
+      "actual_status": "assigned",
+      "discovered_round": 33,
+      "draw": {
+        "candidate_shortlist_sha256": "47287a314e829101901e248e9c1e4e8e5eb1124d998467f5d7a2abd3febe0e85",
+        "candidates": [
+          {
+            "id": "37a1b9c8c936bbb897e5",
+            "name": "OeisA5258.conjecture",
+            "path": "FormalConjectures/OEIS/5258.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "declaration_header",
+                  "term": "≤",
+                  "topic": "inequalities"
+                }
+              ],
+              "reason": "inequalities matched declaration_header:≤",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "inequalities"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 96.0,
+            "source_ids": [
+              "37a1b9c8c936bbb897e5"
+            ],
+            "tier": "T1"
+          },
+          {
+            "id": "da358a8f2fd8899c2c87",
+            "name": "Erdos1020.erdos_1020",
+            "path": "FormalConjectures/ErdosProblems/1020.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "declaration_header",
+                  "term": "≤",
+                  "topic": "inequalities"
+                }
+              ],
+              "reason": "inequalities matched declaration_header:≤",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "inequalities"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 84.0,
+            "source_ids": [
+              "da358a8f2fd8899c2c87"
+            ],
+            "tier": "T1"
+          },
+          {
+            "id": "5fcbb48036c8079431dd",
+            "name": "HardyLittlewood.second_hardy_littlewood_conjecture",
+            "path": "FormalConjectures/Wikipedia/HardyLittlewood.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "declaration_header",
+                  "term": "≤",
+                  "topic": "inequalities"
+                }
+              ],
+              "reason": "inequalities matched declaration_header:≤",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "inequalities"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 94.0,
+            "source_ids": [
+              "5fcbb48036c8079431dd"
+            ],
+            "tier": "T1"
+          }
+        ],
+        "draw_protocol": "gacha-draw-v1.1-three-candidates",
+        "eligible_pool_sha256": "219a1f521ffbe0368fafabffe88b7a290b5c4ec06ea731091cdae585ce7acde3",
+        "pool_size": 1652,
+        "preference_reason": "886 of 1652 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+        "preference_rule_version": "math-topics-keywords-v1",
+        "preferred_pool_sha256": "4f57399e1ba5bc98a014ca83d536c12f891eeceae99d31a12bc1e51524a396c6",
+        "preferred_pool_size": 886,
+        "round": 57,
+        "seed_material": "'c93e7da29af3e1c8'\u000057",
+        "seed_sha256": "1449bedd8fe7a7d82497ce0a1acdc6f33c203984bc1ecb8df9d6dc733d51d304",
+        "selected_id": "37a1b9c8c936bbb897e5",
+        "selected_index": 0,
+        "shortlist_sha256": "eb304c375884292d8d3da9dd2b028c4610b11ecfa4b77c796f2eaee833974988",
+        "snapshot_round": 33
+      },
+      "id": "37a1b9c8c936bbb897e5",
+      "mainline": "",
+      "name": "OeisA5258.conjecture",
+      "next_action": "Inspect the selected declaration and record a concrete proof route",
+      "owner": "sprint-prefix",
+      "path": "FormalConjectures/OEIS/5258.lean",
+      "rationale": "Selected by uniform choice from 3 displayed candidates. 886 of 1652 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+      "rounds": [
+        {
+          "action": "Bound to actual owner sprint-prefix",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "event_id": "37a1b9c8c936bbb897e5:57:1",
+          "owner": "sprint-prefix",
+          "round": 57
+        },
+        {
+          "action": "Uniformly drawn and bound from scout snapshot",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "details": {
+            "candidate_shortlist_sha256": "47287a314e829101901e248e9c1e4e8e5eb1124d998467f5d7a2abd3febe0e85",
+            "candidates": [
+              {
+                "id": "37a1b9c8c936bbb897e5",
+                "name": "OeisA5258.conjecture",
+                "path": "FormalConjectures/OEIS/5258.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "declaration_header",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    }
+                  ],
+                  "reason": "inequalities matched declaration_header:≤",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "inequalities"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 96.0,
+                "source_ids": [
+                  "37a1b9c8c936bbb897e5"
+                ],
+                "tier": "T1"
+              },
+              {
+                "id": "da358a8f2fd8899c2c87",
+                "name": "Erdos1020.erdos_1020",
+                "path": "FormalConjectures/ErdosProblems/1020.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "declaration_header",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    }
+                  ],
+                  "reason": "inequalities matched declaration_header:≤",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "inequalities"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 84.0,
+                "source_ids": [
+                  "da358a8f2fd8899c2c87"
+                ],
+                "tier": "T1"
+              },
+              {
+                "id": "5fcbb48036c8079431dd",
+                "name": "HardyLittlewood.second_hardy_littlewood_conjecture",
+                "path": "FormalConjectures/Wikipedia/HardyLittlewood.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "declaration_header",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    }
+                  ],
+                  "reason": "inequalities matched declaration_header:≤",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "inequalities"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 94.0,
+                "source_ids": [
+                  "5fcbb48036c8079431dd"
+                ],
+                "tier": "T1"
+              }
+            ],
+            "draw_protocol": "gacha-draw-v1.1-three-candidates",
+            "eligible_pool_sha256": "219a1f521ffbe0368fafabffe88b7a290b5c4ec06ea731091cdae585ce7acde3",
+            "pool_size": 1652,
+            "preference_reason": "886 of 1652 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+            "preference_rule_version": "math-topics-keywords-v1",
+            "preferred_pool_sha256": "4f57399e1ba5bc98a014ca83d536c12f891eeceae99d31a12bc1e51524a396c6",
+            "preferred_pool_size": 886,
+            "round": 57,
+            "seed_material": "'c93e7da29af3e1c8'\u000057",
+            "seed_sha256": "1449bedd8fe7a7d82497ce0a1acdc6f33c203984bc1ecb8df9d6dc733d51d304",
+            "selected_id": "37a1b9c8c936bbb897e5",
+            "selected_index": 0,
+            "shortlist_sha256": "eb304c375884292d8d3da9dd2b028c4610b11ecfa4b77c796f2eaee833974988",
+            "snapshot_round": 33
+          },
+          "event_id": "37a1b9c8c936bbb897e5:57:2",
+          "owner": "sprint-prefix",
+          "round": 57
+        }
+      ],
+      "routes": [],
+      "score": 96.0,
+      "source": {
+        "scan_root": "upstream"
+      },
+      "source_ids": [
+        "37a1b9c8c936bbb897e5"
+      ],
+      "status": "open",
+      "tier": "T1",
+      "validation_status": "Partial"
     }
   ],
   "candidates": [
@@ -7284,39 +7606,6 @@
     },
     {
       "base_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-      "id": "37a1b9c8c936bbb897e5",
-      "mainline": "",
-      "name": "OeisA5258.conjecture",
-      "next_action": "Review scout finding and choose a concrete next action",
-      "path": "FormalConjectures/OEIS/5258.lean",
-      "rationale": "",
-      "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-      "score": 96.0,
-      "snapshot_round": 33,
-      "source": {
-        "scan_root": "upstream"
-      },
-      "source_ids": [
-        "37a1b9c8c936bbb897e5"
-      ],
-      "tier": "T1",
-      "topic_preference": {
-        "matches": [
-          {
-            "field": "declaration_header",
-            "term": "≤",
-            "topic": "inequalities"
-          }
-        ],
-        "reason": "inequalities matched declaration_header:≤",
-        "rule_version": "math-topics-keywords-v1",
-        "topics": [
-          "inequalities"
-        ]
-      }
-    },
-    {
-      "base_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
       "id": "3ea12754bf34380569e7",
       "mainline": "",
       "name": "Firoozbakht.firoozbakht_conjecture",
@@ -13432,31 +13721,6 @@
       },
       "source_ids": [
         "65fab364a1f319e73b49"
-      ],
-      "tier": "T1",
-      "topic_preference": {
-        "matches": [],
-        "reason": "No configured preferred-topic keyword matched the source path, name, or statement.",
-        "rule_version": "math-topics-keywords-v1",
-        "topics": []
-      }
-    },
-    {
-      "base_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-      "id": "68cf84526905ad777f93",
-      "mainline": "",
-      "name": "OeisA92243.conjecture1",
-      "next_action": "Review scout finding and choose a concrete next action",
-      "path": "FormalConjectures/OEIS/92243.lean",
-      "rationale": "",
-      "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-      "score": 94.0,
-      "snapshot_round": 33,
-      "source": {
-        "scan_root": "upstream"
-      },
-      "source_ids": [
-        "68cf84526905ad777f93"
       ],
       "tier": "T1",
       "topic_preference": {
@@ -41361,31 +41625,6 @@
     },
     {
       "base_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-      "id": "494e9b866bc6c96a405c",
-      "mainline": "",
-      "name": "OeisA331631.conjecture",
-      "next_action": "Review scout finding and choose a concrete next action",
-      "path": "FormalConjectures/OEIS/331631.lean",
-      "rationale": "",
-      "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-      "score": 80.0,
-      "snapshot_round": 33,
-      "source": {
-        "scan_root": "upstream"
-      },
-      "source_ids": [
-        "494e9b866bc6c96a405c"
-      ],
-      "tier": "T1",
-      "topic_preference": {
-        "matches": [],
-        "reason": "No configured preferred-topic keyword matched the source path, name, or statement.",
-        "rule_version": "math-topics-keywords-v1",
-        "topics": []
-      }
-    },
-    {
-      "base_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
       "id": "528011f9cd858a294471",
       "mainline": "",
       "name": "Erdos87.erdos_87.parts.ii",
@@ -53195,44 +53434,6 @@
         "reason": "No configured preferred-topic keyword matched the source path, name, or statement.",
         "rule_version": "math-topics-keywords-v1",
         "topics": []
-      }
-    },
-    {
-      "base_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-      "id": "9c22c8b182b0ad441f84",
-      "mainline": "",
-      "name": "Erdos670.erdos_670",
-      "next_action": "Review scout finding and choose a concrete next action",
-      "path": "FormalConjectures/ErdosProblems/670.lean",
-      "rationale": "",
-      "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-      "score": 69.0,
-      "snapshot_round": 33,
-      "source": {
-        "scan_root": "upstream"
-      },
-      "source_ids": [
-        "9c22c8b182b0ad441f84"
-      ],
-      "tier": "T2",
-      "topic_preference": {
-        "matches": [
-          {
-            "field": "statement",
-            "term": "≤",
-            "topic": "inequalities"
-          },
-          {
-            "field": "declaration_header",
-            "term": "≤",
-            "topic": "inequalities"
-          }
-        ],
-        "reason": "inequalities matched statement:≤, declaration_header:≤",
-        "rule_version": "math-topics-keywords-v1",
-        "topics": [
-          "inequalities"
-        ]
       }
     },
     {
@@ -66094,6 +66295,328 @@
   ],
   "claimed_queue": [
     {
+      "actual_status": "assigned",
+      "discovered_round": 33,
+      "draw": {
+        "candidate_shortlist_sha256": "47287a314e829101901e248e9c1e4e8e5eb1124d998467f5d7a2abd3febe0e85",
+        "candidates": [
+          {
+            "id": "37a1b9c8c936bbb897e5",
+            "name": "OeisA5258.conjecture",
+            "path": "FormalConjectures/OEIS/5258.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "declaration_header",
+                  "term": "≤",
+                  "topic": "inequalities"
+                }
+              ],
+              "reason": "inequalities matched declaration_header:≤",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "inequalities"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 96.0,
+            "source_ids": [
+              "37a1b9c8c936bbb897e5"
+            ],
+            "tier": "T1"
+          },
+          {
+            "id": "da358a8f2fd8899c2c87",
+            "name": "Erdos1020.erdos_1020",
+            "path": "FormalConjectures/ErdosProblems/1020.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "declaration_header",
+                  "term": "≤",
+                  "topic": "inequalities"
+                }
+              ],
+              "reason": "inequalities matched declaration_header:≤",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "inequalities"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 84.0,
+            "source_ids": [
+              "da358a8f2fd8899c2c87"
+            ],
+            "tier": "T1"
+          },
+          {
+            "id": "5fcbb48036c8079431dd",
+            "name": "HardyLittlewood.second_hardy_littlewood_conjecture",
+            "path": "FormalConjectures/Wikipedia/HardyLittlewood.lean",
+            "preference": {
+              "matches": [
+                {
+                  "field": "declaration_header",
+                  "term": "≤",
+                  "topic": "inequalities"
+                }
+              ],
+              "reason": "inequalities matched declaration_header:≤",
+              "rule_version": "math-topics-keywords-v1",
+              "topics": [
+                "inequalities"
+              ]
+            },
+            "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+            "score": 94.0,
+            "source_ids": [
+              "5fcbb48036c8079431dd"
+            ],
+            "tier": "T1"
+          }
+        ],
+        "draw_protocol": "gacha-draw-v1.1-three-candidates",
+        "eligible_pool_sha256": "219a1f521ffbe0368fafabffe88b7a290b5c4ec06ea731091cdae585ce7acde3",
+        "pool_size": 1652,
+        "preference_reason": "886 of 1652 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+        "preference_rule_version": "math-topics-keywords-v1",
+        "preferred_pool_sha256": "4f57399e1ba5bc98a014ca83d536c12f891eeceae99d31a12bc1e51524a396c6",
+        "preferred_pool_size": 886,
+        "round": 57,
+        "seed_material": "'c93e7da29af3e1c8'\u000057",
+        "seed_sha256": "1449bedd8fe7a7d82497ce0a1acdc6f33c203984bc1ecb8df9d6dc733d51d304",
+        "selected_id": "37a1b9c8c936bbb897e5",
+        "selected_index": 0,
+        "shortlist_sha256": "eb304c375884292d8d3da9dd2b028c4610b11ecfa4b77c796f2eaee833974988",
+        "snapshot_round": 33
+      },
+      "id": "37a1b9c8c936bbb897e5",
+      "mainline": "",
+      "name": "OeisA5258.conjecture",
+      "next_action": "Inspect the selected declaration and record a concrete proof route",
+      "owner": "sprint-prefix",
+      "path": "FormalConjectures/OEIS/5258.lean",
+      "rationale": "Selected by uniform choice from 3 displayed candidates. 886 of 1652 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+      "rounds": [
+        {
+          "action": "Bound to actual owner sprint-prefix",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "event_id": "37a1b9c8c936bbb897e5:57:1",
+          "owner": "sprint-prefix",
+          "round": 57
+        },
+        {
+          "action": "Uniformly drawn and bound from scout snapshot",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "details": {
+            "candidate_shortlist_sha256": "47287a314e829101901e248e9c1e4e8e5eb1124d998467f5d7a2abd3febe0e85",
+            "candidates": [
+              {
+                "id": "37a1b9c8c936bbb897e5",
+                "name": "OeisA5258.conjecture",
+                "path": "FormalConjectures/OEIS/5258.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "declaration_header",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    }
+                  ],
+                  "reason": "inequalities matched declaration_header:≤",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "inequalities"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 96.0,
+                "source_ids": [
+                  "37a1b9c8c936bbb897e5"
+                ],
+                "tier": "T1"
+              },
+              {
+                "id": "da358a8f2fd8899c2c87",
+                "name": "Erdos1020.erdos_1020",
+                "path": "FormalConjectures/ErdosProblems/1020.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "declaration_header",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    }
+                  ],
+                  "reason": "inequalities matched declaration_header:≤",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "inequalities"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 84.0,
+                "source_ids": [
+                  "da358a8f2fd8899c2c87"
+                ],
+                "tier": "T1"
+              },
+              {
+                "id": "5fcbb48036c8079431dd",
+                "name": "HardyLittlewood.second_hardy_littlewood_conjecture",
+                "path": "FormalConjectures/Wikipedia/HardyLittlewood.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "declaration_header",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    }
+                  ],
+                  "reason": "inequalities matched declaration_header:≤",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "inequalities"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 94.0,
+                "source_ids": [
+                  "5fcbb48036c8079431dd"
+                ],
+                "tier": "T1"
+              }
+            ],
+            "draw_protocol": "gacha-draw-v1.1-three-candidates",
+            "eligible_pool_sha256": "219a1f521ffbe0368fafabffe88b7a290b5c4ec06ea731091cdae585ce7acde3",
+            "pool_size": 1652,
+            "preference_reason": "886 of 1652 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+            "preference_rule_version": "math-topics-keywords-v1",
+            "preferred_pool_sha256": "4f57399e1ba5bc98a014ca83d536c12f891eeceae99d31a12bc1e51524a396c6",
+            "preferred_pool_size": 886,
+            "round": 57,
+            "seed_material": "'c93e7da29af3e1c8'\u000057",
+            "seed_sha256": "1449bedd8fe7a7d82497ce0a1acdc6f33c203984bc1ecb8df9d6dc733d51d304",
+            "selected_id": "37a1b9c8c936bbb897e5",
+            "selected_index": 0,
+            "shortlist_sha256": "eb304c375884292d8d3da9dd2b028c4610b11ecfa4b77c796f2eaee833974988",
+            "snapshot_round": 33
+          },
+          "event_id": "37a1b9c8c936bbb897e5:57:2",
+          "owner": "sprint-prefix",
+          "round": 57
+        }
+      ],
+      "routes": [],
+      "score": 96.0,
+      "source": {
+        "scan_root": "upstream"
+      },
+      "source_ids": [
+        "37a1b9c8c936bbb897e5"
+      ],
+      "status": "open",
+      "tier": "T1",
+      "validation_status": "Partial"
+    },
+    {
+      "actual_status": "assigned",
+      "discovered_round": 33,
+      "id": "494e9b866bc6c96a405c",
+      "mainline": "",
+      "name": "OeisA331631.conjecture",
+      "next_action": "核定数字包含、每块最早停止、贪心种子和 FollowsRule 的完整定义，使用固定上游重放置换证书。",
+      "owner": "sprint-powers",
+      "path": "FormalConjectures/OEIS/331631.lean",
+      "rationale": "定向复核固定卡池中的全称问题。公开分块置换构造依赖有限前缀生成及 log₁₀3 的无理性，与 A092243 的数值证书不同。",
+      "rounds": [
+        {
+          "action": "Bound to actual owner sprint-powers",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "event_id": "494e9b866bc6c96a405c:55:1",
+          "owner": "sprint-powers",
+          "round": 55
+        },
+        {
+          "action": "Candidate claimed into portfolio",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "details": {
+            "owner": "sprint-powers",
+            "rationale": "定向复核固定卡池中的全称问题。公开分块置换构造依赖有限前缀生成及 log₁₀3 的无理性，与 A092243 的数值证书不同。",
+            "source": {
+              "scan_root": "upstream"
+            }
+          },
+          "event_id": "494e9b866bc6c96a405c:55:2",
+          "owner": null,
+          "round": 55
+        }
+      ],
+      "routes": [],
+      "score": 80.0,
+      "source": {
+        "scan_root": "upstream"
+      },
+      "source_ids": [
+        "494e9b866bc6c96a405c"
+      ],
+      "status": "open",
+      "tier": "T1",
+      "validation_status": "Partial"
+    },
+    {
+      "actual_status": "assigned",
+      "discovered_round": 33,
+      "id": "9c22c8b182b0ad441f84",
+      "mainline": "",
+      "name": "Erdos670.erdos_670",
+      "next_action": "把证明包中真正依赖的模块在本项目锁定的 Lean 4.33.1、Mathlib 上移植，核查所有局部假设、公理与原题的逐字对应。",
+      "owner": "sprint-envelope",
+      "path": "FormalConjectures/ErdosProblems/670.lean",
+      "rationale": "针对性复核 John Tripodo 的 29 维公开构造。Issue 7913、PR 7919 和 MIT 许可固定证明包提供可核查的否定目标。",
+      "rounds": [
+        {
+          "action": "Bound to actual owner sprint-envelope",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "event_id": "9c22c8b182b0ad441f84:54:1",
+          "owner": "sprint-envelope",
+          "round": 54
+        },
+        {
+          "action": "Candidate claimed into portfolio",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "details": {
+            "owner": "sprint-envelope",
+            "rationale": "针对性复核 John Tripodo 的 29 维公开构造。Issue 7913、PR 7919 和 MIT 许可固定证明包提供可核查的否定目标。",
+            "source": {
+              "scan_root": "upstream"
+            }
+          },
+          "event_id": "9c22c8b182b0ad441f84:54:2",
+          "owner": null,
+          "round": 54
+        }
+      ],
+      "routes": [],
+      "score": 69.0,
+      "source": {
+        "scan_root": "upstream"
+      },
+      "source_ids": [
+        "9c22c8b182b0ad441f84"
+      ],
+      "status": "open",
+      "tier": "T2",
+      "validation_status": "Partial"
+    },
+    {
       "actual_status": "paused",
       "discovered_round": 4,
       "id": "Erdos1056",
@@ -67807,7 +68330,7 @@
   ],
   "parallelism_cap": 6,
   "pending_audit": [],
-  "round": 52,
+  "round": 58,
   "seed": "c93e7da29af3e1c8",
   "upstream_revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
   "version": 1

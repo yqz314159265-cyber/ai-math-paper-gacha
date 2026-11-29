@@ -12,7 +12,8 @@
     "lean_files": [
       "attempts/FibonacciPrimes/Gacha/Reduction.lean",
       "attempts/FibonacciPrimes/Gacha/ActivePrimeIndexEscape.lean",
-      "attempts/FibonacciPrimes/Gacha/FourBoundaryCutoff.lean"
+      "attempts/FibonacciPrimes/Gacha/FourBoundaryCutoff.lean",
+      "attempts/FibonacciPrimes/Gacha/EighthBoundaryPowerTest.lean"
     ]
   },
   "OEIS-A189409": {
@@ -34,7 +35,8 @@
     "conclusion": "复核公开的 104040 反例，并从平方差恒等式构造出显式无穷反例族。最大公因数给出每个正参数、每个重复次数的真因子。",
     "lean_files": [
       "attempts/OeisA86766_conjecture2/OEISA086766Counterexample.lean",
-      "attempts/OeisA86766_conjecture2/OEISA086766Family.lean"
+      "attempts/OeisA86766_conjecture2/OEISA086766Family.lean",
+      "attempts/OeisA86766_conjecture2/OEISA086766RepeatClosure.lean"
     ]
   },
   "WOWII-133": {
@@ -79,12 +81,40 @@
     "direction": "Green 68 · 射影平面阻塞集",
     "conclusion": "素数 p<1000 时整平面满足交数条件，因此原猜想的任何阈值均大于 997。",
     "lean_files": [
-      "attempts/8398d9403180c804510f/ProjectiveBlocking.lean"
+      "attempts/8398d9403180c804510f/ProjectiveBlocking.lean",
+      "attempts/8398d9403180c804510f/LineCount.lean",
+      "attempts/8398d9403180c804510f/FiniteColoring.lean"
     ]
   },
   "b68352c946b997a1ffa3": {
-    "direction": "Pierpont 素数 · 指数对筛选",
-    "conclusion": "已锁定原题，正在检验共同奇指数因子产生的合数；无穷性开放。",
+    "direction": "Pierpont 素数 · 指数约化及有限分类",
+    "conclusion": "除素数 2，指数的最大公因数必为 2 的幂；在 0≤a,b≤20 的 441 对中，Lucas 证书和真因子给出 77 个素数、364 个合数。无穷性开放。",
+    "lean_files": [
+      "attempts/b68352c946b997a1ffa3/PierpontExponentObstruction.lean",
+      "attempts/b68352c946b997a1ffa3/PierpontLucasCertificate.lean"
+    ]
+  },
+  "68cf84526905ad777f93": {
+    "direction": "OEIS A092243 · 相邻素数间隙的累计得分",
+    "conclusion": "已为固定原题给出第 261150 步的正分见证，来源为 Prime Puzzle 271 与 wiseguy325 的公开证明。",
+    "lean_files": [
+      "attempts/68cf84526905ad777f93/PrimeGapTug.lean",
+      "attempts/68cf84526905ad777f93/PrimeGapBitmask.lean"
+    ]
+  },
+  "494e9b866bc6c96a405c": {
+    "direction": "OEIS A331631 · 贪心三倍数列",
+    "conclusion": "复算前八个分段，检查最小停止指数和分段互不相交。公开全序列证明正在移植。",
+    "lean_files": []
+  },
+  "9c22c8b182b0ad441f84": {
+    "direction": "Erdős 670 · 欧氏空间中的分离距离",
+    "conclusion": "正在固定版本上复核 John Tripodo 的 29 维反例，已重建距离谓词依赖。",
+    "lean_files": []
+  },
+  "37a1b9c8c936bbb897e5": {
+    "direction": "OEIS A005258 · Apéry 多项式不可约性",
+    "conclusion": "第 57 轮抽中，正在对 2 的幂指标研究艾森斯坦判别。",
     "lean_files": []
   }
 }

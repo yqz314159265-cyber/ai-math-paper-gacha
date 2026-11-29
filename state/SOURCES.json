@@ -1,5 +1,32 @@
 {
   "attempts": {
+    "37a1b9c8c936bbb897e5": {
+      "answer_placeholder": false,
+      "declaration_header": "theorem conjecture (n : ℕ) (hn : 1 ≤ n) : Irreducible (aperyPoly n)",
+      "git_blob": "ccec0c1832b533a47f0d0262014f105abc9706d0",
+      "line": 67,
+      "path": "FormalConjectures/OEIS/5258.lean",
+      "question_value": false,
+      "source_name": "OeisA5258.conjecture"
+    },
+    "494e9b866bc6c96a405c": {
+      "answer_placeholder": false,
+      "declaration_header": "theorem conjecture :\n    ∃ a : ℕ → ℕ, FollowsRule a ∧ Function.Injective a ∧\n      ∀ k > 0, ∃ n, a n = k",
+      "git_blob": "a9dff0cd55769b85d519c4ce4e86542bfe092274",
+      "line": 255,
+      "path": "FormalConjectures/OEIS/331631.lean",
+      "question_value": false,
+      "source_name": "OeisA331631.conjecture"
+    },
+    "68cf84526905ad777f93": {
+      "answer_placeholder": false,
+      "declaration_header": "theorem conjecture1 : ∃ n > 250000, a n > 0",
+      "git_blob": "56704bff950d6662c2ecb49281e753b2cc4b82a7",
+      "line": 88,
+      "path": "FormalConjectures/OEIS/92243.lean",
+      "question_value": false,
+      "source_name": "OeisA92243.conjecture1"
+    },
     "8398d9403180c804510f": {
       "answer_placeholder": false,
       "declaration_header": "theorem green_68.variants.blocking_set :\n    ∃ p₀ : ℕ, ∀ (p : ℕ) [Fact p.Prime], p₀ ≤ p →\n      ¬ ∃ B : Set (Projectivization (ZMod p) (Fin 3 → ZMod p)),\n        ∀ W : Submodule (ZMod p) (Fin 3 → ZMod p), Module.finrank (ZMod p) W = 2 →\n          1 ≤ Set.ncard {x ∈ B | x.submodule ≤ W} ∧ Set.ncard {x ∈ B | x.submodule ≤ W} ≤ 1000",
@@ -17,6 +44,15 @@
       "path": "FormalConjectures/ErdosProblems/951.lean",
       "question_value": false,
       "source_name": "Erdos951.erdos_951.variants.beurling"
+    },
+    "9c22c8b182b0ad441f84": {
+      "answer_placeholder": false,
+      "declaration_header": "theorem erdos_670 :\n    ∀ d : ℕ, 1 ≤ d → ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,\n      ∀ A : Finset (EuclideanSpace ℝ (Fin d)), A.card = n → HasSeparatedDistances A →\n        (1 - ε) * (n : ℝ) ^ 2 ≤ Metric.diam (A : Set (EuclideanSpace ℝ (Fin d)))",
+      "git_blob": "e6b4e56bf69a2cb0be59af18afbc363df816d491",
+      "line": 54,
+      "path": "FormalConjectures/ErdosProblems/670.lean",
+      "question_value": false,
+      "source_name": "Erdos670.erdos_670"
     },
     "Erdos1056": {
       "answer_placeholder": false,

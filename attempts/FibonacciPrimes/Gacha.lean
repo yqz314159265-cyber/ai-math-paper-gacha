@@ -79,3 +79,4 @@ import Gacha.ActivePrimeIndexEscape
 import Gacha.DynamicActiveCutoff
 import Gacha.FourBoundaryCutoff
 import Gacha.PrimeIndexResidueWeight
+import Gacha.EighthBoundaryPowerTest

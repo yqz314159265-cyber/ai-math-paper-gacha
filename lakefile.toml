@@ -1,5 +1,5 @@
 name = "math_gacha"
-defaultTargets = ["Gacha", "CarmichaelSprint", "Erdos1056Sprint", "PrimorialSprint", "WOW133Sprint", "VCDimConvexR3", "N12Check", "OEISA086766Counterexample", "WOW133Paths", "OEISA086766Family", "BeurlingCollision", "LehmerEquivalence", "ProjectiveBlocking"]
+defaultTargets = ["Gacha", "CarmichaelSprint", "Erdos1056Sprint", "PrimorialSprint", "WOW133Sprint", "VCDimConvexR3", "N12Check", "OEISA086766Counterexample", "WOW133Paths", "OEISA086766Family", "BeurlingCollision", "LehmerEquivalence", "ProjectiveBlocking", "OEISA086766RepeatClosure", "LineCount", "FiniteColoring", "PierpontExponentObstruction", "PierpontLucasCertificate", "PrimeGapTug"]
 
 [leanOptions]
 autoImplicit = false
@@ -69,3 +69,31 @@ srcDir = "attempts/dafc703f727a0e3db5de"
 [[lean_lib]]
 name = "ProjectiveBlocking"
 srcDir = "attempts/8398d9403180c804510f"
+
+[[lean_lib]]
+name = "OEISA086766RepeatClosure"
+srcDir = "attempts/OeisA86766_conjecture2"
+
+[[lean_lib]]
+name = "LineCount"
+srcDir = "attempts/8398d9403180c804510f"
+
+[[lean_lib]]
+name = "FiniteColoring"
+srcDir = "attempts/8398d9403180c804510f"
+
+[[lean_lib]]
+name = "PierpontExponentObstruction"
+srcDir = "attempts/b68352c946b997a1ffa3"
+
+[[lean_lib]]
+name = "PrimeGapBitmask"
+srcDir = "attempts/68cf84526905ad777f93"
+
+[[lean_lib]]
+name = "PrimeGapTug"
+srcDir = "attempts/68cf84526905ad777f93"
+
+[[lean_lib]]
+name = "PierpontLucasCertificate"
+srcDir = "attempts/b68352c946b997a1ffa3"

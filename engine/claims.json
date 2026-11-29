@@ -226,6 +226,62 @@
         "relation": "lock",
         "classification": "pending"
       }
+    },
+    {
+      "id": "PierpontPrime.infinitely_many_pierpont_primes",
+      "classification": "pending",
+      "source": {
+        "name": "PierpontPrime.infinitely_many_pierpont_primes",
+        "path": "FormalConjectures/Wikipedia/PierpontPrime.lean",
+        "begin": "theorem infinitely_many_pierpont_primes :\n    ",
+        "statement": "Set.Infinite {p : ℕ | IsPierpontPrime p}",
+        "dependencies": [
+          {
+            "name": "PierpontPrime.IsPierpontPrime",
+            "path": "FormalConjectures/Wikipedia/PierpontPrime.lean",
+            "text": "def IsPierpontPrime (p : ℕ) : Prop :=\n  p.Prime ∧ ∃ a b : ℕ, p = 2 ^ a * 3 ^ b + 1",
+            "target_file": "attempts/b68352c946b997a1ffa3/PierpontExponentObstruction.lean"
+          }
+        ]
+      },
+      "target": {
+        "file": "attempts/b68352c946b997a1ffa3/PierpontExponentObstruction.lean",
+        "module": "PierpontExponentObstruction",
+        "name": "PierpontPrime.Original",
+        "relation": "lock",
+        "classification": "pending"
+      }
+    },
+    {
+      "id": "OeisA92243.conjecture1",
+      "classification": "solved",
+      "source": {
+        "name": "OeisA92243.conjecture1",
+        "path": "FormalConjectures/OEIS/92243.lean",
+        "begin": "theorem conjecture1 : ",
+        "statement": "∃ n > 250000, a n > 0",
+        "dependencies": [
+          {
+            "name": "OeisA92243.primeGap",
+            "path": "FormalConjectures/OEIS/92243.lean",
+            "text": "noncomputable def primeGap (n : ℕ) : ℕ :=\n  Nat.nth Nat.Prime n - Nat.nth Nat.Prime (n - 1)",
+            "target_file": "attempts/68cf84526905ad777f93/PrimeGapTug.lean"
+          },
+          {
+            "name": "OeisA92243.a",
+            "path": "FormalConjectures/OEIS/92243.lean",
+            "text": "noncomputable def a (n : ℕ) : ℤ :=\n  if n ≤ 1 then 0\n  else\n    ∑ k ∈ Finset.Icc 2 n,\n      ((primeGap k : ℤ) - (primeGap (k - 1) : ℤ)).sign",
+            "target_file": "attempts/68cf84526905ad777f93/PrimeGapTug.lean"
+          }
+        ]
+      },
+      "target": {
+        "file": "attempts/68cf84526905ad777f93/PrimeGapTug.lean",
+        "module": "PrimeGapTug",
+        "name": "OeisA92243.conjecture1",
+        "relation": "same",
+        "classification": "solved"
+      }
     }
   ],
   "audit_files": []
