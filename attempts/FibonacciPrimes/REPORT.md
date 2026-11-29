@@ -446,6 +446,26 @@ $$F_p\text{ 为素数}\quad\Longleftrightarrow\quad 3\Lambda(F_p)>\log F_p.$$
 
 Python 枚举素数 $7\le p\le100000$、偶数 $2\le k\le256$ 和两种符号，保留符号与模 5 条件相符、模 4 余 1 的素数 $q$。共有 80,457 个候选对，涉及 9,589 个不同的 $p$。取 $S=\{3,5,7,11,13\}$，有 58,377 对至少接受一次检验，其中 10,111 对通过所有适用检验；另有 22,080 对没有适用检验。因此共有 32,191 对保留。直接计算 $F_p\bmod q$ 找到 3,715 对真因子，分布在 3,366 个不同素数指标上，全部通过筛选。每个真因子均以独立的矩阵快速幂复核，结果文件在两个目录重放所得的 SHA-256 相同，为 `6c48359079a1d23723ea804c09dce5b3631847011e3819420e578c494cbf4e43`。[实验程序](kummer_pair_experiment.py) · [分项计数](kummer_pair_results.json)
 
+## 合数下标的整项为什么有两个不同的素因子？
+
+对每个合数 $n>6$，$F_n$ 都不是素数幂。因此它至少有两个不同的素因子。下标 4 和 6 是必须保留的例外，$F_4=3$，$F_6=8=2^3$。证明只用斐波那契整除恒等式，未调用完全幂分类定理。
+
+核心是倍数指标公式。若 $k\ge2$、$m\ge3$ 且 $F_{km}=q^e$，其中 $q$ 为素数，则 $q\mid k$。因为 $1<F_m<F_{km}$，$q$ 已经整除 $F_m$。如果 $q\nmid k$，倍增时 $q$ 的整除次数保持不变，就会得到 $F_{km}\mid F_m$。[倍数公式及其证明](Gacha/FactorLift.lean) · [素数幂的乘数限制](Gacha/PrimePowerMultiplier.lean)
+
+若 $n$ 为奇合数，写成 $n=pm$，其中 $p$ 为素数且 $m\ge3$。假设 $F_n=q^e$，则 $q\mid p$，故 $q=p$，并且 $p\mid F_p$。当 $p>5$ 时，素因子下界给出 $2p\le p+1$，矛盾。$p=3$ 时 $F_3=2$。剩下 $p=5$ 时，$5\mid F_m$ 强制 $5\mid m$，于是 $F_{25}=25\cdot3001$ 整除 $F_n$，与整项为 5 的幂矛盾。若 $n$ 为偶数，乘数 2 强制幂的底为 2，再由 $F_3=2$ 得到 $n=6t$。从 $t>1$ 取一个素因子 $s$。$s=2$ 时 $F_4=3$ 整除整项，$s=3$ 时 $F_9=34$ 整除整项，而 $s\ge5$ 时整项有一个大于 1 的奇因子 $F_s$。[奇合数下标](Gacha/CompositePowerOdd.lean) · [偶数下标](Gacha/CompositePowerEven.lean)
+
+这给出了全下标求和的精确支撑。对任何 $X$，$\sum_{6<n<X}\Lambda(F_n)=\sum_{6<p<X,\ p\text{ 素}}\Lambda(F_p)$。进一步令 $E_n=\max(3\Lambda(F_n)-\log F_n,0)$，其中 $n>6$。原题等价于 $\sum_{6<n<X}E_n$ 随 $X$ 无界。素数项贡献 $2\log F_n$，其他项贡献零。一个使这些部分和无界的下界仍然缺失。[Lean 中的恒等式与无界性等价](Gacha/AllIndexMangoldt.lean)
+
+对素数下标，模 7 的斐波那契数列每 16 步回到同一对初值。$p\bmod8\in\{3,5\}$ 时，$F_p$ 模 7 余 2 或 5，而整数立方模 7 只余 0、1、6。结合此前的非平方定理，在这两类下标上可以把素性判据放宽到 $5\Lambda(F_p)>\log F_p$。在其余素数下标上使用系数 3，两者合起来仍与完整原题等价。[同余和分段判据](Gacha/ModularCubes.lean)
+
+还有一个可以有限计数的障碍。若素数 $p>5$ 的 $F_p$ 是合数且等于素数幂 $q^e$，则 $e\ge3$，且 $q^3\mid F_{q-(5/q)}$，其中 $(5/q)$ 为勒让德符号。不同的 $p$ 对应不同的 $q$，因为不同素数下标的斐波那契数互素。因此下标不超过 $X$ 的这类例外数，至多为同时满足 $q^3\le F_X$ 和该整除条件的素数 $q\ge7$ 的个数。这里的立方整除比通常的 Fibonacci–Wieferich 平方整除条件更强。文献中的完全幂分类已经排除了这样的 $F_p$；本节的 Lean 计数界独立于那项分类。[有限单射及计数界](Gacha/PrimePowerNeighborCount.lean) · [Elsenhans 与 Jahnel](https://arxiv.org/abs/1006.0824) · [完全幂分类](https://annals.math.princeton.edu/2006/163-3/p05)
+
+## 每个大区间中的筛后素数下标
+
+对每个充分大的自然数 $N$，区间 $(N,128N]$ 中满足 $P^-(F_p)>2^{-30}p\log p$ 的素数 $p$ 个数大于 $\tfrac25\pi(128N)$。分母计入了从 2 到 $128N$ 的全部素数。证明将超过 90% 的前缀计数与 $2\pi(N)\le\pi(128N)$ 结合，后者已对所有 $N\ge128$ 用 Chebyshev 界验证。[区间中的个数与存在性](Gacha/RoughWindows.lean) · [两个端点的素数计数比较](Gacha/ChebyshevWindow.lean)
+
+在斜率筛里还可以精确计算一个平均值。对有限素数集 $S$ 令 $P=\prod_{\ell\in S}\ell$。在模 $P$ 的全部剩余类上，权重 $\prod_{\ell\in S,\ \ell\mid k}1/\ell$ 的平均值恰为 $\prod_{\ell\in S}(1-1/\ell+1/\ell^2)$。中国剩余定理把这个有限和拆成各素数的局部和。把此节省量用于真实素数对，仍需前一节所述的分布估计。[完整周期的平均值](Gacha/ActivePrimeWeight.lean)
+
 ## Lean 验证
 
 Lean 为 `v4.33.1`，Mathlib 提交为 `0df444a360eaa60ab8c11dca51a86af692955474`，与猜想池锁文件一致。全量 `lake exe cache get` 首次遇到 5 个传输失败，重试后 8,690 个缓存文件全部解压。对较大素数直接试除消耗过多内存，最终构建使用上述短证书。[依赖锁文件](../../lake-manifest.json) · [复现命令](../../README.md#复现本轮)
@@ -453,7 +473,7 @@ Lean 为 `v4.33.1`，Mathlib 提交为 `0df444a360eaa60ab8c11dca51a86af692955474
 下列输出来自根目录的 `python scripts/audit.py`，包含 `lake build` 和逐个 `#print axioms`。原题作为命题定义保存。审计对象为本轮证明的定理和引理。
 
 ```text
-lake build final line: Build completed successfully (8836 jobs).
+lake build final line: Build completed successfully (4003 jobs).
 Raw #print axioms output:
 'MathGacha.tendsto_scaled_finiteAbelSum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.badFibIndex_progression_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -512,6 +532,16 @@ Raw #print axioms output:
  Quot.sound]
 'MathGacha.tendsto_plusPair_abel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.tendsto_minusPair_abel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.activePrimeWeight_crt_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.vonMangoldt_fib_eq_zero_of_composite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.allIndexMangoldtPrefix_eq_primeIndexMangoldtPrefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MathGacha.fibTripleExcess_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fibTripleExcess_eq_zero_of_composite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fibTripleExcess_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fibTripleExcess_eq_two_log_of_primeValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.originalIffFibTripleExcessUnbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.averagePairBoundFromDen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fib_prime_indices_through_30' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fib_four_is_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -616,6 +646,9 @@ Raw #print axioms output:
 'MathGacha.fibValue571' does not depend on any axioms
 'MathGacha.fibValue571_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fib_prime_indices_through_1000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.primeCounting_window_128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.evenCompositeFibNotPrimePow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.oddCompositeFibNotPrimePow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.pairRootCount_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.actualPairSieveNu_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.reflectedPairDenominator_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -876,6 +909,16 @@ Raw #print axioms output:
 'MathGacha.minusPairDvdIffPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.minusPairCoprimeIffPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.reflectedPrimePairSurvives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib_mod_seven_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib_mod_seven_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib_mod_seven_of_mod_eight_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib_mod_seven_of_mod_eight_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.not_cube_of_mod_seven_two_or_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.fib_not_cube_of_mod_eight_three_or_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.nonsquare_noncube_primeIffFiveMangoldt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.primeIndexFiveMangoldt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.primeIndexResidueMangoldt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.originalIffResidueMangoldt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.existsGrowingCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.existsGrowingFullWeightFibSieve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.leastFactorCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1284,6 +1327,10 @@ Raw #print axioms output:
 'MathGacha.pairSelbergEven_sifted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.pairSelbergEven_errSum_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.pairSelbergEven_sifted_bound_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.primeBaseDvdDivisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.primePowFibMultiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.primePowerFibCubeNeighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.primePowerFibExceptionalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.dvdIffDeletePrimeComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.fibDivisorIffPrimePowerTests' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.originalIffPrimePowerObstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1335,6 +1382,9 @@ Raw #print axioms output:
 'MathGacha.residuePower_sound' depends on axioms: [propext, Quot.sound]
 'MathGacha.residueUnitTest_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.largeOrderOfResidueTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.roughWindowAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.eventually_rough_window_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathGacha.eventually_exists_rough_window' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.runningMax_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.le_runningMax' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.runningMax_div_log_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1434,5 +1484,5 @@ Raw #print axioms output:
 'MathGacha.originalIffUnboundedMangoldtThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.primeMass_eq_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathGacha.originalIffNotSummableFibPrimeMass' depends on axioms: [propext, Classical.choice, Quot.sound]
-Audit passed: lake build; 975 theorem/lemma axiom reports; 130 Lean files scanned.
+Audit passed: lake build; 1003 theorem/lemma axiom reports; 139 Lean files scanned.
 ```

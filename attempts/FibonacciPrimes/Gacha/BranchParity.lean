@@ -170,7 +170,7 @@ theorem semiprimeFibFactorBranchPairing {p q r : ℕ} [Fact p.Prime]
       rcases fib_prime_index_eq_one_or_neg_one hp (by omega) (by omega) with hone | hneg
       · exact hone
       · have hnegClass := hnegative.mp hneg
-        rcases hresidues with h1 | h2 | h3 | h4 <;> simp_all
+        exact False.elim ((hclasses.mp hclass) hnegClass)
   have hsameIffPositive :
       ((p ∣ q + 1) ↔ (p ∣ r + 1)) ↔ (Nat.fib p : ZMod p) = 1 := by
     constructor
@@ -208,10 +208,10 @@ theorem semiprimeFibFactorBranchPairing {p q r : ℕ} [Fact p.Prime]
       · by_cases hrneg : p ∣ r + 1
         · exact False.elim (hopposite (propext (by simp [hqneg, hrneg])))
         · rw [hprod, hqsign, hrsign, if_pos hqneg, if_neg hrneg]
-          simp
+          ring
       · by_cases hrneg : p ∣ r + 1
         · rw [hprod, hqsign, hrsign, if_neg hqneg, if_pos hrneg]
-          simp
+          ring
         · exact False.elim (hopposite (propext (by simp [hqneg, hrneg])))
     · intro hneg
       by_cases hqneg : p ∣ q + 1

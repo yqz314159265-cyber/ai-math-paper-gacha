@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Data.Int.Fib.Basic
+import Mathlib.Tactic
 
 namespace MathGacha
 

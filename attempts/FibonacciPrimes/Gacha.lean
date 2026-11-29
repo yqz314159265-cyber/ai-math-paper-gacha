@@ -58,3 +58,8 @@ import Gacha.OddFibSquares
 import Gacha.OddFibCubes
 import Gacha.BranchParity
 import Gacha.WeightedKummerCount
+import Gacha.ModularCubes
+import Gacha.PrimePowerNeighborCount
+import Gacha.AllIndexMangoldt
+import Gacha.RoughWindows
+import Gacha.ActivePrimeWeight
