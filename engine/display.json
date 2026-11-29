@@ -123,8 +123,9 @@
   },
   "37a1b9c8c936bbb897e5": {
     "direction": "OEIS A005258 · Apéry 多项式不可约性",
-    "conclusion": "任意素数 p 与 r≥0，指标 n=(p−1)pʳ 时原有理多项式不可约。n=20、54、110 等超出原先两类。一般指标仍待证。",
+    "conclusion": "任意素数 p 与 r≥0，指标 (p−1)pʳ 的多项式不可约。其中 2·3^(4t+3) 给出无穷多个超出 2 的幂和素数减一两类的指标。一般指标仍待证。",
     "lean_files": [
+      "attempts/37a1b9c8c936bbb897e5/AperyStrictExtension.lean",
       "attempts/37a1b9c8c936bbb897e5/AperyScaledFamily.lean",
       "attempts/37a1b9c8c936bbb897e5/AperyFamilies.lean",
       "attempts/37a1b9c8c936bbb897e5/AperyUnbounded.lean",
@@ -148,8 +149,10 @@
   },
   "c8e810438bfaa593c8a1": {
     "direction": "OEIS A242174 · Franel 数的新素因子",
-    "conclusion": "Lean 核准 3≤r≤5、1≤n≤15 的完整分类，只有 (5,4) 没有新素因子。更大范围的 7,000 对为 Python 精确枚举；最终存在性待证。",
+    "conclusion": "在原题范围内核准 45 对参数，唯一例外为 (5,4)。二阶边界在 n≥2 有新素因子恰当且仅当 2n−1 为素数，失败指标无界。原题要求 r>2。",
     "lean_files": [
+      "attempts/c8e810438bfaa593c8a1/FranelOrderTwo.lean",
+      "attempts/c8e810438bfaa593c8a1/FranelSmallOrders.lean",
       "attempts/c8e810438bfaa593c8a1/FranelSource.lean",
       "attempts/c8e810438bfaa593c8a1/FranelBoundary.lean",
       "attempts/c8e810438bfaa593c8a1/FranelFiniteClassification.lean"
@@ -157,7 +160,16 @@
   },
   "35cc391c4f5efc2b5ade": {
     "direction": "Erdős 1174(i) · 可数边着色与单色三角形",
-    "conclusion": "首个不同位着色通过 388,620 个有限三角形的枚举。正在形式化二进制序列空间给出的基数障碍。",
-    "lean_files": []
+    "conclusion": "Lean 证明任何见证图的顶点数都严格大于连续统。首个不同位着色排除了所有较小图；仍缺无四阶团的正面构造。",
+    "lean_files": [
+      "attempts/35cc391c4f5efc2b5ade/Erdos1174CardinalObstruction.lean"
+    ]
+  },
+  "97f243d22d72e5cc086e": {
+    "direction": "A002326 · 模素数幂的乘法阶",
+    "conclusion": "100 万以内核查 78,497 个奇素数，未见三阶同余例外。已知普通例外 1093、3511 在模 p³ 时均按题意升阶，普遍结论待证。",
+    "lean_files": [
+      "attempts/97f243d22d72e5cc086e/A002326Source.lean"
+    ]
   }
 }

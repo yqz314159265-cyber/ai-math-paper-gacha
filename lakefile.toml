@@ -1,5 +1,5 @@
 name = "math_gacha"
-defaultTargets = ["Gacha", "CarmichaelSprint", "Erdos1056Sprint", "PrimorialSprint", "WOW133Sprint", "VCDimConvexR3", "N12Check", "OEISA086766Counterexample", "WOW133Paths", "OEISA086766Family", "BeurlingCollision", "LehmerEquivalence", "ProjectiveBlocking", "OEISA086766RepeatClosure", "LineCount", "FiniteColoring", "PierpontExponentObstruction", "PierpontLucasCertificate", "PrimeGapTug", "A331631Permutation", "PierpontFiniteClassification", "PrimeGapExact", "AperyCoeff", "PrimePowerCentralBinom", "PrimeGapFirstScore", "PrimeGapSecondScore", "BadLineCount", "RudinLiteralRefutation", "PrimeSquareExponentPeriod", "AperyUnbounded", "RudinSevenPointwise", "RabinSufficiency", "FranelBoundary", "FranelFiniteClassification", "AperyScaledFamily", "FranelFirstOccurrence", "FranelFermat"]
+defaultTargets = ["Gacha", "CarmichaelSprint", "Erdos1056Sprint", "PrimorialSprint", "WOW133Sprint", "VCDimConvexR3", "N12Check", "OEISA086766Counterexample", "WOW133Paths", "OEISA086766Family", "BeurlingCollision", "LehmerEquivalence", "ProjectiveBlocking", "OEISA086766RepeatClosure", "LineCount", "FiniteColoring", "PierpontExponentObstruction", "PierpontLucasCertificate", "PrimeGapTug", "A331631Permutation", "PierpontFiniteClassification", "PrimeGapExact", "AperyCoeff", "PrimePowerCentralBinom", "PrimeGapFirstScore", "PrimeGapSecondScore", "BadLineCount", "RudinLiteralRefutation", "PrimeSquareExponentPeriod", "AperyUnbounded", "RudinSevenPointwise", "RabinSufficiency", "FranelBoundary", "FranelFiniteClassification", "AperyScaledFamily", "FranelFirstOccurrence", "FranelFermat", "Erdos1174CardinalObstruction", "FranelOrderTwo", "FranelSmallOrders", "AperyStrictExtension", "A002326Source"]
 
 [leanOptions]
 autoImplicit = false
@@ -229,3 +229,23 @@ srcDir = "attempts/c8e810438bfaa593c8a1"
 [[lean_lib]]
 name = "FranelFermat"
 srcDir = "attempts/c8e810438bfaa593c8a1"
+
+[[lean_lib]]
+name = "Erdos1174CardinalObstruction"
+srcDir = "attempts/35cc391c4f5efc2b5ade"
+
+[[lean_lib]]
+name = "FranelOrderTwo"
+srcDir = "attempts/c8e810438bfaa593c8a1"
+
+[[lean_lib]]
+name = "FranelSmallOrders"
+srcDir = "attempts/c8e810438bfaa593c8a1"
+
+[[lean_lib]]
+name = "AperyStrictExtension"
+srcDir = "attempts/37a1b9c8c936bbb897e5"
+
+[[lean_lib]]
+name = "A002326Source"
+srcDir = "attempts/97f243d22d72e5cc086e"

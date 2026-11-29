@@ -1,0 +1,224 @@
+{
+  "bound": 1000000,
+  "odd_prime_count": 78497,
+  "base2_wieferich_p2_primes": [
+    1093,
+    3511
+  ],
+  "base2_order3_wieferich_p3_primes": [],
+  "special_quotients": [
+    {
+      "p": 3,
+      "pow_mod_p2": 4,
+      "pow_mod_p3": 4,
+      "fermat_quotient_mod_p": 1,
+      "second_quotient_mod_p2": 1,
+      "third_quotient_mod_p_if_wieferich": null,
+      "wieferich_p2": false,
+      "order3_wieferich_p3": false
+    },
+    {
+      "p": 5,
+      "pow_mod_p2": 16,
+      "pow_mod_p3": 16,
+      "fermat_quotient_mod_p": 3,
+      "second_quotient_mod_p2": 3,
+      "third_quotient_mod_p_if_wieferich": null,
+      "wieferich_p2": false,
+      "order3_wieferich_p3": false
+    },
+    {
+      "p": 1093,
+      "pow_mod_p2": 1,
+      "pow_mod_p3": 581794064,
+      "fermat_quotient_mod_p": 0,
+      "second_quotient_mod_p2": 532291,
+      "third_quotient_mod_p_if_wieferich": 487,
+      "wieferich_p2": true,
+      "order3_wieferich_p3": false
+    },
+    {
+      "p": 3511,
+      "pow_mod_p2": 1,
+      "pow_mod_p3": 628683172,
+      "fermat_quotient_mod_p": 0,
+      "second_quotient_mod_p2": 179061,
+      "third_quotient_mod_p_if_wieferich": 51,
+      "wieferich_p2": true,
+      "order3_wieferich_p3": false
+    }
+  ],
+  "order_comparison": [
+    {
+      "p": 3,
+      "ord_p": 2,
+      "ord_p2": 6,
+      "ord_p3": 18,
+      "direct_orders": [
+        2,
+        6,
+        18
+      ],
+      "verified_lifts": [
+        3,
+        3
+      ]
+    },
+    {
+      "p": 5,
+      "ord_p": 4,
+      "ord_p2": 20,
+      "ord_p3": 100,
+      "direct_orders": [
+        4,
+        20,
+        100
+      ],
+      "verified_lifts": [
+        5,
+        5
+      ]
+    },
+    {
+      "p": 7,
+      "ord_p": 3,
+      "ord_p2": 21,
+      "ord_p3": 147,
+      "direct_orders": [
+        3,
+        21,
+        147
+      ],
+      "verified_lifts": [
+        7,
+        7
+      ]
+    },
+    {
+      "p": 11,
+      "ord_p": 10,
+      "ord_p2": 110,
+      "ord_p3": 1210,
+      "direct_orders": [
+        10,
+        110,
+        1210
+      ],
+      "verified_lifts": [
+        11,
+        11
+      ]
+    },
+    {
+      "p": 13,
+      "ord_p": 12,
+      "ord_p2": 156,
+      "ord_p3": 2028,
+      "direct_orders": [
+        12,
+        156,
+        2028
+      ],
+      "verified_lifts": [
+        13,
+        13
+      ]
+    },
+    {
+      "p": 17,
+      "ord_p": 8,
+      "ord_p2": 136,
+      "ord_p3": 2312,
+      "direct_orders": [
+        8,
+        136,
+        2312
+      ],
+      "verified_lifts": [
+        17,
+        17
+      ]
+    },
+    {
+      "p": 19,
+      "ord_p": 18,
+      "ord_p2": 342,
+      "ord_p3": 6498,
+      "direct_orders": [
+        18,
+        342,
+        6498
+      ],
+      "verified_lifts": [
+        19,
+        19
+      ]
+    },
+    {
+      "p": 23,
+      "ord_p": 11,
+      "ord_p2": 253,
+      "ord_p3": 5819,
+      "direct_orders": [
+        11,
+        253,
+        5819
+      ],
+      "verified_lifts": [
+        23,
+        23
+      ]
+    },
+    {
+      "p": 29,
+      "ord_p": 28,
+      "ord_p2": 812,
+      "ord_p3": 23548,
+      "direct_orders": [
+        28,
+        812,
+        23548
+      ],
+      "verified_lifts": [
+        29,
+        29
+      ]
+    },
+    {
+      "p": 31,
+      "ord_p": 5,
+      "ord_p2": 155,
+      "ord_p3": 4805,
+      "direct_orders": [
+        5,
+        155,
+        4805
+      ],
+      "verified_lifts": [
+        31,
+        31
+      ]
+    },
+    {
+      "p": 1093,
+      "ord_p": 364,
+      "ord_p2": 364,
+      "ord_p3": 397852,
+      "verified_lifts": [
+        1,
+        1093
+      ]
+    },
+    {
+      "p": 3511,
+      "ord_p": 1755,
+      "ord_p2": 1755,
+      "ord_p3": 6161805,
+      "verified_lifts": [
+        1,
+        3511
+      ]
+    }
+  ],
+  "elapsed_seconds": 0.186812
+}

@@ -2,12 +2,12 @@
   "_state_shards": {
     "format": "portfolio-state-shards-v1",
     "ref": {
-      "sha256": "5fd28ba7adae33afbf33d861227a8d4bf70542b35959b04fbc5d506ce693c1c8"
+      "sha256": "a7dcb0adaed04539630b362380515d3d58ac107aff63366da1406ac094623f15"
     }
   },
   "attempts": {
     "35cc391c4f5efc2b5ade": {
-      "actual_status": "assigned",
+      "actual_status": "paused",
       "discovered_round": 33,
       "draw": {
         "__portfolio_shard__": "draw-v1",
@@ -32,153 +32,26 @@
       "id": "35cc391c4f5efc2b5ade",
       "mainline": "",
       "name": "Erdos1174.erdos_1174.parts.i",
-      "next_action": "锁定该声明，核对适用范围，做第一轮精确计算并检查可形式化的边界。",
-      "owner": "sprint-next",
+      "next_action": "检验最小可能基数上的构造，在已知相对一致性边界内寻找可由原公理证明的中间命题。",
+      "owner": null,
       "path": "FormalConjectures/ErdosProblems/1174.lean",
       "rationale": "Selected by uniform choice from 3 displayed candidates. 882 of 1648 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
       "rounds": [
         {
-          "action": "Bound to actual owner sprint-next",
-          "actual_status": "assigned",
-          "decision_status": "open",
-          "event_id": "35cc391c4f5efc2b5ade:73:1",
-          "owner": "sprint-next",
-          "round": 73
-        },
-        {
-          "action": "Uniformly drawn and bound from scout snapshot",
-          "actual_status": "assigned",
+          "action": "Promoted T2 → T4",
+          "actual_status": "paused",
           "decision_status": "open",
           "details": {
-            "candidate_shortlist_sha256": "c330016899c127dfb44f03c2c4974ecf61ac3a074af30c2f177919241b3e230b",
-            "candidates": [
-              {
-                "id": "35cc391c4f5efc2b5ade",
-                "name": "Erdos1174.erdos_1174.parts.i",
-                "path": "FormalConjectures/ErdosProblems/1174.lean",
-                "preference": {
-                  "matches": [
-                    {
-                      "field": "statement",
-                      "term": "Graph",
-                      "topic": "graph_theory"
-                    },
-                    {
-                      "field": "statement",
-                      "term": "Clique",
-                      "topic": "graph_theory"
-                    },
-                    {
-                      "field": "declaration_header",
-                      "term": "Graph",
-                      "topic": "graph_theory"
-                    }
-                  ],
-                  "reason": "graph_theory matched statement:Graph, statement:Clique, declaration_header:Graph",
-                  "rule_version": "math-topics-keywords-v1",
-                  "topics": [
-                    "graph_theory"
-                  ]
-                },
-                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-                "score": 72.0,
-                "source_ids": [
-                  "35cc391c4f5efc2b5ade"
-                ],
-                "tier": "T2"
-              },
-              {
-                "id": "5f5c3045dee2b22848b1",
-                "name": "TwinPrimes.twin_primes",
-                "path": "FormalConjectures/Wikipedia/TwinPrimes.lean",
-                "preference": {
-                  "matches": [
-                    {
-                      "field": "path",
-                      "term": "Prime",
-                      "topic": "number_theory"
-                    },
-                    {
-                      "field": "name",
-                      "term": "Prime",
-                      "topic": "number_theory"
-                    },
-                    {
-                      "field": "statement",
-                      "term": "Prime",
-                      "topic": "number_theory"
-                    }
-                  ],
-                  "reason": "number_theory matched path:Prime, name:Prime, statement:Prime",
-                  "rule_version": "math-topics-keywords-v1",
-                  "topics": [
-                    "number_theory"
-                  ]
-                },
-                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-                "score": 89.0,
-                "source_ids": [
-                  "5f5c3045dee2b22848b1"
-                ],
-                "tier": "T1"
-              },
-              {
-                "id": "f3dd4058dac6058deade",
-                "name": "Erdos358.erdos_358.variants.prime_set",
-                "path": "FormalConjectures/ErdosProblems/358.lean",
-                "preference": {
-                  "matches": [
-                    {
-                      "field": "name",
-                      "term": "prime",
-                      "topic": "number_theory"
-                    },
-                    {
-                      "field": "statement",
-                      "term": "Prime",
-                      "topic": "number_theory"
-                    },
-                    {
-                      "field": "declaration_header",
-                      "term": "prime",
-                      "topic": "number_theory"
-                    }
-                  ],
-                  "reason": "number_theory matched name:prime, statement:Prime, declaration_header:prime",
-                  "rule_version": "math-topics-keywords-v1",
-                  "topics": [
-                    "number_theory"
-                  ]
-                },
-                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
-                "score": 99.0,
-                "source_ids": [
-                  "f3dd4058dac6058deade"
-                ],
-                "tier": "T1"
-              }
-            ],
-            "draw_protocol": "gacha-draw-v1.1-three-candidates",
-            "eligible_pool_sha256": "11347c504bebabe16c59499d091711e65211846119b48e1cc95d120b17e07f11",
-            "pool_size": 1648,
-            "preference_reason": "882 of 1648 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
-            "preference_rule_version": "math-topics-keywords-v1",
-            "preferred_pool_sha256": "31e114302979e72a8a5403fdd6f0bc6b567773ea887655e5e2c73d53784de148",
-            "preferred_pool_size": 882,
-            "round": 73,
-            "seed_material": "'c93e7da29af3e1c8'\u000073",
-            "seed_sha256": "dec6925c420943c2753fa58df7cc27dc5f0a6610ce1a9f4ade106b740c83f1c4",
-            "selected_id": "35cc391c4f5efc2b5ade",
-            "selected_index": 0,
-            "shortlist_sha256": "7d79b77f369d48288b97c0480114d0be1426e87f808e0b2af428fe3fabb19ba1",
-            "snapshot_round": 33
+            "reason": "任意可数边着色的正面构造必须超出连续统；Shelah 的存在证明使用强迫扩张，无法直接移植为本题的无条件 ZFC 证明。"
           },
-          "event_id": "35cc391c4f5efc2b5ade:73:2",
-          "owner": "sprint-next",
-          "round": 73
+          "event_id": "35cc391c4f5efc2b5ade:85:4",
+          "owner": null,
+          "round": 85
         }
       ],
-      "routes": [],
+      "routes": [
+        "二进制首个不同位的无单色三角形着色，以及图的基数下界。"
+      ],
       "score": 72.0,
       "source": {
         "scan_root": "upstream"
@@ -187,7 +60,7 @@
         "35cc391c4f5efc2b5ade"
       ],
       "status": "open",
-      "tier": "T2",
+      "tier": "T4",
       "validation_status": "Partial"
     },
     "37a1b9c8c936bbb897e5": {
@@ -788,6 +661,165 @@
       ],
       "status": "open",
       "tier": "T4",
+      "validation_status": "Partial"
+    },
+    "97f243d22d72e5cc086e": {
+      "actual_status": "assigned",
+      "discovered_round": 33,
+      "draw": {
+        "__portfolio_shard__": "draw-v1",
+        "ref": {
+          "sha256": "dea1b608a90397b9e1c7bd21480bdad1e8dba670ce3a09a33027b1423f8222d0"
+        },
+        "summary": {
+          "candidate_shortlist_sha256": "394fe0e225d395798358052a29e0dae422636b7fd05c5803af2ad94136b43111",
+          "draw_protocol": "gacha-draw-v1.1-three-candidates",
+          "pool_size": 1647,
+          "preference_reason": "881 of 1647 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+          "preference_rule_version": "math-topics-keywords-v1",
+          "preferred_pool_size": 881,
+          "round": 86,
+          "selected_id": "97f243d22d72e5cc086e",
+          "selected_index": 1,
+          "shard_note": "full draw transcript is stored in an immutable history shard",
+          "shortlist_sha256": "71e9bfa2bf215afa360b013a25371d4707e3197f714233ef1ebbcdfcb9f15fed",
+          "snapshot_round": 33
+        }
+      },
+      "id": "97f243d22d72e5cc086e",
+      "mainline": "",
+      "name": "OeisA2326.conjecture1",
+      "next_action": "锁定上游量词，独立检验首批特例和已知构造，再登记可由 Lean 核对的子命题。",
+      "owner": "sprint-next",
+      "path": "FormalConjectures/OEIS/2326.lean",
+      "rationale": "Selected by uniform choice from 3 displayed candidates. 881 of 1647 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+      "rounds": [
+        {
+          "action": "Bound to actual owner sprint-next",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "event_id": "97f243d22d72e5cc086e:86:1",
+          "owner": "sprint-next",
+          "round": 86
+        },
+        {
+          "action": "Uniformly drawn and bound from scout snapshot",
+          "actual_status": "assigned",
+          "decision_status": "open",
+          "details": {
+            "candidate_shortlist_sha256": "394fe0e225d395798358052a29e0dae422636b7fd05c5803af2ad94136b43111",
+            "candidates": [
+              {
+                "id": "fc273196dd9e222103a4",
+                "name": "OeisA38107.conjecture",
+                "path": "FormalConjectures/OEIS/38107.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "declaration_header",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    }
+                  ],
+                  "reason": "inequalities matched declaration_header:≤",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "inequalities"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 72.0,
+                "source_ids": [
+                  "fc273196dd9e222103a4"
+                ],
+                "tier": "T2"
+              },
+              {
+                "id": "97f243d22d72e5cc086e",
+                "name": "OeisA2326.conjecture1",
+                "path": "FormalConjectures/OEIS/2326.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "declaration_header",
+                      "term": "Prime",
+                      "topic": "number_theory"
+                    }
+                  ],
+                  "reason": "number_theory matched declaration_header:Prime",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "number_theory"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 86.0,
+                "source_ids": [
+                  "97f243d22d72e5cc086e"
+                ],
+                "tier": "T1"
+              },
+              {
+                "id": "32bbe3c7e5118aae4a08",
+                "name": "Erdos1083.erdos_1083",
+                "path": "FormalConjectures/ErdosProblems/1083.lean",
+                "preference": {
+                  "matches": [
+                    {
+                      "field": "statement",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    },
+                    {
+                      "field": "declaration_header",
+                      "term": "≤",
+                      "topic": "inequalities"
+                    }
+                  ],
+                  "reason": "inequalities matched statement:≤, declaration_header:≤",
+                  "rule_version": "math-topics-keywords-v1",
+                  "topics": [
+                    "inequalities"
+                  ]
+                },
+                "revision": "ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8",
+                "score": 71.0,
+                "source_ids": [
+                  "32bbe3c7e5118aae4a08"
+                ],
+                "tier": "T2"
+              }
+            ],
+            "draw_protocol": "gacha-draw-v1.1-three-candidates",
+            "eligible_pool_sha256": "2d0b8dad9b1316c8f5113d2d7f77b0ad4da3c8e2ee744a046f7e20478c7d7963",
+            "pool_size": 1647,
+            "preference_reason": "881 of 1647 eligible T1/T2 candidates matched math-topics-keywords-v1; sampled 3 preferred candidate(s).",
+            "preference_rule_version": "math-topics-keywords-v1",
+            "preferred_pool_sha256": "4d20220be6193bd579a40fc322014df899ccebf79a8102c0736a986173668fd5",
+            "preferred_pool_size": 881,
+            "round": 86,
+            "seed_material": "'c93e7da29af3e1c8'\u000086",
+            "seed_sha256": "ab1a2274402567f55902b18310e201b6d251dec8a108cef5adb4cf75500b617a",
+            "selected_id": "97f243d22d72e5cc086e",
+            "selected_index": 1,
+            "shortlist_sha256": "71e9bfa2bf215afa360b013a25371d4707e3197f714233ef1ebbcdfcb9f15fed",
+            "snapshot_round": 33
+          },
+          "event_id": "97f243d22d72e5cc086e:86:2",
+          "owner": "sprint-next",
+          "round": 86
+        }
+      ],
+      "routes": [],
+      "score": 86.0,
+      "source": {
+        "scan_root": "upstream"
+      },
+      "source_ids": [
+        "97f243d22d72e5cc086e"
+      ],
+      "status": "open",
+      "tier": "T1",
       "validation_status": "Partial"
     },
     "9c22c8b182b0ad441f84": {
@@ -1831,12 +1863,12 @@
   },
   "events": [
     {
-      "event": "Independent referee decision: approved",
-      "round": 82
+      "event": "Tier promotion to T4",
+      "round": 85
     },
     {
-      "event": "Independent referee decision: approved",
-      "round": 83
+      "event": "Deterministic uniform candidate draw",
+      "round": 86
     }
   ],
   "flagship_seat": {
@@ -1854,7 +1886,7 @@
     ],
     "version": 1
   },
-  "round": 83,
+  "round": 86,
   "scout_snapshot": [
     {
       "id": "00ca8166bd47a9c013f7",

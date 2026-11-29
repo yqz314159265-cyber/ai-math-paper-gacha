@@ -439,6 +439,50 @@
         "relation": "lock",
         "classification": "pending"
       }
+    },
+    {
+      "id": "Erdos1174.erdos_1174.parts.i",
+      "source": {
+        "name": "Erdos1174.erdos_1174.parts.i",
+        "path": "FormalConjectures/ErdosProblems/1174.lean",
+        "begin": "theorem erdos_1174.parts.i :\n    ",
+        "statement": "∃ (V : Type) (G : SimpleGraph V), G.CliqueFree 4 ∧\n      ∀ c : Sym2 V → ℕ, ∃ x y z : V,\n        G.Adj x y ∧ G.Adj y z ∧ G.Adj x z ∧\n        c s(x, y) = c s(y, z) ∧ c s(y, z) = c s(x, z)",
+        "context": "open Cardinal\nopen scoped Cardinal\n",
+        "dependencies": []
+      },
+      "target": {
+        "file": "attempts/35cc391c4f5efc2b5ade/Erdos1174CardinalObstruction.lean",
+        "module": "Erdos1174CardinalObstruction",
+        "name": "Erdos1174Study.erdos1174PartIStatement",
+        "relation": "lock",
+        "classification": "pending"
+      }
+    },
+    {
+      "id": "OeisA2326.conjecture1",
+      "source": {
+        "name": "OeisA2326.conjecture1",
+        "path": "FormalConjectures/OEIS/2326.lean",
+        "begin": "theorem conjecture1 (p : ℕ) (hp : p.Prime) (hp_odd : p ≠ 2) :\n    ",
+        "statement": "a ((p ^ 3 - 1) / 2) = p * a ((p ^ 2 - 1) / 2)",
+        "probe_binders": "(p : ℕ) (hp : p.Prime) (hp_odd : p ≠ 2)",
+        "dependencies": [
+          {
+            "name": "OeisA2326.a",
+            "path": "FormalConjectures/OEIS/2326.lean",
+            "text": "noncomputable def a (n : ℕ) : ℕ :=\n  orderOf (2 : ZMod (2 * n + 1))",
+            "target_file": "attempts/97f243d22d72e5cc086e/A002326Source.lean",
+            "target_name": "OeisA2326.a"
+          }
+        ]
+      },
+      "target": {
+        "file": "attempts/97f243d22d72e5cc086e/A002326Source.lean",
+        "module": "A002326Source",
+        "name": "OeisA2326.PrimeSquareLift",
+        "relation": "lock",
+        "classification": "pending"
+      }
     }
   ],
   "audit_files": []

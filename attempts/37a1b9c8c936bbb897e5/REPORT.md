@@ -55,8 +55,14 @@ Python 对 $1≤n≤128$ 检查了中间系数的奇偶性，以及首项系数�
 'AperyFamilies.infinitely_many_irreducible_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-本次公开版本的全库核验结果为 `Audit passed: lake build; 15 source claims; 5178 axiom reports; 292 Lean files scanned; 5149 module-owned theorem constants inventoried.`。[完整公理输出](../../state/audits/2026-11-29-flagship-round1.txt)
+上一轮全库核验结果为 `Audit passed: lake build; 15 source claims; 5178 axiom reports; 292 Lean files scanned; 5149 module-owned theorem constants inventoried.`。[完整公理输出](../../state/audits/2026-11-29-flagship-round1.txt)
 
 ### 第二轮 T1 计算证书
 
 在 2≤n≤80 中剔除此前研究的指标族及单独处理的 n=14，得到 27 个候选。对于 n=24，倒数多项式代入 X−2 后模 23 等于 X²⁴，常数项为 −216074917300069492964，模 23² 余 115。n=15 则有模 37 的 Rabin 证书。完整输出列出余式、两个最大公因式和额外枚举的平移范围。这些计算已用 Python 复算；本段两个指标的 Lean 证书仍待核验。[复算程序](small_prime_witness_search.py) · [确定性输出](small-prime-witnesses.txt)
+
+### 明确避开旧子族的已编译序列
+
+新增 `AperyStrictExtension.lean` 定义 `index(t)=2·3^(4t+3)`，并调用已证明的缩放族定理，得到每个 `t≥0` 的 `P_index(t)` 在有理数域上不可约。该序列严格递增；每项被 3 整除，故不是 2 的幂；每项加 1 被 5 整除且大于 5，故其后继不是素数，也就不是“素数减一”指标。它给出一个明确的无限序列，位于本报告先前展示的两个子族之外；其余正指标仍待处理。
+
+本轮全库构建通过，核对 17 个源声明，扫描 297 个 Lean 文件，盘点 5,221 个定理常量并取得 5,253 项公理输出。[内核逐项输出](../../state/audits/2026-11-29-post-review-draw.txt)

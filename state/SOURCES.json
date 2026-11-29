@@ -72,6 +72,15 @@
       "question_value": false,
       "source_name": "Erdos951.erdos_951.variants.beurling"
     },
+    "97f243d22d72e5cc086e": {
+      "answer_placeholder": false,
+      "declaration_header": "theorem conjecture1 (p : ℕ) (hp : p.Prime) (hp_odd : p ≠ 2) :\n    a ((p ^ 3 - 1) / 2) = p * a ((p ^ 2 - 1) / 2)",
+      "git_blob": "070bf763ed65fa8cd6291108892b3f12232623d9",
+      "line": 78,
+      "path": "FormalConjectures/OEIS/2326.lean",
+      "question_value": false,
+      "source_name": "OeisA2326.conjecture1"
+    },
     "9c22c8b182b0ad441f84": {
       "answer_placeholder": false,
       "declaration_header": "theorem erdos_670 :\n    ∀ d : ℕ, 1 ≤ d → ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop,\n      ∀ A : Finset (EuclideanSpace ℝ (Fin d)), A.card = n → HasSeparatedDistances A →\n        (1 - ε) * (n : ℝ) ^ 2 ≤ Metric.diam (A : Set (EuclideanSpace ℝ (Fin d)))",

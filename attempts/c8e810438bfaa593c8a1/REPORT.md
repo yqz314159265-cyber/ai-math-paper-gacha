@@ -27,4 +27,12 @@ theorem conjecture_2 (r : ℕ) (hr : 2 < r) :
 
 广义 Apéry 数的 Lucas 同余在此给出 $f_r(n)≡f_r(n\bmod p)f_r(⌊n/p⌋)\pmod p$。当 $n≥p$ 而 $p$ 整除左边，两个比 $n$ 更小的指标中至少有一个已被 $p$ 整除。指标 0 的值恒为 1，故首次出现的素数必须大于其出现指标。已用 Lean 编译这一数位同余及其后果：对 r>0，若素数 p 首次出现在指标 n，则 p>n。若 p−1 整除 r 且 r>0，p 就是 fᵣ(p−1) 的新素因子；若 p>2 且 r 对 p−1 的余数是 1，p 永远不整除任何一项。这些条件可构造或排除指定的 p，仍未保证每个充分大的 n 都有新素因子。[数位同余](FranelLucas.lean) · [首次出现](FranelFirstOccurrence.lean) · [指数剩余类](FranelFermat.lean) · [Krattenthaler 与 Müller 关于广义 Apéry 数的论文](https://doi.org/10.1016/j.jnt.2014.08.016)
 
-本次公开版本的全库核验结果为 `Audit passed: lake build; 15 source claims; 5178 axiom reports; 292 Lean files scanned; 5149 module-owned theorem constants inventoried.`。[完整公理输出](../../state/audits/2026-11-29-flagship-round1.txt)
+上一轮全库核验结果为 `Audit passed: lake build; 15 source claims; 5178 axiom reports; 292 Lean files scanned; 5149 module-owned theorem constants inventoried.`。[完整公理输出](../../state/audits/2026-11-29-flagship-round1.txt)
+
+## 低阶边界已形式化
+
+新增 `FranelOrderTwo.lean` 证明二阶 Franel 数等于中央二项式系数，并刻画其新素因子：对 `n≥2`，第 `n` 项有新素因子当且仅当 `2n−1` 是素数。因此 `n=3t+2`（`t≥1`）处始终没有新素因子，并且这样的指标任意大，排除了把原猜想的指数范围放宽到 `r=2`。
+
+新增 `FranelSmallOrders.lean` 处理 `r=0,1`：零阶项为 `n+1`，新素数恰在该项本身为素数时出现；一阶项为 `2^n`，对 `n>1`，其素因子 2 已在更早正指标出现，所以没有新素因子。这些边界结论与原猜想要求 `r>2` 相符，不构成对原猜想的反例。
+
+本轮全库构建通过，核对 17 个源声明，扫描 297 个 Lean 文件，盘点 5,221 个定理常量并取得 5,253 项公理输出。[内核逐项输出](../../state/audits/2026-11-29-post-review-draw.txt)
